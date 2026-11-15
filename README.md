@@ -22,10 +22,21 @@ installation is needed.
 | 6 | Vorhersagen (predictions) |
 | 7 | Numerische Berechnung (numerical computation) |
 
+## Structure
+
+- `index.qmd`: start page
+- `chap1.qmd` to `chap7.qmd`: one chapter each; the app code sits in the
+  `shinylive-python` block of the chapter
+- `setup.qmd`: older setup notes, rendered but not linked in the navigation
+- `_quarto.yml`: site configuration and sidebar
+- `styles.css`: navigation bar between chapters and workshops
+- `.github/workflows/publish.yaml`: build and deployment
+
 ## Build locally
 
 The site is a [Quarto](https://quarto.org) website. The apps are written in
-Python with Shiny and embedded with the Shinylive extension.
+Python with Shiny and embedded with the Shinylive extension. The workflow
+builds with Python 3.11.
 
 ```bash
 pip install -r requirements.txt
@@ -33,8 +44,15 @@ quarto add quarto-ext/shinylive
 quarto preview
 ```
 
-`quarto render` writes the site to `_site/`. The Shinylive extension is not
-committed; `quarto add` installs it into `_extensions/`.
+`quarto render` writes the site to `_site/`. `quarto add` installs the
+extension into `_extensions/`, which is not part of the repository.
 
-Every push to `main` builds the site with the workflow in
-`.github/workflows/publish.yaml` and deploys it to GitHub Pages.
+Every push to `main` publishes the site to GitHub Pages.
+
+## License
+
+Code: MIT (see `LICENSE`). This repository states no separate license for the workshop texts.
+
+## Author
+
+Hannes Diemerling ([GitHub](https://github.com/HannesDiemerling), ORCID [0009-0002-6027-9181](https://orcid.org/0009-0002-6027-9181))
