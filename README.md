@@ -5,9 +5,11 @@ Workshop 03 of the [Beyond p-values](https://hannesdiemerling.github.io/Frequent
 
 **Start the workshop:** https://hannesdiemerling.github.io/Thinking_Bayesian/
 
-Seven short chapters follow one running example, a train control system whose
-true punctuality rate is inferred from single observations. Every chapter
-combines a short explanation with an app that runs in the browser. No
+Seven short chapters follow one running example, SmartRail, a train control
+system on a pilot route. Chapter 1 estimates its punctuality rate from observed
+trips, chapter 2 evaluates its fault alarms with Bayes' theorem, and chapters 3
+to 7 estimate the delay reduction it achieves from a few test runs. Every
+chapter combines a short explanation with an app that runs in the browser. No
 installation is needed.
 
 | Chapter | Topic |
@@ -31,4 +33,8 @@ quarto add quarto-ext/shinylive
 quarto preview
 ```
 
-Every push to `main` publishes the site to GitHub Pages.
+`quarto render` writes the site to `_site/`. The Shinylive extension is not
+committed; `quarto add` installs it into `_extensions/`.
+
+Every push to `main` builds the site with the workflow in
+`.github/workflows/publish.yaml` and deploys it to GitHub Pages.
