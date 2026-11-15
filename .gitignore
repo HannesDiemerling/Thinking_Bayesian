@@ -208,4 +208,5 @@ __marimo__/
 
 /.quarto/
 **/*.quarto_ipynb
-claudenavbar.md
+claudenavbar.md/_site/
+.DS_Store
