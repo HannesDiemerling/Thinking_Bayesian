@@ -7,30 +7,60 @@ format: html
 [Dauer: 10 min]{.ws-pill}
 :::
 
-## Theorie: Wenn die Mathematik aufgibt
-Das Bayes Theorem berechnet die Posterior Verteilung $P(\theta|D)$. Die Formel erfordert im Nenner die totale Wahrscheinlichkeit der Daten $D$. Um diesen Wert zu ermitteln, verlangt die Mathematik ein Integral über alle erdenklichen Werte des Parameters $\theta$. 
+## Worum es geht
 
-Bei simplen Modellen ist dieses Integral analytisch lösbar. Die Formel liefert ein exaktes Ergebnis. In der realen Welt bauen wir jedoch oft komplexe Modelle mit zahlreichen Parametern. Hier versagt die reine Mathematik. Das Integral ist schlicht unlösbar.
+In Kapitel 5 kam der Posterior aus einer Formel. Das klappt nur bei einfachen Modellen. **Was macht man, wenn es keine Formel mehr gibt?** Dann lässt man den Computer den Posterior durch Ausprobieren annähern. Das bekannteste Verfahren dafür heißt MCMC.
 
-Die Lösung für dieses Problem lautet Markov Chain Monte Carlo (kurz MCMC). MCMC ist ein numerischer Algorithmus. Er berechnet die Posterior Verteilung nicht analytisch exakt, sondern approximiert sie durch intelligente Simulation. 
+Dieses Kapitel ist ein Ausblick. Du musst MCMC nicht selbst programmieren, das übernehmen Statistikprogramme. Danach kannst du aber in zwei Sätzen sagen, wozu MCMC dient und wie es im Groben arbeitet.
 
-Der Algorithmus wandert schrittweise durch den Parameterraum. Er verbringt automatisch viel Zeit an Orten mit hoher Wahrscheinlichkeit und wenig Zeit an Orten mit niedriger Wahrscheinlichkeit. Sammelt man all diese besuchten Orte am Ende auf, erhält man ein perfektes Abbild der gesuchten Posterior Verteilung $P(\theta|D)$.
+## Theorie: Wenn die Formel nicht mehr reicht
 
-## Beispiel SmartRail: Der blinde Optimierer
-Du willst SmartRails wahre durchschnittliche Verspätungsreduktion $\theta$ schätzen, basierend auf den gesammelten Testdaten $D$. Dein Modell berücksichtigt jedoch zahlreiche Faktoren wie Tageszeit, Streckenauslastung und Wetter. Die Formel für den Posterior $P(\theta|D)$ ist für deinen Computer zu komplex zum direkten Ausrechnen.
+Der schwierige Teil des Bayes-Theorems ist der Nenner, die Evidenz $P(D)$:
 
-Stelle dir den MCMC Algorithmus wie einen blinden SmartRail-Analysten vor, der auf einem Zahlenstrahl möglicher Verspätungsreduktionen wandert. Je besser ein Wert auf dem Zahlenstrahl zu den echten Testdaten $D$ passt, desto höher ist die Wahrscheinlichkeit. Der Analyst will den wahrscheinlichsten Bereich kartografieren.
+$$\underbrace{P(\theta \mid D)}_{\text{Posterior}} = \frac{\overbrace{P(D \mid \theta)}^{\text{Likelihood}} \cdot \overbrace{P(\theta)}^{\text{Prior}}}{\underbrace{P(D)}_{\text{Evidenz, das Problem}}}$$
 
-Er startet blind bei einem Startwert, etwa $\theta = 0$ Minuten Reduktion. Er macht einen zufälligen Schritt zu einer neuen Position, etwa $\theta = 3$ Minuten. Er prüft die neue Position. Da 3 Minuten Reduktion deutlich besser zu den empirischen Testdaten $D$ passen als 0 Minuten, akzeptiert er den Schritt. Das ist ein neuer Eintrag in seiner Kette.
+Für die Evidenz muss man Prior mal Likelihood über **alle** möglichen Werte von $\theta$ aufsummieren. Bei unendlich vielen Werten heißt so eine Summe Integral. In Kapitel 5 ließ es sich lösen, weil Prior und Likelihood beide Glockenkurven waren.
 
-Manchmal geht er bewusst in einen Bereich geringerer Wahrscheinlichkeit. Das verhindert, dass er sich in einem lokalen Maximum verrennt und das wahre globale Zentrum verfehlt. Lässt du diesen blinden Analysten zehntausend Schritte machen, zeigt dir die Dichte seiner gesammelten Fußspuren exakt, wo SmartRails wahre durchschnittliche Verspätungsreduktion $\theta$ am wahrscheinlichsten liegt.
+Echte Modelle haben oft viele Parameter gleichzeitig: einen für die Tageszeit, einen für das Wetter, einen für die Auslastung. **Dann lässt sich das Integral nicht mehr als Formel hinschreiben.**
+
+### Die Idee: Stichproben statt Formel
+
+MCMC rechnet den Posterior nicht aus. **Es zieht Stichproben aus dem Posterior**: viele einzelne Werte von $\theta$, plausible Werte häufig, unplausible selten. Zeichnest du diese Werte als Histogramm, sieht es aus wie die Posterior-Kurve. Je mehr Werte, desto genauer.
+
+Der Trick dabei: MCMC muss immer nur **zwei Werte miteinander vergleichen**. Welcher von beiden ist plausibler, und wie viel? Dafür reicht Prior mal Likelihood. Die Evidenz steht bei beiden im Nenner und kürzt sich weg.
+
+::: {.callout-note title="Begriff: MCMC"}
+MCMC steht für „Markov Chain Monte Carlo“. **Monte Carlo** heißt: mit Zufallszahlen rechnen. **Markov-Kette** heißt: eine Folge von Schritten, bei der jeder Schritt nur vom aktuellen Ort abhängt. Zusammen: ein Zufallsspaziergang, dessen besuchte Orte eine Stichprobe aus dem Posterior bilden.
+
+Alltagsbeispiel: Du willst wissen, wo sich Leute in einem Park am liebsten aufhalten. Du folgst einer Person und notierst jede Minute ihren Ort. Nach einem Tag zeigen deine Notizen die beliebten Stellen.
+:::
+
+## Beispiel SmartRail: Spaziergang im Nebel
+
+Stell dir die möglichen Werte von $\theta$ als Weg vor, der über einen Hügel führt. Die **Höhe** an jeder Stelle ist Prior mal Likelihood: Je besser ein Wert zu Vorwissen und Daten passt, desto höher liegt er. Es herrscht dichter Nebel. Du siehst den Hügel nicht, du kannst nur die Höhe an einzelnen Stellen messen.
+
+Du gehst nach vier Regeln:
+
+1. Du stehst auf einem Wert, am Anfang bei $\theta = 0$.
+2. Du wählst zufällig eine Stelle in der Nähe, mal links, mal rechts.
+3. Du vergleichst die Höhen. **Liegt die neue Stelle höher, gehst du hin.** Liegt sie tiefer, gehst du nur manchmal hin: Ist sie halb so hoch, in der Hälfte der Fälle. Ist sie ein Zehntel so hoch, in einem von zehn Fällen. Sonst bleibst du stehen.
+4. Du notierst, wo du jetzt stehst, auch wenn du stehen geblieben bist. Dann weiter bei Regel 2.
+
+So hältst du dich lange dort auf, wo es hoch ist, und selten dort, wo es tief ist. **Deine Notizen sind die Stichprobe aus dem Posterior.**
+
+Warum gehst du manchmal bergab? Würdest du nur bergauf gehen, bliebest du am Gipfel stehen. Du wüsstest dann den plausibelsten Wert, aber nichts über die Unsicherheit. Die Schritte bergab sorgen dafür, dass du auch die Hänge besuchst, und zwar genau so oft, wie es ihrer Höhe entspricht. Erst dadurch entsteht die ganze Kurve mit ihrer Breite.
+
+**Ehrlich gesagt:** In unserem Beispiel brauchen wir MCMC gar nicht. Den Posterior für SmartRail hat Kapitel 5 exakt ausgerechnet: Mitte 6,4, SD 0,9. Gerade deshalb eignet er sich zum Üben. Du kannst prüfen, ob der Spaziergang die richtige Kurve findet. Gebraucht wird MCMC dort, wo niemand die richtige Kurve kennt.
 
 ## Deine Aufgabe
-Die Applikation simuliert diesen blinden SmartRail-Analysten. Die rote Zielkurve repräsentiert den wahren, mathematisch unlösbaren Posterior $P(\theta|D)$ für die Verspätungsreduktion $\theta$.
 
-1. **Beobachten:** Klicke bei wenigen Schritten auf den Button. Der Analyst irrt kurz umher. Das untere Diagramm (seine gesammelten Fußspuren) sieht der roten Kurve noch nicht ähnlich.
-2. **Iterieren:** Erhöhe die Anzahl der Schritte massiv. Lass den Analysten den Parameterraum ausgiebig erkunden.
-3. **Ergebnis analysieren:** Das graue Histogramm der besuchten Orte nähert sich sehr gut der roten Zielkurve an. Du hast das unlösbare mathematische Integral durch reine Rechenpower und Simulation geknackt.
+Die App geht den Spaziergang für dich. Das erste Bild zeigt den Weg der ersten 100 Schritte: welchen Wert du bei welchem Schritt besucht hast. Das zweite Bild zeigt das Histogramm aller besuchten Orte und zum Vergleich die exakte Posterior-Kurve aus Kapitel 5. Eine neue Schrittzahl gilt erst, wenn du wieder auf „Spaziergang starten“ klickst.
+
+1. **Erst schätzen.** Der Spaziergang beginnt bei 0, weit weg vom Gipfel bei 6,4. Wie lange dauert es etwa, bis er in der Gegend um 6 ankommt: 5 Schritte, 50 oder 500?
+2. **Der Weg.** Die App hat beim Laden 200 Schritte gemacht. Suche im ersten Bild waagerechte Stücke. Was ist dort passiert?
+3. **Wenige Schritte.** Passt das Histogramm schon zur exakten Kurve? Klicke dreimal auf „Spaziergang starten“. Sieht es jedes Mal gleich aus?
+4. **Viele Schritte.** Stelle 5.000 Schritte ein und klicke erneut. Vergleiche im Infofeld Mitte und SD der Simulation mit den exakten Werten.
+5. **Erklären.** Warum passt das Histogramm mit vielen Schritten besser?
 
 ::: {.ws-loading}
 Die App wird geladen. Beim ersten Aufruf kann das bis zu einer Minute dauern.
@@ -38,98 +68,290 @@ Die App wird geladen. Beim ersten Aufruf kann das bis zu einer Minute dauern.
 
 ```{shinylive-python}
 #| standalone: true
-#| viewerHeight: 650
+#| viewerHeight: 523
 
 from shiny import App, render, ui, reactive
+import textwrap
 import numpy as np
 import matplotlib.pyplot as plt
+from matplotlib.ticker import FuncFormatter
+from matplotlib.layout_engine import ConstrainedLayoutEngine
 from scipy.stats import norm
 
+# ---------------------------------------------------------------
+# Gemeinsamer Kopf aller Workshop-Apps (siehe App-Vorlage.md)
+# ---------------------------------------------------------------
+# Farben des Hubs mit festen Rollen
+NAVY  = "#2A3F66"   # das Neue, die Hauptreihe (SmartRail)
+GRAU  = "#8A94A6"   # das Alte, die Vergleichsreihe
+CORAL = "#E27C5C"   # Hervorhebung: aktueller Wert, Schwelle
+TEAL  = "#4FA8A0"   # zweite Hervorhebung, Hilfslinien
+SAND  = "#E8C9A4"   # Flächen, Bereiche
+INK   = "#1B2436"   # Text, Achsen
+
+PLOT_H = "270px"    # feste Höhe jedes Plots, in jeder Fensterbreite
+
+plt.rcParams.update({
+    "font.size": 10.5,
+    "axes.labelsize": 10.5, "xtick.labelsize": 10, "ytick.labelsize": 10,
+    "legend.fontsize": 9.5, "legend.frameon": False,
+    "axes.spines.top": False, "axes.spines.right": False,
+    "axes.edgecolor": INK, "axes.labelcolor": INK, "text.color": INK,
+    "xtick.color": INK, "ytick.color": INK,
+})
+
+def de(x, n=1):
+    """Zahl mit Dezimalkomma: de(2.5) ergibt 2,5"""
+    return f"{x:.{n}f}".replace(".", ",")
+
+def de_ganz(x):
+    """Ganze Zahl mit Tausenderpunkt: de_ganz(5000) ergibt 5.000"""
+    return f"{x:,.0f}".replace(",", ".")
+
+def titel(fig, text, breite=26):
+    """Titel über die ganze Figur setzen und nach höchstens 26 Zeichen umbrechen.
+    So passt er auch auf ein Handy (Plot rund 290 px breit).
+    Ein eigener Zeilenumbruch im Text bleibt erhalten."""
+    zeilen = [textwrap.fill(z, breite) for z in text.split("\n")]
+    return fig.suptitle("\n".join(zeilen), fontsize=11, fontweight="bold")
+
+class _Layout(ConstrainedLayoutEngine):
+    # Shiny ersetzt layout="constrained" sonst stillschweigend durch "tight".
+    # Mit diesem Schalter bleibt Constrained Layout aktiv: Titel, Achsentexte
+    # und die Legende unter dem Plot bekommen ihren Platz, nichts wird abgeschnitten.
+    _adjust_compatible = True
+
+def figur(*args, **kw):
+    """Wie plt.subplots, aber mit Constrained Layout, das Shiny nicht überschreibt."""
+    fig, ax = plt.subplots(*args, **kw)
+    fig.set_layout_engine(_Layout())
+    return fig, ax
+
+def legende_unten(fig, ax, **kw):
+    """Legende unter den Plot setzen, außerhalb der Datenfläche.
+    Braucht eine Figur aus figur(), dann macht matplotlib selbst Platz dafür."""
+    griffe, namen = ax.get_legend_handles_labels()
+    return fig.legend(griffe, namen, loc="outside lower center", ncols=1, **kw)
+
+APP_CSS = """
+@font-face { font-family: "Inter"; font-weight: 100 900; font-display: swap;
+  src: url("../assets/fonts/inter-latin.woff2") format("woff2"); }
+html, body { background: #fff; }
+body { font-family: "Inter", system-ui, -apple-system, "Segoe UI", sans-serif; color: #1B2436; }
+.container-fluid { padding: 0; }
+.card { border: 0; border-radius: 0; box-shadow: none; margin: 0 !important; }
+.card-header { background: #2A3F66; color: #fff; font-weight: 700; border-radius: 0 !important; }
+.card-body { padding: .75rem 1rem; }
+h5 { font-size: 1rem; font-weight: 700; margin-bottom: .75rem; }
+.control-label { font-size: .92rem; }
+.irs--shiny .irs-bar { background: #2A3F66; border-color: #2A3F66; }
+.irs--shiny .irs-handle { background: #2A3F66; border-color: #2A3F66; }
+.irs--shiny .irs-single { background: #2A3F66; }
+.shiny-input-container { width: 100% !important; }
+.irs--shiny .irs-single, .irs--shiny .irs-min, .irs--shiny .irs-max { font-variant-numeric: tabular-nums; }
+.bslib-grid { margin-bottom: 0 !important; }
+.shiny-plot-output { margin-bottom: 0; }
+/* Infofeld: feste Zeilenzahl, jede Zeile einzeilig, Ziffern gleicher Breite.
+   So springt beim Verstellen nichts. */
+.ws-info { background: #F7F2EA; border-radius: 10px; padding: 12px 14px; font-size: .92rem; }
+.ws-zahl { font-variant-numeric: tabular-nums; }
+.ws-info p { margin: 2px 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.ws-info .ws-klein { font-size: .82rem; color: #5b6577; margin-top: 8px; }
+.shiny-html-output.recalculating, .shiny-plot-output.recalculating { opacity: 1; }
+:focus-visible { outline: 3px solid #E27C5C; outline-offset: 2px; }
+"""
+# ---------------------------------------------------------------
+
+# Hub-Farben auch für den Knopf
+KNOPF_CSS = """
+.btn-primary { background: #2A3F66; border-color: #2A3F66; }
+.btn-primary:hover, .btn-primary:focus, .btn-primary:active { background: #1B2436 !important; border-color: #1B2436 !important; }
+"""
+
+# Ziel des Spaziergangs: der exakte Posterior aus Kapitel 5 (Prior 8 ± 2, fünf Fahrten mit Mittel 6)
+ZIEL_MITTE = 6.4
+ZIEL_SD = np.sqrt(0.8)        # 0,89
+SCHRITTWEITE = 2.0            # SD des zufälligen Vorschlags
+WEG_MAX = 100                 # so viele Schritte zeigt das Bild mit dem Weg
+KLASSEN = np.arange(0, 12.01, 0.25)
+X = np.linspace(0, 12, 481)
+
+def hoehe_log(theta):
+    """Logarithmus der Höhe des Hügels, bis auf eine Konstante.
+    Mehr braucht MCMC nicht: Verglichen werden immer nur zwei Höhen."""
+    return -0.5 * ((theta - ZIEL_MITTE) / ZIEL_SD) ** 2
+
+def spaziergang(schritte, seed):
+    np.random.seed(seed)
+    orte = np.zeros(schritte)
+    hier = 0.0
+    for i in range(schritte):
+        vorschlag = hier + np.random.normal(0, SCHRITTWEITE)
+        verhaeltnis = np.exp(hoehe_log(vorschlag) - hoehe_log(hier))
+        if np.random.uniform(0, 1) < verhaeltnis:
+            hier = vorschlag
+        orte[i] = hier
+    return orte
+
 app_ui = ui.page_fluid(
+    ui.tags.style(APP_CSS + KNOPF_CSS),
     ui.card(
-        ui.card_header("SmartRail: MCMC findet die wahre Verspätungsreduktion"),
+        ui.card_header("SmartRail: Ein Zufallsspaziergang findet den Posterior"),
         ui.layout_columns(
             ui.div(
-                ui.h5("Steuerung des Analysten"),
-                ui.input_slider("n_steps", "Anzahl der Schritte", 100, 5000, 200, step=100),
-                ui.input_action_button("run_btn", "Wanderung starten", class_="btn-primary"),
-                ui.hr(),
-                ui.p("Der Analyst sucht SmartRails wahrscheinlichste Verspätungsreduktion Theta basierend auf den Testdaten D."),
+                ui.h5("Spaziergang steuern"),
+                ui.input_slider("n_steps", "Anzahl der Schritte", 100, 5000, 200,
+                                step=100, sep="."),
+                ui.input_action_button("run_btn", "Spaziergang starten", class_="btn-primary"),
             ),
-            ui.output_plot("mcmc_plot"),
-            col_widths=(4, 8)
-        )
-    )
+            ui.output_ui("info"),
+            col_widths={"sm": (6, 6)},
+        ),
+        ui.layout_columns(
+            ui.output_plot("weg_plot", height=PLOT_H),
+            ui.output_plot("hist_plot", height=PLOT_H),
+            col_widths={"sm": (6, 6)},
+        ),
+    ),
 )
 
 def server(input, output, session):
-    
-    sim_data = reactive.Value(None)
-    
+
+    orte_wert = reactive.Value(None)
+
     @reactive.Effect
     @reactive.event(input.run_btn, ignore_none=False)
-    def run_mcmc():
-        steps = input.n_steps()
-        
-        target_mu = 6.0
-        target_sd = 2.5
-        
-        samples = np.zeros(steps)
-        current_theta = 0.0 
-        
-        np.random.seed(input.run_btn() if input.run_btn() else 42)
-        
-        for i in range(steps):
-            proposal_theta = current_theta + np.random.normal(0, 2.0)
-            
-            prob_current = norm.pdf(current_theta, target_mu, target_sd)
-            prob_proposal = norm.pdf(proposal_theta, target_mu, target_sd)
-            
-            acceptance_ratio = prob_proposal / prob_current if prob_current > 0 else 1.0
-            
-            if np.random.uniform(0, 1) < acceptance_ratio:
-                current_theta = proposal_theta
-                
-            samples[i] = current_theta
-            
-        sim_data.set(samples)
+    def laufen():
+        # Beim Laden Startwert 42, danach die Nummer des Klicks:
+        # Jeder Klick ist ein neuer, aber wiederholbarer Spaziergang.
+        seed = input.run_btn() if input.run_btn() else 42
+        orte_wert.set(spaziergang(input.n_steps(), seed))
 
     @render.plot
-    def mcmc_plot():
-        samples = sim_data.get()
-        if samples is None:
-            return
-            
-        fig, (ax1, ax2) = plt.subplots(2, 1, figsize=(10, 8), layout="constrained")
-        
-        ax1.plot(samples, color='#34495e', alpha=0.7, linewidth=0.5)
-        ax1.set_title("Wanderweg der MCMC Kette (Trace Plot)")
-        ax1.set_xlim(0, len(samples))
-        ax1.set_ylim(-3, 15)
-        ax1.set_xlabel("Schrittnummer")
-        ax1.set_ylabel("Besuchter Wert Theta")
-        ax1.spines['top'].set_visible(False)
-        ax1.spines['right'].set_visible(False)
-        
-        x_vals = np.linspace(-5, 18, 200)
-        target_y = norm.pdf(x_vals, 6.0, 2.5)
-        
-        ax2.hist(samples, bins=50, density=True, color='#95a5a6', alpha=0.7, label='Besuchte Orte (Simulation)')
-        ax2.plot(x_vals, target_y, color='#e74c3c', linewidth=3, label='Wahrer Posterior P(Theta|D)')
-        
-        ax2.set_title("Vergleich Simulation und echtes Ziel")
-        ax2.set_xlim(-5, 18)
-        ax2.set_yticks([])
-        ax2.set_xlabel("Durchschnittliche Verspätungsreduktion Theta (Minuten)")
-        ax2.set_ylabel("Wahrscheinlichkeitsdichte")
-        ax2.legend(loc="upper right")
-        ax2.spines['top'].set_visible(False)
-        ax2.spines['right'].set_visible(False)
-        
+    def weg_plot():
+        orte = orte_wert.get()
+        fig, ax = figur()
+        if orte is not None:
+            weg = orte[:WEG_MAX]
+            ax.plot(np.arange(1, len(weg) + 1), weg, color=NAVY, linewidth=1.5,
+                    drawstyle="steps-post",
+                    label="Besuchter Wert je Schritt")
+        ax.axhline(ZIEL_MITTE, color=CORAL, linestyle="dotted", linewidth=2,
+                   label="Mitte des exakten Posteriors (6,4)")
+
+        ax.set_xlim(0, WEG_MAX)
+        ax.set_ylim(-1, 11)
+        ax.set_xticks([0, 25, 50, 75, 100])
+        ax.set_yticks([0, 2, 4, 6, 8, 10])
+        ax.set_xlabel("Schritt")
+        ax.set_ylabel("Besuchter Wert θ")
+        titel(fig, "Der Weg: die ersten\n100 Schritte")
+        legende_unten(fig, ax)
         return fig
+
+    @render.plot
+    def hist_plot():
+        orte = orte_wert.get()
+        fig, ax = figur()
+        if orte is not None:
+            ax.hist(orte, bins=KLASSEN, density=True, color=TEAL, alpha=0.6,
+                    label="Besuchte Orte (Simulation)")
+        ax.plot(X, norm.pdf(X, ZIEL_MITTE, ZIEL_SD), color=NAVY, linewidth=2.5,
+                label="Exakter Posterior (Kapitel 5)")
+
+        ax.set_xlim(0, 12)
+        ax.set_ylim(0, 0.9)
+        ax.set_xticks([0, 2, 4, 6, 8, 10, 12])
+        ax.set_yticks([0, 0.2, 0.4, 0.6, 0.8])
+        ax.yaxis.set_major_formatter(FuncFormatter(lambda v, _: de(v, 1)))
+        ax.set_xlabel("Einsparung θ (Minuten)")
+        ax.set_ylabel("Dichte")
+        titel(fig, "Besuchte Orte und\nexakte Kurve")
+        legende_unten(fig, ax)
+        return fig
+
+    @render.ui
+    def info():
+        orte = orte_wert.get()
+        if orte is None:
+            n, mitte, sd = 0, 0.0, 0.0
+        else:
+            n, mitte, sd = len(orte), orte.mean(), orte.std()
+        return ui.div(
+            ui.tags.p("Schritte in diesem Lauf: ",
+                      ui.tags.span(de_ganz(n), class_="ws-zahl")),
+            ui.tags.p(ui.tags.strong("Simulation: Mitte ",
+                                     ui.tags.span(de(mitte), class_="ws-zahl"), ", SD ",
+                                     ui.tags.span(de(sd), class_="ws-zahl"))),
+            ui.tags.p("Exakt: Mitte 6,4, SD 0,9"),
+            ui.tags.p("Neue Schrittzahl: erneut klicken", class_="ws-klein"),
+            class_="ws-info",
+        )
 
 app = App(app_ui, server)
 ```
+
+::: {.callout-note collapse="true" title="Auflösung"}
+**Erst schätzen:** Es geht schnell. Beim ersten Lauf nach dem Laden steht der Spaziergang schon nach 6 Schritten bei 5,7. Bergauf wird jeder Schritt angenommen, deshalb ist der Aufstieg kurz.
+
+**Der Weg:** Waagerechte Stücke sind abgelehnte Vorschläge. Die neue Stelle lag tiefer, der Zufall hat gegen den Schritt entschieden, und du bist stehen geblieben. Der alte Ort wird dann noch einmal notiert. Etwa jeder zweite Vorschlag wird abgelehnt.
+
+**Wenige Schritte:** Mit 200 Schritten ist das Histogramm grob und bei jedem Lauf anders. Der erste Lauf liefert Mitte 6,1 und SD 1,0 statt der exakten 6,4 und 0,9. Auch die ersten Schritte vom Start bei 0 stecken noch mit im Histogramm.
+
+**Viele Schritte:** Mit 5.000 Schritten liegt das Histogramm eng an der Kurve. Mitte und SD weichen bei jedem Lauf höchstens um etwa 0,1 von den exakten Werten ab.
+
+**Erklären:** Jeder Schritt ist ein weiterer Wert in der Stichprobe. Wie bei den Fahrten in Kapitel 1 gilt: Wenige Werte schwanken stark, viele Werte zeigen das Muster. Der Anlauf vom Startpunkt fällt bei 5.000 Schritten außerdem nicht mehr ins Gewicht. In der Praxis wirft man ihn ganz weg.
+:::
+
+## Prüfe dich
+
+::: {.ws-pruefe}
+**Frage 1.** In Kapitel 5 ließ sich der Posterior exakt ausrechnen. Wozu braucht man dann MCMC?
+
+::: {.callout-note collapse="true" title="Lösung"}
+Für Modelle, bei denen es keine Formel gibt. Das ist bei den meisten echten Modellen mit mehreren Parametern so. Die Evidenz im Nenner lässt sich dort nicht ausrechnen. MCMC kommt ohne sie aus, weil es nur Höhen miteinander vergleicht.
+:::
+
+**Frage 2.** Jemand sagt: „MCMC sucht den wahrscheinlichsten Wert von $\theta$.“ Was ist daran schief?
+
+::: {.callout-note collapse="true" title="Lösung"}
+MCMC sucht keinen einzelnen Wert. Es sammelt eine Stichprobe aus dem ganzen Posterior. Der Spaziergang geht absichtlich auch bergab, damit weniger plausible Werte im richtigen Verhältnis vorkommen. Nur so erfährst du, wie breit der Posterior ist, also wie unsicher du bist.
+:::
+
+**Frage 3.** Dein Spaziergang hat 50 Schritte gemacht und liefert als Mitte 5,2. Was sagst du zu diesem Ergebnis?
+
+::: {.callout-note collapse="true" title="Lösung"}
+50 Schritte sind zu wenig. Das Histogramm ist dann noch stark vom Zufall und vom Startpunkt geprägt. Du lässt den Spaziergang länger laufen und prüfst, ob sich Mitte und Breite beruhigen.
+:::
+:::
+
+::: {.callout-tip title="Merksatz"}
+MCMC rechnet den Posterior nicht aus, sondern zieht Stichproben aus ihm: ein Zufallsspaziergang, der sich dort häufig aufhält, wo der Posterior hoch ist. Das Histogramm der besuchten Orte nähert den Posterior an, mit mehr Schritten immer besser.
+:::
+
+## Was du jetzt kannst
+
+Du bist am Ende des Workshops. Der ganze Weg in sieben Sätzen:
+
+1. **Wahrscheinlichkeit** kann heißen „wie oft auf lange Sicht“ oder „wie sicher bin ich mir“. Bayesianisch gilt das zweite.
+2. Das **Bayes-Theorem** sagt, wie aus Vorwissen und Daten neues Wissen wird.
+3. Der **Prior** ist dein Vorwissen als Kurve: bei SmartRail Mitte 8 Minuten, SD 2.
+4. Die **Likelihood** sagt, wie gut die Daten zu jedem möglichen Wert passen: bei fünf Testfahrten am besten zu 6 Minuten.
+5. Der **Posterior** verbindet beides zu Mitte 6,4 Minuten und liefert ein Intervall, in dem der Wert mit 95 % Wahrscheinlichkeit liegt.
+6. Eine **Vorhersage** für die einzelne Fahrt ist breiter als die Schätzung des Durchschnitts.
+7. Gibt es keine Formel, zieht **MCMC** Stichproben aus dem Posterior.
+
+### Erkläre es weiter
+
+Am besten merkst du, was sitzt, wenn du es jemandem erklärst. Schreibe drei Sätze an eine Mitstudentin: Was sind Prior, Likelihood und Posterior? Benutze das SmartRail-Beispiel.
+
+::: {.callout-note collapse="true" title="Lösung"}
+Ein möglicher Text: „Der Prior ist, was ich vor den Daten glaube: Der Hersteller verspricht 8 Minuten Einsparung, ich halte 4 bis 12 für möglich. Die Likelihood sagt, wie gut meine fünf Testfahrten zu jedem möglichen Wert passen, am besten zu ihrem Mittelwert 6. Der Posterior verbindet beides: Ich glaube jetzt an etwa 6,4 Minuten, mit 95 % Wahrscheinlichkeit zwischen 4,6 und 8,2.“
+:::
+
+## Wie es weitergeht
+
+Alle Begriffe und Zeichen des Workshops stehen unter [Begriffe und Formeln](begriffe.qmd). Wie eine vollständige bayesianische Auswertung in der Forschung aussieht, zeigt die Seite [Bayesianische Datenanalyse](https://hannesdiemerling.github.io/Frequent-Reformation/methoden/bayesian/) im Hub „Beyond p-values“. Dort findest du auch die beiden anderen Workshops und weitere Methoden und Ressourcen.
 
 <nav class="workshop-nav" aria-label="Kapitelnavigation">
   <a class="wnav-prev" href="chap6.html"><span class="wnav-dir">Zurück</span><span class="wnav-sub">6 · Vorhersagen</span></a>
