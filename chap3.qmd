@@ -11,7 +11,7 @@ format: html
 
 Kapitel 2 hat das Bayes-Theorem mit seinen vier Bausteinen vorgestellt. Die nächsten drei Kapitel sehen sich die Bausteine einzeln an. Heute ist **der Prior** dran:
 
-$$\underbrace{P(\theta \mid D)}_{\text{Posterior}} = \frac{\overbrace{P(D \mid \theta)}^{\text{Likelihood}} \cdot \overbrace{P(\theta)}^{\text{Prior, heute}}}{\underbrace{P(D)}_{\text{Evidenz}}}$$
+$$\underset{\text{Posterior}}{P(\theta \mid D)} = \frac{\overset{\text{Likelihood}}{P(D \mid \theta)} \cdot \overset{\text{Prior, heute}}{P(\theta)}}{\underset{\text{Evidenz}}{P(D)}}$$
 
 Dabei wechselt das Beispiel zum letzten Mal. Bisher ging es um eine Quote und um eine Ja-Nein-Frage. **Ab jetzt fragen wir: Wie viele Minuten Verspätung spart SmartRail im Schnitt?** Bei dieser Frage bleiben wir bis zum Ende.
 
@@ -25,7 +25,7 @@ Bevor die erste Testfahrt läuft, hast du schon eine Vermutung: SmartRail spart 
 Der Prior $P(\theta)$ ist dein Wissen über $\theta$, bevor du die neuen Daten kennst. Alltagsbeispiel: Bevor du ein neues Restaurant betrittst, erwartest du „wahrscheinlich ganz gut“, weil eine Freundin es empfohlen hat. Das ist dein Prior. Das Essen selbst sind die Daten.
 :::
 
-Geschrieben wird der Prior als $P(\theta)$. In Kapitel 2 hatte $\theta$ zwei mögliche Werte: Störung oder keine Störung. Jetzt ist $\theta$ **die durchschnittliche Verspätungsreduktion in Minuten**, also die Zeit, die SmartRail pro Fahrt im Schnitt einspart. Das kann 6 sein, 6,5 oder auch −2. Aus zwei Balken wird deshalb eine Kurve.
+Geschrieben wird der Prior als $P(\theta)$. In Kapitel 2 hatte $\theta$ zwei mögliche Werte: Störung oder keine Störung. Jetzt ist $\theta$ **die durchschnittliche Einsparung in Minuten**: die Verspätung, die SmartRail pro Fahrt im Schnitt einspart. Das kann 6 sein, 6,5 oder auch −2. Aus zwei Balken wird deshalb eine Kurve.
 
 ::: {.callout-note title="Begriff: Parameter"}
 Ein Parameter ist eine feste, aber unbekannte Zahl, die du schätzen willst. Bei uns: Wie viele Minuten spart SmartRail im Durchschnitt über alle Fahrten? Eine einzelne Fahrt kann davon abweichen, der Durchschnitt ist der Parameter $\theta$.
@@ -42,12 +42,12 @@ Die Standardabweichung, kurz SD, sagt, wie breit eine Glockenkurve ist. Rund 95 
 ::: {.callout-note title="Begriff: Wahrscheinlichkeitsdichte"}
 $\theta$ kann unendlich viele Werte annehmen. Ein einzelner, exakter Wert wie 6,000 Minuten hat deshalb die Wahrscheinlichkeit null. Wahrscheinlichkeiten sind bei einer Kurve **Flächen**: Die Fläche unter der ganzen Kurve ist 100 %, die Fläche zwischen 4 und 12 ist die Wahrscheinlichkeit für „zwischen 4 und 12 Minuten“.
 
-Die Höhe der Kurve heißt Wahrscheinlichkeitsdichte, kurz **Dichte**. Wo die Kurve hoch ist, liegt viel Fläche, dort sind die plausiblen Werte.
+Die Höhe der Kurve heißt Wahrscheinlichkeitsdichte, kurz **Dichte**. Wo die Kurve hoch ist, liegt viel Fläche, dort sind die plausiblen Werte. Bei einer Kurve meint $P(\theta)$ deshalb die Höhe an der Stelle $\theta$, also die Dichte, und keine Wahrscheinlichkeit wie in Kapitel 2.
 :::
 
 ### Drei Arten von Priors
 
-- **Flacher Prior:** Alle Werte gelten als gleich plausibel. Das klingt neutral, ist es aber nicht. Ein flacher Prior behauptet zum Beispiel, 30 Minuten Zeitgewinn seien so plausibel wie 3.
+- **Flacher Prior:** Alle Werte gelten als gleich plausibel. Das klingt neutral, ist es aber nicht. Ein flacher Prior behauptet zum Beispiel, 30 Minuten Einsparung seien so plausibel wie 3.
 - **Schwach informativer Prior:** Er schließt nur unsinnige Werte aus und lässt den Rest offen.
 - **Informativer Prior:** Er nutzt Wissen aus früheren Studien oder Simulationen und legt sich auf einen engeren Bereich fest.
 
@@ -77,7 +77,7 @@ Die App wird geladen. Beim ersten Aufruf kann das bis zu einer Minute dauern.
 
 ```{shinylive-python}
 #| standalone: true
-#| viewerHeight: 546
+#| viewerHeight: 476
 
 from shiny import App, render, ui
 import textwrap
@@ -177,19 +177,30 @@ $(document).on("shiny:sessioninitialized", function () {
   $(".js-range-slider").each(function () {
     var s = $(this).data("ionRangeSlider");
     if (s) { s.update({ prettify_enabled: true,
-                        prettify: function (n) { return String(n).replace(".", ","); } }); }
+                        prettify: function (n) { return String(n).replace(".", ",").replace("-", "−"); } }); }
   });
 });
 """
+
+# Am Handy bekommt der Plot mehr Höhe, weil die Legende dort einspaltig ist
+HANDY_CSS = """
+@media (max-width: 575px) { #prior_plot { height: 340px !important; } }
+"""
+
+def legende_breit(fig, ax, breite_px):
+    """Legende unter dem Plot: zweispaltig, wenn der Plot breit genug ist, sonst einspaltig."""
+    griffe, namen = ax.get_legend_handles_labels()
+    spalten = 2 if (breite_px or 0) >= 500 else 1
+    return fig.legend(griffe, namen, loc="outside lower center", ncols=spalten)
 
 X = np.linspace(-30, 35, 651)
 Y_MAX = 0.42     # höchste Kurve des Reglerbereichs: SD 1 ergibt Dichte 0,40
 
 app_ui = ui.page_fluid(
-    ui.tags.style(APP_CSS),
+    ui.tags.style(APP_CSS + HANDY_CSS),
     ui.tags.script(KOMMA_JS),
     ui.card(
-        ui.card_header("SmartRail: Dein Prior für die Verspätungsreduktion"),
+        ui.card_header("SmartRail: Dein Prior für die Einsparung"),
         ui.layout_columns(
             ui.div(
                 ui.h5("Prior einstellen"),
@@ -202,7 +213,7 @@ app_ui = ui.page_fluid(
             ui.output_ui("info"),
             col_widths={"sm": (6, 6)},
         ),
-        ui.output_plot("prior_plot", height="340px"),
+        ui.output_plot("prior_plot", height=PLOT_H),
     ),
 )
 
@@ -232,7 +243,7 @@ def server(input, output, session):
         ax.set_xlabel("Einsparung θ (Minuten)")
         ax.set_ylabel("Dichte")
         titel(fig, "Dein Prior: Was glaubst du vor den Daten?")
-        legende_unten(fig, ax)
+        legende_breit(fig, ax, session.clientdata.output_width("prior_plot"))
         return fig
 
     @render.ui
@@ -270,11 +281,11 @@ app = App(app_ui, server)
 
 **Mitte 8, SD 10:** Noch immer liegt gut ein Fünftel der Fläche links von 0. Dieser Prior hält es für durchaus möglich, dass SmartRail schadet, und sogar für möglich, dass es 25 Minuten spart. Das passt nicht zu dem, was du weißt.
 
-**Festlegen:** Bei SD 3,5 liegen noch 1,1 % links von 0, ab SD 3 sind es weniger als 1 %. Die Kurve wird dabei schmaler und höher. Die Fläche bleibt immer 100 %.
+**Festlegen:** Bei SD 3,5 liegen noch 1,1 % links von 0, ab SD 3 sind es weniger als 1 %. Die Kurve wird dabei schmaler und höher. Die Fläche bleibt immer 100 %. Anders als in Kapitel 1 zeigt diese App die echte Höhe der Kurve.
 
 **SD 2** ist der Prior aus dem Beispiel: 95 % der Fläche liegen zwischen 4,1 und 11,9 Minuten.
 
-**SD 1** wäre sehr selbstsicher. Du würdest behaupten, die Reduktion liege fast sicher zwischen 6 und 10 Minuten, obwohl noch kein Zug gefahren ist. Was ein so enger Prior anrichtet, siehst du in Kapitel 5.
+**SD 1** wäre sehr selbstsicher. Du würdest behaupten, die Einsparung liege fast sicher zwischen 6 und 10 Minuten, obwohl noch kein Zug gefahren ist. Was ein so enger Prior anrichtet, siehst du in Kapitel 5.
 :::
 
 ## Prüfe dich
@@ -283,7 +294,7 @@ app = App(app_ui, server)
 **Frage 1.** Richtig oder falsch: „Ein flacher Prior ist immer die neutralste Wahl.“
 
 ::: {.callout-note collapse="true" title="Lösung"}
-Falsch. Auch ein flacher Prior behauptet etwas: dass alle Werte gleich plausibel sind. Bei SmartRail hieße das, 30 Minuten Zeitgewinn seien so glaubhaft wie 3, und eine Verschlechterung so glaubhaft wie eine Verbesserung. Das widerspricht dem, was man weiß.
+Falsch. Auch ein flacher Prior behauptet etwas: dass alle Werte gleich plausibel sind. Bei SmartRail hieße das, 30 Minuten Einsparung seien so glaubhaft wie 3, und eine Verschlechterung so glaubhaft wie eine Verbesserung. Das widerspricht dem, was man weiß.
 :::
 
 **Frage 2.** Zwei Kolleginnen haben beide die Mitte 8 gewählt. Anna nimmt SD 1, Bahar nimmt SD 5. Beschreibe in einem Satz, worin sich ihr Vorwissen unterscheidet.
@@ -297,6 +308,8 @@ Anna ist sich sehr sicher: Sie hält fast nur Werte zwischen 6 und 10 Minuten f�
 ::: {.callout-note collapse="true" title="Lösung"}
 Ein Versprechen ist keine Messung. Ein sehr enger Prior würde so tun, als wüsstest du den Wert schon fast genau. Dann könnten ihn die Testfahrten kaum noch korrigieren. Die Breite des Priors soll zeigen, wie viel du wirklich weißt.
 :::
+
+**Sag es weiter.** Erkläre jemandem in zwei Sätzen, was ein Prior ist und was seine Breite bedeutet. Vergleiche danach mit dem Merksatz.
 :::
 
 ::: {.callout-tip title="Merksatz"}
