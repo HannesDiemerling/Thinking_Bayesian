@@ -7,34 +7,60 @@ format: html
 [Dauer: 10 min]{.ws-pill}
 :::
 
-## Theorie: Die Aktualisierung von Wissen
-Menschen sind laufende Informationsverarbeiter. Jeden Tag begegnen uns neue Hinweise, Beobachtungen und Daten. Wenn wir etwas Neues lernen, sollten wir unsere bisherigen Annahmen nicht einfach verwerfen, sondern systematisch aktualisieren.
-Genau diesen Prozess formalisiert das Bayes-Theorem: Es beschreibt, wie sich bestehende Überzeugungen durch neue Evidenz verändern. Aus einer Vorannahme wird durch beobachtete Daten eine aktualisierte Einschätzung.
-Auch in der Statistik, im maschinellen Lernen und in der künstlichen Intelligenz spielt diese Idee eine zentrale Rolle. Überall dort, wo Systeme unter Unsicherheit entscheiden, hilft bayesianisches Denken dabei, neues Wissen logisch mit bisherigem Wissen zu verbinden.
-Kurz gesagt: Das Bayes-Theorem ist eine mathematische Anleitung dafür, aus neuen Informationen klüger zu werden.
+## Worum es geht
 
-Die Formel des Bayes Theorem lautet:
-$$P(\theta|D)=\frac{P(D|\theta)P(\theta)}{P(D)}$$
+In Kapitel 1 wurde die Kurve mit jeder beobachteten Fahrt schmaler. Dein Wissen hat sich also mit den Daten verändert. Die Regel dahinter heißt **Bayes-Theorem**.
 
-Die Variablen:
-* Prior $P(\theta)$: Deine anfängliche Überzeugung über eine Hypothese, bevor du neue Daten kennst.
-* Likelihood $P(D|\theta)$: Die Wahrscheinlichkeit, genau diese Daten zu beobachten, falls die Hypothese wahr ist.
-* Evidenz $P(D)$: Die totale Wahrscheinlichkeit, diese Daten zu beobachten, völlig unabhängig von der Hypothese.
-* Posterior $P(\theta|D)$: Deine aktualisierte Überzeugung über die Hypothese, nachdem du die Evidenz integriert hast.
+Um sie zu üben, wechseln wir kurz die Frage. Statt um die Pünktlichkeitsquote geht es um eine einfache Ja-Nein-Frage: **Ein Alarm geht los. Ist wirklich etwas kaputt?** Danach kannst du die vier Bausteine des Bayes-Theorems benennen und erklären, warum ein Alarm oft ein Fehlalarm ist.
+
+## Theorie: Wissen mit Daten aktualisieren
+
+Du hörst morgens im Radio: „Stellwerksstörung bei Stuttgart.“ Sofort schätzt du deine Chance auf einen pünktlichen Zug niedriger ein. Du wirfst dein Vorwissen nicht weg, **du passt es an**.
+
+Genau das beschreibt das Bayes-Theorem: Aus dem, was du vorher wusstest, und einer neuen Beobachtung wird eine neue Einschätzung. Dafür brauchst du eine Schreibweise.
+
+::: {.callout-note title="Begriff: Bedingte Wahrscheinlichkeit und der senkrechte Strich"}
+$P(A)$ heißt: die Wahrscheinlichkeit von $A$. Das $P$ kommt vom englischen „probability“.
+
+Der senkrechte Strich bedeutet **„gegeben“** oder „wenn ich schon weiß, dass“. $P(\text{nass} \mid \text{Regen})$ ist die Wahrscheinlichkeit, dass die Straße nass ist, wenn es regnet. Sie ist fast 100 %.
+
+Die Reihenfolge zählt: $P(\text{Regen} \mid \text{nass})$ ist viel kleiner. Die Straße kann auch nass sein, weil jemand sie gereinigt hat.
+:::
+
+Für unsere Frage sieht das Bayes-Theorem so aus:
+
+$$P(\text{Störung} \mid \text{Alarm}) = \frac{P(\text{Alarm} \mid \text{Störung}) \cdot P(\text{Störung})}{P(\text{Alarm})}$$
+
+Die Formel hat **vier Bausteine**. Jeder hat einen eigenen Namen:
+
+| Baustein | Zeichen | In Worten |
+|----------|--------------------|----------------------------------------|
+| **Prior** | $P(\text{Störung})$ | Wie wahrscheinlich ist eine Störung, bevor du vom Alarm weißt? |
+| **Likelihood** | $P(\text{Alarm} \mid \text{Störung})$ | Wie wahrscheinlich ist der Alarm, wenn wirklich eine Störung vorliegt? |
+| **Evidenz** | $P(\text{Alarm})$ | Wie wahrscheinlich ist ein Alarm insgesamt, mit oder ohne Störung? |
+| **Posterior** | $P(\text{Störung} \mid \text{Alarm})$ | Wie wahrscheinlich ist eine Störung, nachdem der Alarm kam? |
+
+In einem Satz: **Posterior = Likelihood mal Prior, geteilt durch die Evidenz.** Der Prior ist dein Wissen vorher, der Posterior dein Wissen nachher.
 
 ## Beispiel SmartRail: Das Diagnosemodul
-SmartRail verfügt über ein Diagnosemodul, das Weichenstörungen auf der Strecke automatisch erkennen soll. Auf der Leitstelle geht ein Alarm ein. Du fragst dich, mit welcher Wahrscheinlichkeit tatsächlich eine Weichenstörung vorliegt.
 
-Dein Vorwissen $P(\theta)$ (Prior) besagt, dass Weichenstörungen selten sind. Lediglich an 3 % aller Betriebstage tritt eine tatsächliche Störung auf. Die Likelihood $P(D|\theta)$ besagt: Wenn eine echte Weichenstörung vorliegt, erkennt SmartRail sie mit einer Wahrscheinlichkeit von 95 %.
+SmartRail hat ein Diagnosemodul. Es soll Weichenstörungen auf der Strecke erkennen und die Leitstelle warnen. Du sitzt in der Leitstelle, und der Alarm geht los. Drei Zahlen kennst du aus den Unterlagen:
 
-Allerdings produziert das System auch Fehlalarme. An störungsfreien Tagen schlägt SmartRail trotzdem in 8 % der Fälle falschen Alarm. Diese Fehlalarmrate bildet zusammen mit der echten Erkennungsrate die Evidenz $P(D)$. Das Bayes Theorem berechnet den Posterior $P(\theta|D)$: die exakte Wahrscheinlichkeit für eine tatsächliche Weichenstörung, nachdem der Alarm bereits eingegangen ist.
+- **Störungen sind selten.** An 3 % aller Betriebstage gibt es wirklich eine Weichenstörung. Das ist der Prior.
+- **Das Modul ist aufmerksam.** Liegt eine Störung vor, schlägt es in 95 % der Fälle an. Das ist die Likelihood, hier auch Erkennungsrate genannt.
+- **Das Modul irrt sich manchmal.** An störungsfreien Tagen gibt es in 8 % der Fälle trotzdem Alarm. Das ist die Fehlalarmrate.
+
+Die Evidenz steht nicht in den Unterlagen. Sie ergibt sich aus den drei Zahlen: Ein Alarm kommt entweder von einer echten Störung oder von einem Fehlalarm. Wie man das rechnet, zeigt die Auflösung.
 
 ## Deine Aufgabe
-Spiele mit den Reglern in der interaktiven Applikation.
 
-1. **Beobachten:** Stelle den Prior auf 3 % und die Likelihood auf 95 %. Setze die Fehlalarmrate auf 8 %.
-2. **Analysieren:** Der Posterior Balken zeigt dir die tatsächliche Wahrscheinlichkeit für eine Weichenstörung bei einem SmartRail-Alarm.
-3. **Verstehen:** Erhöhe z.B. die Fehlalarmrate. Beobachte, wie die Wahrscheinlichkeit für eine echte Störung massiv sinkt, obwohl der Alarm real ist. Ein System mit vielen Fehlalarmen entwertet jeden einzelnen Alarm.
+Die App rechnet das Bayes-Theorem für dich. Der Balken „Vor dem Alarm“ zeigt den Prior, der Balken „Nach dem Alarm“ den Posterior.
+
+1. **Erst schätzen.** Der Alarm geht los. Wie wahrscheinlich ist eine echte Störung? Notiere deine Zahl, bevor du auf die App schaust.
+2. **Vergleichen.** Die Regler stehen auf 3 %, 95 % und 8 %. Was zeigt der Balken „Nach dem Alarm“? Wie weit lagst du daneben?
+3. **Fehlalarme senken.** Verkleinere die Fehlalarmrate Schritt für Schritt. Ab welchem Wert ist bei einem Alarm in mehr als der Hälfte der Fälle wirklich etwas kaputt?
+4. **Häufige Störungen.** Stelle die Fehlalarmrate zurück auf 8 % und die Tage mit Störung auf 50 %. Wie wahrscheinlich ist die Störung jetzt?
+5. **Erklären.** Das Modul erkennt 95 % aller Störungen. Warum ist ein Alarm trotzdem meistens falsch?
 
 ::: {.ws-loading}
 Die App wird geladen. Beim ersten Aufruf kann das bis zu einer Minute dauern.
@@ -42,64 +68,248 @@ Die App wird geladen. Beim ersten Aufruf kann das bis zu einer Minute dauern.
 
 ```{shinylive-python}
 #| standalone: true
-#| viewerHeight: 650
+#| viewerHeight: 430
 
 from shiny import App, render, ui
+import textwrap
+import numpy as np
 import matplotlib.pyplot as plt
+from matplotlib.ticker import FuncFormatter
+from matplotlib.layout_engine import ConstrainedLayoutEngine
+
+# ---------------------------------------------------------------
+# Gemeinsamer Kopf aller Workshop-Apps (siehe App-Vorlage.md)
+# ---------------------------------------------------------------
+# Farben des Hubs mit festen Rollen
+NAVY  = "#2A3F66"   # das Neue, die Hauptreihe (SmartRail)
+GRAU  = "#8A94A6"   # das Alte, die Vergleichsreihe
+CORAL = "#E27C5C"   # Hervorhebung: aktueller Wert, Schwelle
+TEAL  = "#4FA8A0"   # zweite Hervorhebung, Hilfslinien
+SAND  = "#E8C9A4"   # Flächen, Bereiche
+INK   = "#1B2436"   # Text, Achsen
+
+PLOT_H = "270px"    # feste Höhe jedes Plots, in jeder Fensterbreite
+
+plt.rcParams.update({
+    "font.size": 10.5,
+    "axes.labelsize": 10.5, "xtick.labelsize": 10, "ytick.labelsize": 10,
+    "legend.fontsize": 9.5, "legend.frameon": False,
+    "axes.spines.top": False, "axes.spines.right": False,
+    "axes.edgecolor": INK, "axes.labelcolor": INK, "text.color": INK,
+    "xtick.color": INK, "ytick.color": INK,
+})
+
+def de(x, n=1):
+    """Zahl mit Dezimalkomma: de(2.5) ergibt 2,5"""
+    return f"{x:.{n}f}".replace(".", ",")
+
+def de_ganz(x):
+    """Ganze Zahl mit Tausenderpunkt: de_ganz(5000) ergibt 5.000"""
+    return f"{x:,.0f}".replace(",", ".")
+
+def titel(fig, text, breite=26):
+    """Titel über die ganze Figur setzen und nach höchstens 26 Zeichen umbrechen.
+    So passt er auch auf ein Handy (Plot rund 290 px breit).
+    Ein eigener Zeilenumbruch im Text bleibt erhalten."""
+    zeilen = [textwrap.fill(z, breite) for z in text.split("\n")]
+    return fig.suptitle("\n".join(zeilen), fontsize=11, fontweight="bold")
+
+class _Layout(ConstrainedLayoutEngine):
+    # Shiny ersetzt layout="constrained" sonst stillschweigend durch "tight".
+    # Mit diesem Schalter bleibt Constrained Layout aktiv: Titel, Achsentexte
+    # und die Legende unter dem Plot bekommen ihren Platz, nichts wird abgeschnitten.
+    _adjust_compatible = True
+
+def figur(*args, **kw):
+    """Wie plt.subplots, aber mit Constrained Layout, das Shiny nicht überschreibt."""
+    fig, ax = plt.subplots(*args, **kw)
+    fig.set_layout_engine(_Layout())
+    return fig, ax
+
+def legende_unten(fig, ax, **kw):
+    """Legende unter den Plot setzen, außerhalb der Datenfläche.
+    Braucht eine Figur aus figur(), dann macht matplotlib selbst Platz dafür."""
+    griffe, namen = ax.get_legend_handles_labels()
+    return fig.legend(griffe, namen, loc="outside lower center", ncols=1, **kw)
+
+APP_CSS = """
+@font-face { font-family: "Inter"; font-weight: 100 900; font-display: swap;
+  src: url("../assets/fonts/inter-latin.woff2") format("woff2"); }
+html, body { background: #fff; }
+body { font-family: "Inter", system-ui, -apple-system, "Segoe UI", sans-serif; color: #1B2436; }
+.container-fluid { padding: 0; }
+.card { border: 0; border-radius: 0; box-shadow: none; margin: 0 !important; }
+.card-header { background: #2A3F66; color: #fff; font-weight: 700; border-radius: 0 !important; }
+.card-body { padding: .75rem 1rem; }
+h5 { font-size: 1rem; font-weight: 700; margin-bottom: .75rem; }
+.control-label { font-size: .92rem; }
+.irs--shiny .irs-bar { background: #2A3F66; border-color: #2A3F66; }
+.irs--shiny .irs-handle { background: #2A3F66; border-color: #2A3F66; }
+.irs--shiny .irs-single { background: #2A3F66; }
+.shiny-input-container { width: 100% !important; }
+.irs--shiny .irs-single, .irs--shiny .irs-min, .irs--shiny .irs-max { font-variant-numeric: tabular-nums; }
+.bslib-grid { margin-bottom: 0 !important; }
+.shiny-plot-output { margin-bottom: 0; }
+/* Infofeld: feste Zeilenzahl, jede Zeile einzeilig, Ziffern gleicher Breite.
+   So springt beim Verstellen nichts. */
+.ws-info { background: #F7F2EA; border-radius: 10px; padding: 12px 14px; font-size: .92rem; }
+.ws-zahl { font-variant-numeric: tabular-nums; }
+.ws-info p { margin: 2px 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.ws-info .ws-klein { font-size: .82rem; color: #5b6577; margin-top: 8px; }
+.shiny-html-output.recalculating, .shiny-plot-output.recalculating { opacity: 1; }
+:focus-visible { outline: 3px solid #E27C5C; outline-offset: 2px; }
+"""
+# ---------------------------------------------------------------
+
+def rechne(prior_pz, erkennung_pz, fehlalarm_pz):
+    """Bayes-Theorem. Eingaben in ganzen Prozent.
+    Gibt Evidenz und Posterior zurück, dazu die Zahl der Alarme und der
+    echten Störungen unter 10.000 Tagen (bei ganzen Prozenten ganze Zahlen)."""
+    echt = prior_pz * erkennung_pz                    # Tage mit Störung und Alarm
+    falsch = (100 - prior_pz) * fehlalarm_pz          # Tage ohne Störung mit Alarm
+    alarme = echt + falsch
+    evidenz = alarme / 10000.0
+    posterior = echt / alarme if alarme > 0 else 0.0
+    return evidenz, posterior, alarme, echt
 
 app_ui = ui.page_fluid(
+    ui.tags.style(APP_CSS),
     ui.card(
-        ui.card_header("SmartRail: Diagnosemodul Weichenstörung"),
+        ui.card_header("SmartRail: Ist der Alarm echt?"),
+        # Zeile 1: die drei Regler. Zeile 2: Plot und Kernzahlen.
         ui.layout_columns(
-            ui.div(
-                ui.h5("Prior"),
-                ui.input_slider("prior", "Weichenstörungen generell (%)", 1, 100, 3),
-                ui.h5("Likelihood"),
-                ui.input_slider("likelihood", "Erkennung bei echter Störung (%)", 1, 100, 95),
-                ui.h5("Fehlalarme"),
-                ui.input_slider("false_positive", "Alarm OHNE echte Störung (%)", 1, 100, 8),
-            ),
-            ui.output_plot("bayes_plot"),
-            col_widths=(4, 8)
-        )
-    )
+            ui.input_slider("prior", "Tage mit Störung (%)", 1, 100, 3),
+            ui.input_slider("likelihood", "Erkennungsrate (%)", 1, 100, 95),
+            ui.input_slider("false_positive", "Fehlalarmrate (%)", 1, 100, 8),
+            col_widths={"sm": (4, 4, 4)},
+        ),
+        ui.layout_columns(
+            ui.output_plot("bayes_plot", height=PLOT_H),
+            ui.output_ui("info"),
+            col_widths={"sm": (6, 6)},
+        ),
+    ),
 )
 
 def server(input, output, session):
+
     @render.plot
     def bayes_plot():
-        p_prior = input.prior() / 100.0
-        p_likelihood = input.likelihood() / 100.0
-        p_false_positive = input.false_positive() / 100.0
-        
-        p_evidence = (p_likelihood * p_prior) + (p_false_positive * (1 - p_prior))
-        p_posterior = (p_likelihood * p_prior) / p_evidence if p_evidence > 0 else 0
-        
-        fig, ax = plt.subplots(figsize=(8, 5), layout="constrained")
-        
-        categories = ['Prior\n(Vorwissen)', 'Posterior\n(Aktualisiertes Wissen)']
-        values = [p_prior * 100, p_posterior * 100]
-        
-        bars = ax.bar(categories, values, color=['#34495e', '#e67e22'])
-        
-        ax.set_ylim(0, 108)
-        ax.set_yticks([0, 20, 40, 60, 80, 100])
-        ax.set_ylabel("Wahrscheinlichkeit in Prozent")
-        ax.set_title("Wahrscheinlichkeit einer Weichenstörung\nbei SmartRail-Alarm")
-        
-        for bar in bars:
-            height = bar.get_height()
-            ax.text(bar.get_x() + bar.get_width()/2., height + 2,
-                    f'{height:.1f} %',
-                    ha='center', va='bottom', fontweight='bold')
-                    
-        ax.spines['top'].set_visible(False)
-        ax.spines['right'].set_visible(False)
-        
+        prior = input.prior()
+        _, posterior, _, _ = rechne(prior, input.likelihood(), input.false_positive())
+        werte = [float(prior), 100.0 * posterior]
+
+        fig, ax = figur()
+        balken = ax.bar([0, 1], werte, width=0.55, color=[GRAU, NAVY])
+        for b, w in zip(balken, werte):
+            ax.text(b.get_x() + b.get_width() / 2, w + 2.5, f"{de(w)} %",
+                    ha="center", va="bottom", fontweight="bold")
+
+        ax.set_xlim(-0.6, 1.6)
+        ax.set_ylim(0, 118)
+        ax.set_xticks([0, 1])
+        ax.set_xticklabels(["Vor dem\nAlarm\n(Prior)", "Nach dem\nAlarm\n(Posterior)"])
+        ax.set_yticks([0, 25, 50, 75, 100])
+        ax.set_ylabel("Wahrscheinlichkeit (%)")
+        titel(fig, "Wie wahrscheinlich ist\neine Weichenstörung?")
         return fig
+
+    @render.ui
+    def info():
+        prior = input.prior()
+        evidenz, posterior, alarme, echt = rechne(prior, input.likelihood(), input.false_positive())
+        return ui.div(
+            ui.tags.p(ui.tags.strong("Störung bei Alarm: ",
+                                     ui.tags.span(f"{de(100 * posterior)} %", class_="ws-zahl"))),
+            ui.tags.p("Alarm an ",
+                      ui.tags.span(f"{de(100 * evidenz)} %", class_="ws-zahl"), " aller Tage"),
+            ui.tags.p("Je 10.000 Tage: ",
+                      ui.tags.span(de_ganz(alarme), class_="ws-zahl"), " Alarme"),
+            ui.tags.p("Davon echte Störung: ",
+                      ui.tags.span(de_ganz(echt), class_="ws-zahl")),
+            ui.tags.p("Vor dem Alarm: ",
+                      ui.tags.span(f"{de(float(prior))} %", class_="ws-zahl"),
+                      " Störung", class_="ws-klein"),
+            class_="ws-info",
+        )
 
 app = App(app_ui, server)
 ```
+
+::: {.callout-note collapse="true" title="Auflösung"}
+Mit den Startwerten zeigt die App **26,9 %**. Nur etwa jeder vierte Alarm ist echt. Die meisten Menschen schätzen deutlich höher, weil sie an die 95 % denken.
+
+Am leichtesten siehst du es, wenn du Tage zählst. Stell dir **10.000 Betriebstage** vor:
+
+| | Alarm | kein Alarm | Summe |
+|---|---|---|---|
+| Störung | 285 | 15 | 300 |
+| keine Störung | 776 | 8.924 | 9.700 |
+| Summe | 1.061 | 8.939 | 10.000 |
+
+An 300 Tagen gibt es eine Störung, 95 % davon werden erkannt: 285. An 9.700 Tagen ist alles in Ordnung, an 8 % davon klingelt es trotzdem: 776. **Von 1.061 Alarmen sind nur 285 echt.** Das sind 26,9 %.
+
+Dieselbe Rechnung als Formel: Die Evidenz ist $0{,}95 \cdot 0{,}03 + 0{,}08 \cdot 0{,}97 = 0{,}1061$. Der Posterior ist $0{,}95 \cdot 0{,}03$ geteilt durch $0{,}1061$, also $0{,}269$.
+
+**Fehlalarme senken:** Bei einer Fehlalarmrate von 3 % sind 49,5 % der Alarme echt, bei 2 % sind es 59,5 %. Erst ab 2 % ist ein Alarm öfter echt als falsch.
+
+**Häufige Störungen:** Mit Störungen an 50 % der Tage zeigt die App 92,2 %. Das Modul ist dasselbe geblieben. Geändert hat sich nur der Prior.
+
+**Die Erklärung:** Störungsfreie Tage sind so viel häufiger, dass schon 8 % Fehlalarme mehr Alarme erzeugen als alle echten Störungen zusammen.
+:::
+
+## Von Störung und Alarm zu θ und D
+
+In Büchern und in den nächsten Kapiteln steht das Bayes-Theorem meist mit zwei Buchstaben:
+
+$$P(\theta \mid D) = \frac{P(D \mid \theta) \cdot P(\theta)}{P(D)}$$
+
+::: {.callout-note title="Begriff: Theta und D"}
+$\theta$ ist der griechische Buchstabe **Theta**. Er steht für das, was du nicht weißt und herausfinden willst. $D$ steht für die **Daten**, also das, was du beobachtet hast.
+
+Im Diagnose-Beispiel ist $\theta$ die Frage „Störung, ja oder nein?“, und $D$ ist der Alarm.
+:::
+
+| Baustein | Mit Buchstaben | Im Diagnose-Beispiel |
+|---|---|---|
+| Prior | $P(\theta)$ | $P(\text{Störung})$ = 3 % |
+| Likelihood | $P(D \mid \theta)$ | $P(\text{Alarm} \mid \text{Störung})$ = 95 % |
+| Evidenz | $P(D)$ | $P(\text{Alarm})$ = 10,6 % |
+| Posterior | $P(\theta \mid D)$ | $P(\text{Störung} \mid \text{Alarm})$ = 26,9 % |
+
+In diesem Kapitel hatte $\theta$ nur **zwei mögliche Werte**: Störung oder keine Störung. Deshalb reichten zwei Balken. Ab Kapitel 3 ist $\theta$ eine Zahl mit vielen möglichen Werten. Aus den Balken wird dann eine Kurve. Die Formel bleibt dieselbe.
+
+## Prüfe dich
+
+::: {.ws-pruefe}
+**Frage 1.** Ein Schnelltest erkennt 95 % aller Erkrankten. Er schlägt bei dir an. Warum weißt du damit noch nicht, wie wahrscheinlich du krank bist?
+
+::: {.callout-note collapse="true" title="Lösung"}
+Die 95 % sind die Likelihood: $P(\text{Test schlägt an} \mid \text{krank})$. Dich interessiert der Posterior: $P(\text{krank} \mid \text{Test schlägt an})$. Dafür fehlen zwei Angaben: wie häufig die Krankheit ist (Prior) und wie oft der Test bei Gesunden anschlägt (Fehlalarmrate).
+:::
+
+**Frage 2.** Im Diagnose-Beispiel kommen die Zahlen 95 % und 26,9 % vor. Welche gehört zu $P(\text{Alarm} \mid \text{Störung})$, welche zu $P(\text{Störung} \mid \text{Alarm})$? Sage beide in Worten.
+
+::: {.callout-note collapse="true" title="Lösung"}
+$P(\text{Alarm} \mid \text{Störung})$ = 95 %: Wenn eine Störung da ist, kommt fast immer ein Alarm. $P(\text{Störung} \mid \text{Alarm})$ = 26,9 %: Wenn ein Alarm kommt, ist nur in etwa einem von vier Fällen eine Störung da. Die beiden zu verwechseln ist der häufigste Fehler beim Bayes-Theorem.
+:::
+
+**Frage 3.** Rechne mit 10.000 Tagen: Störungen gibt es an 10 % der Tage, die Erkennungsrate ist 90 %, die Fehlalarmrate 10 %. Wie wahrscheinlich ist eine Störung bei Alarm? Prüfe dein Ergebnis mit der App.
+
+::: {.callout-note collapse="true" title="Lösung"}
+1.000 Tage mit Störung, davon 900 erkannt. 9.000 Tage ohne Störung, davon 900 mit Fehlalarm. Zusammen 1.800 Alarme, 900 davon echt: **50 %**. Die App zeigt mit den Reglern 10, 90 und 10 dasselbe.
+:::
+:::
+
+::: {.callout-tip title="Merksatz"}
+Das Bayes-Theorem macht aus Vorwissen und Daten neues Wissen: Posterior = Likelihood mal Prior, geteilt durch die Evidenz. Ein Alarm sagt wenig, wenn das Gesuchte selten ist und Fehlalarme häufig sind.
+:::
+
+Die vier Bausteine stehen zum Nachschlagen unter [Begriffe und Formeln](begriffe.qmd).
+
+## Wie es weitergeht
+
+Die nächsten drei Kapitel nehmen die Formel auseinander: erst der Prior, dann die Likelihood, dann der Posterior. Dabei wechselt das Beispiel zum letzten Mal: Ab jetzt geht es um die Minuten, die SmartRail einspart.
 
 <nav class="workshop-nav" aria-label="Kapitelnavigation">
   <a class="wnav-prev" href="chap1.html"><span class="wnav-dir">Zurück</span><span class="wnav-sub">1 · Wahrscheinlichkeitsbegriffe</span></a>
