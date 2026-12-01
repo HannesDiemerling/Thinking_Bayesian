@@ -17,20 +17,22 @@ Dieses Kapitel ist ein Ausblick. Du musst MCMC nicht selbst programmieren, das �
 
 Der schwierige Teil des Bayes-Theorems ist der Nenner, die Evidenz $P(D)$:
 
-$$\underbrace{P(\theta \mid D)}_{\text{Posterior}} = \frac{\overbrace{P(D \mid \theta)}^{\text{Likelihood}} \cdot \overbrace{P(\theta)}^{\text{Prior}}}{\underbrace{P(D)}_{\text{Evidenz, das Problem}}}$$
+$$\underset{\text{Posterior}}{P(\theta \mid D)} = \frac{\overset{\text{Likelihood}}{P(D \mid \theta)} \cdot \overset{\text{Prior}}{P(\theta)}}{\underset{\text{Evidenz, das Problem}}{P(D)}}$$
 
 Für die Evidenz muss man Prior mal Likelihood über **alle** möglichen Werte von $\theta$ aufsummieren. Bei unendlich vielen Werten heißt so eine Summe Integral. In Kapitel 5 ließ es sich lösen, weil Prior und Likelihood beide Glockenkurven waren.
 
 Echte Modelle haben oft viele Parameter gleichzeitig: einen für die Tageszeit, einen für das Wetter, einen für die Auslastung. **Dann lässt sich das Integral nicht mehr als Formel hinschreiben.**
 
+Einfach alle Kombinationen durchzuprobieren scheitert ebenfalls. Bei zehn Parametern mit je 100 möglichen Werten wären es 100 hoch 10 Kombinationen. Das ist eine 1 mit 20 Nullen.
+
 ### Die Idee: Stichproben statt Formel
 
-MCMC rechnet den Posterior nicht aus. **Es zieht Stichproben aus dem Posterior**: viele einzelne Werte von $\theta$, plausible Werte häufig, unplausible selten. Zeichnest du diese Werte als Histogramm, sieht es aus wie die Posterior-Kurve. Je mehr Werte, desto genauer.
+MCMC rechnet den Posterior nicht aus. **Es zieht Stichproben aus dem Posterior**: viele einzelne Werte von $\theta$, plausible Werte häufig, unplausible selten. Ein Histogramm zeigt mit Balken, wie oft Werte in jedem Bereich vorkommen. Zeichnest du die gezogenen Werte so, sieht das Bild aus wie die Posterior-Kurve. Je mehr Werte, desto genauer.
 
 Der Trick dabei: MCMC muss immer nur **zwei Werte miteinander vergleichen**. Welcher von beiden ist plausibler, und wie viel? Dafür reicht Prior mal Likelihood. Die Evidenz steht bei beiden im Nenner und kürzt sich weg.
 
 ::: {.callout-note title="Begriff: MCMC"}
-MCMC steht für „Markov Chain Monte Carlo“. **Monte Carlo** heißt: mit Zufallszahlen rechnen. **Markov-Kette** heißt: eine Folge von Schritten, bei der jeder Schritt nur vom aktuellen Ort abhängt. Zusammen: ein Zufallsspaziergang, dessen besuchte Orte eine Stichprobe aus dem Posterior bilden.
+MCMC steht für „Markov Chain Monte Carlo“. **Monte Carlo** heißt: mit Zufallszahlen rechnen. **Markov-Kette** heißt: eine Folge von Schritten, bei der jeder Schritt nur vom aktuellen Ort abhängt. Zusammen: ein Zufallsspaziergang, dessen besuchte Orte eine Stichprobe aus dem Posterior bilden. Die einfache Variante in diesem Kapitel heißt Metropolis-Algorithmus.
 
 Alltagsbeispiel: Du willst wissen, wo sich Leute in einem Park am liebsten aufhalten. Du folgst einer Person und notierst jede Minute ihren Ort. Nach einem Tag zeigen deine Notizen die beliebten Stellen.
 :::
@@ -57,7 +59,7 @@ Warum gehst du manchmal bergab? Würdest du nur bergauf gehen, bliebest du am Gi
 Die App geht den Spaziergang für dich. Das erste Bild zeigt den Weg der ersten 100 Schritte: welchen Wert du bei welchem Schritt besucht hast. Das zweite Bild zeigt das Histogramm aller besuchten Orte und zum Vergleich die exakte Posterior-Kurve aus Kapitel 5. Eine neue Schrittzahl gilt erst, wenn du wieder auf „Spaziergang starten“ klickst.
 
 1. **Erst schätzen.** Der Spaziergang beginnt bei 0, weit weg vom Gipfel bei 6,4. Wie lange dauert es etwa, bis er in der Gegend um 6 ankommt: 5 Schritte, 50 oder 500?
-2. **Der Weg.** Die App hat beim Laden 200 Schritte gemacht. Suche im ersten Bild waagerechte Stücke. Was ist dort passiert?
+2. **Der Weg.** Die App hat beim Laden 200 Schritte gemacht. Suche im ersten Bild längere waagerechte Stücke, die über mehrere Schritte reichen. Was ist dort passiert?
 3. **Wenige Schritte.** Passt das Histogramm schon zur exakten Kurve? Klicke dreimal auf „Spaziergang starten“. Sieht es jedes Mal gleich aus?
 4. **Viele Schritte.** Stelle 5.000 Schritte ein und klicke erneut. Vergleiche im Infofeld Mitte und SD der Simulation mit den exakten Werten.
 5. **Erklären.** Warum passt das Histogramm mit vielen Schritten besser?
@@ -232,8 +234,8 @@ def server(input, output, session):
         orte = orte_wert.get()
         fig, ax = figur()
         if orte is not None:
-            weg = orte[:WEG_MAX]
-            ax.plot(np.arange(1, len(weg) + 1), weg, color=NAVY, linewidth=1.5,
+            weg = np.concatenate([[0.0], orte[:WEG_MAX]])   # Schritt 0 ist der Startpunkt
+            ax.plot(np.arange(0, len(weg)), weg, color=NAVY, linewidth=1.5,
                     drawstyle="steps-post",
                     label="Besuchter Wert je Schritt")
         ax.axhline(ZIEL_MITTE, color=CORAL, linestyle="dotted", linewidth=2,
@@ -294,7 +296,7 @@ app = App(app_ui, server)
 ::: {.callout-note collapse="true" title="Auflösung"}
 **Erst schätzen:** Es geht schnell. Beim ersten Lauf nach dem Laden steht der Spaziergang schon nach 6 Schritten bei 5,7. Bergauf wird jeder Schritt angenommen, deshalb ist der Aufstieg kurz.
 
-**Der Weg:** Waagerechte Stücke sind abgelehnte Vorschläge. Die neue Stelle lag tiefer, der Zufall hat gegen den Schritt entschieden, und du bist stehen geblieben. Der alte Ort wird dann noch einmal notiert. Etwa jeder zweite Vorschlag wird abgelehnt.
+**Der Weg:** Längere waagerechte Stücke sind abgelehnte Vorschläge. Die neue Stelle lag tiefer, der Zufall hat gegen den Schritt entschieden, und du bist stehen geblieben. Der alte Ort wird dann noch einmal notiert. Etwa jeder zweite Vorschlag wird abgelehnt.
 
 **Wenige Schritte:** Mit 200 Schritten ist das Histogramm grob und bei jedem Lauf anders. Der erste Lauf liefert Mitte 6,1 und SD 1,0 statt der exakten 6,4 und 0,9. Auch die ersten Schritte vom Start bei 0 stecken noch mit im Histogramm.
 
@@ -323,6 +325,8 @@ MCMC sucht keinen einzelnen Wert. Es sammelt eine Stichprobe aus dem ganzen Post
 ::: {.callout-note collapse="true" title="Lösung"}
 50 Schritte sind zu wenig. Das Histogramm ist dann noch stark vom Zufall und vom Startpunkt geprägt. Du lässt den Spaziergang länger laufen und prüfst, ob sich Mitte und Breite beruhigen.
 :::
+
+**Sag es weiter.** Erkläre jemandem in zwei Sätzen, wozu MCMC dient und wie es im Groben arbeitet. Vergleiche danach mit dem Merksatz.
 :::
 
 ::: {.callout-tip title="Merksatz"}
@@ -341,7 +345,7 @@ Du bist am Ende des Workshops. Der ganze Weg in sieben Sätzen:
 6. Eine **Vorhersage** für die einzelne Fahrt ist breiter als die Schätzung des Durchschnitts.
 7. Gibt es keine Formel, zieht **MCMC** Stichproben aus dem Posterior.
 
-### Erkläre es weiter
+### Sag den ganzen Workshop weiter
 
 Am besten merkst du, was sitzt, wenn du es jemandem erklärst. Schreibe drei Sätze an eine Mitstudentin: Was sind Prior, Likelihood und Posterior? Benutze das SmartRail-Beispiel.
 
