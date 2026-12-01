@@ -7,30 +7,70 @@ format: html
 [Dauer: 10 min]{.ws-pill}
 :::
 
-## Theorie: Die Synthese von Vorwissen und Fakten
-In der bayesianischen Statistik ist die Berechnung des Posteriors $P(\theta|D)$ das entscheidende Ziel. Der Posterior repräsentiert deine aktualisierte Überzeugung, basierend auf den neuen Daten aktualisierten Vorurteile. Er ist das logische Resultat, wenn du dein theoretisches Vorwissen (den Prior $P(\theta)$) mit den empirischen Fakten (der Likelihood $P(D|\theta)$) kombinierst.
+## Worum es geht
 
-Das Bayes-Theorem fungiert hierbei als mathematischer Aktualisierungsmechanismus. Es zeigt, wie vorhandenes Vorwissen mit neuen Daten kombiniert wird, um zu einer rational aktualisierten Einschätzung zu gelangen.
-Je nach Fragestellung kann dieses Ergebnis unterschiedliche Formen annehmen: Bei der Parameterschätzung erhalten wir eine Posterior-Verteilung über einen unbekannten Parameter, etwa die wahre Pünktlichkeitsquote von SmartRail. Bei einem Hypothesen- oder Modellvergleich erhalten wir dagegen aktualisierte Wahrscheinlichkeiten für konkurrierende Theorien, Modelle oder Annahmen.
+Der Hersteller verspricht 8 Minuten. Deine fünf Testfahrten zeigen im Schnitt 6. **Was glaubst du jetzt?** Die Antwort gibt der **Posterior**. In ihm kommen Prior und Likelihood zusammen:
 
-Bayesianische Inferenz liefert damit nicht einfach eine isolierte Punktschätzung oder eine starre Ja-Nein-Entscheidung. Sie macht explizit, wie plausibel verschiedene Parameterwerte, Hypothesen oder Modelle nach Berücksichtigung der beobachteten Daten sind.
+$$\underbrace{P(\theta \mid D)}_{\text{Posterior, heute}} = \frac{\overbrace{P(D \mid \theta)}^{\text{Likelihood}} \cdot \overbrace{P(\theta)}^{\text{Prior}}}{\underbrace{P(D)}_{\text{Evidenz}}}$$
 
-Ein massiver Vorteil von Posterior-Verteilungen ist die direkte Berechnung von Glaubwürdigkeitsintervallen (Credible Intervals). Klassische Konfidenzintervalle sind konzeptionell schwer zu verstehen und werden in der Praxis häufig falsch interpretiert. Das bayesianische Glaubwürdigkeitsintervall liefert dagegen exakt die Aussage, die Menschen intuitiv suchen: "Mit 95 % Wahrscheinlichkeit liegt der wahre Wert $\theta$ in genau diesem Bereich".
+Danach kannst du vorhersagen, wohin der Posterior rückt, und sein Intervall in einem Satz deuten.
 
-## Beispiel SmartRail: Die aktualisierte Überzeugung
-Du möchtest die wahre durchschnittliche Verspätungsreduktion $\theta$ durch SmartRail auf der Pilotstrecke bestimmen.
+## Theorie: Vorwissen und Daten zusammenführen
 
-Dein Prior $P(\theta)$ basiert auf Simulationen und Herstellerangaben. Du gehst von 8 Minuten durchschnittlicher Reduktion aus (wir sind hier ja Optimisten).
-Die Daten $D$ sind die echten Messungen aus den Testfahrten. Du hast fünf Fahrten ausgewertet. SmartRail hat im Schnitt nur 6 Minuten Verspätung eingespart. Die Likelihood $P(D|\theta)$ quantifiziert, wie diese harten Beobachtungen zu verschiedenen Werten für $\theta$ passen.
+Der Posterior ist dein Wissen **nach den Daten**: dein Vorwissen, angepasst an das, was du gemessen hast. Wie der Prior ist er eine Kurve über alle möglichen Werte von $\theta$.
 
-Der Posterior $P(\theta|D)$ ist nun deine neue, datenbasierte Realität. Er liegt als Kompromiss irgendwo zwischen deinem Prior (8 Minuten) und den gesammelten Daten (6 Minuten). Wie stark sich der Posterior den Daten anpasst, hängt davon ab, wie sicher dein Prior formuliert war und wie umfangreich die Menge der neuen Daten ist.
+::: {.callout-note title="Begriff: Posterior"}
+Der Posterior $P(\theta \mid D)$ sagt, wie plausibel jeder Wert von $\theta$ ist, nachdem du die Daten kennst. Alltagsbeispiel: Du hast ein Restaurant für „wahrscheinlich ganz gut“ gehalten (Prior). Das Essen war mittelmäßig (Daten). Deine neue Meinung liegt dazwischen. Das ist dein Posterior.
+:::
+
+### So entsteht die Kurve
+
+Für jeden Wert von $\theta$ werden zwei Zahlen multipliziert: **Wie plausibel war der Wert vorher** (Prior)? **Wie gut passen die Daten zu ihm** (Likelihood)? Nur Werte, die bei beidem gut abschneiden, sind nachher plausibel.
+
+Vier Werte zum Nachrechnen, mit dem Prior aus Kapitel 3 und der relativen Likelihood aus Kapitel 4:
+
+| Wert von $\theta$ | Höhe des Priors | Relative Likelihood | Produkt |
+|---|---|---|---|
+| 4 Minuten | 0,027 | 0,135 | 0,004 |
+| 6 Minuten | 0,121 | 1,000 | 0,121 |
+| 6,4 Minuten | 0,145 | 0,923 | 0,134 |
+| 8 Minuten | 0,200 | 0,135 | 0,027 |
+
+Die 8 hat den höchsten Prior, passt aber schlecht zu den Daten. Die 6 passt am besten zu den Daten, war vorher aber weniger plausibel. **Das größte Produkt liegt dazwischen.**
+
+Die Evidenz $P(D)$ im Nenner ändert an der Form nichts. Sie teilt alle Produkte durch dieselbe Zahl, damit die Fläche unter der Kurve wieder 100 % ergibt.
+
+### Ein Intervall, das sagt, was du wissen willst
+
+Aus dem Posterior kannst du direkt ablesen, in welchem Bereich $\theta$ wahrscheinlich liegt.
+
+::: {.callout-note title="Begriff: 95-%-Glaubwürdigkeitsintervall"}
+Der Bereich, in dem $\theta$ **mit 95 % Wahrscheinlichkeit liegt**, wenn Modell und Prior stimmen. Unter der Posterior-Kurve liegen dort 95 % der Fläche. Das ist die Aussage, die viele fälschlich dem Konfidenzintervall zuschreiben (Kapitel 1).
+
+Auf Englisch heißt es „credible interval“. Im Hub und in vielen Programmen begegnet dir auch die Abkürzung HDI. Bei einer symmetrischen Kurve wie hier ist das derselbe Bereich.
+:::
+
+## Beispiel SmartRail: Versprechen trifft Messung
+
+Du bringst mit, was du in den letzten beiden Kapiteln gebaut hast:
+
+- **Prior** aus Kapitel 3: Mitte 8 Minuten, SD 2. Das ist das Versprechen des Herstellers, mit deiner Skepsis.
+- **Daten** aus Kapitel 4: fünf Fahrten mit 3, 7, 5, 9 und 6 Minuten. Die Likelihood hat ihre Spitze beim Mittelwert 6.
+
+Fünf Fahrten legen den Durchschnitt nicht genau fest. Als Kurve über $\theta$ gezeichnet hat die Likelihood eine SD von 1 Minute. **Die Daten sind also doppelt so genau wie dein Prior.**
+
+Der Posterior wird irgendwo zwischen 6 und 8 liegen. Wo genau, hängt davon ab, wer sicherer ist: der Prior oder die Daten. Das probierst du jetzt aus.
 
 ## Deine Aufgabe
-Die interaktive Abbildung zeigt dir drei Kurven. Den Prior $P(\theta)$ in Grau, die aus den Testdaten abgeleitete Likelihood $P(D|\theta)$ in Rot und den resultierenden Posterior $P(\theta|D)$ in Violett. Der schattierte Bereich unter der violetten Kurve markiert das 95 % Glaubwürdigkeitsintervall.
 
-1. **Beobachten:** Bei einem unsicheren Prior (großer SD Wert) dominieren die roten Testdaten $D$. Der violette Posterior $P(\theta|D)$ verschmilzt fast mit der roten Kurve.
-2. **Vorwissen einbauen:** Mache deinen Prior extrem sicher. Reduziere die Unsicherheit (SD) auf einen minimalen Wert. Beobachte, wie der graue Prior den violetten Posterior förmlich an sich reißt, wenig beeindruckt von den roten Testdaten.
-3. **Interpretation:** Lies das Glaubwürdigkeitsintervall auf der horizontalen Achse ab. Du kannst nun empirisch fundiert behaupten, in welchem exakten Bereich sich SmartRails wahre durchschnittliche Verspätungsreduktion $\theta$ höchstwahrscheinlich bewegt.
+Die App zeichnet drei Kurven: den **Prior** (gepunktet), die **Likelihood** aus den fünf Testfahrten (gestrichelt) und den **Posterior** (durchgezogen). Die Fläche unter dem Posterior markiert das 95-%-Glaubwürdigkeitsintervall. Die Daten stehen fest, du veränderst den Prior.
+
+1. **Erst schätzen.** Prior bei 8, Daten bei 6, die Daten sind doppelt so genau. Wo liegt die Spitze des Posteriors: genau bei 7, näher an 8 oder näher an 6?
+2. **Vergleichen.** Die App startet mit dem Prior aus Kapitel 3. Lies im Infofeld die Mitte des Posteriors und das 95-%-Intervall ab.
+3. **Unsicherer Prior.** Stelle die SD des Priors auf 10. Wohin rückt der Posterior?
+4. **Sicherer Prior.** Stelle die SD auf 1. Wo liegt der Posterior jetzt, und warum genau dort?
+5. **Sicher und falsch.** Lass die SD auf 1 und stelle die Mitte des Priors auf 20 Minuten. Was kommt heraus? Vergleiche mit den fünf Messwerten.
+6. **Formulieren.** Stelle wieder Mitte 8 und SD 2 ein. Schreibe einen Satz für das Projektteam, der das 95-%-Intervall benutzt.
 
 ::: {.ws-loading}
 Die App wird geladen. Beim ersten Aufruf kann das bis zu einer Minute dauern.
@@ -38,85 +78,255 @@ Die App wird geladen. Beim ersten Aufruf kann das bis zu einer Minute dauern.
 
 ```{shinylive-python}
 #| standalone: true
-#| viewerHeight: 650
+#| viewerHeight: 538
 
 from shiny import App, render, ui
+import textwrap
 import numpy as np
 import matplotlib.pyplot as plt
+from matplotlib.ticker import FuncFormatter
+from matplotlib.layout_engine import ConstrainedLayoutEngine
 from scipy.stats import norm
 
-# Fixierte Daten D: 5 SmartRail-Testfahrten, Durchschnitt 6 Min Reduktion, SD 2.5
-data_n = 5
-data_mean = 6.0
-data_sd = 2.5
-data_se = data_sd / np.sqrt(data_n)
+# ---------------------------------------------------------------
+# Gemeinsamer Kopf aller Workshop-Apps (siehe App-Vorlage.md)
+# ---------------------------------------------------------------
+# Farben des Hubs mit festen Rollen
+NAVY  = "#2A3F66"   # das Neue, die Hauptreihe (SmartRail)
+GRAU  = "#8A94A6"   # das Alte, die Vergleichsreihe
+CORAL = "#E27C5C"   # Hervorhebung: aktueller Wert, Schwelle
+TEAL  = "#4FA8A0"   # zweite Hervorhebung, Hilfslinien
+SAND  = "#E8C9A4"   # Flächen, Bereiche
+INK   = "#1B2436"   # Text, Achsen
+
+PLOT_H = "270px"    # feste Höhe jedes Plots, in jeder Fensterbreite
+
+plt.rcParams.update({
+    "font.size": 10.5,
+    "axes.labelsize": 10.5, "xtick.labelsize": 10, "ytick.labelsize": 10,
+    "legend.fontsize": 9.5, "legend.frameon": False,
+    "axes.spines.top": False, "axes.spines.right": False,
+    "axes.edgecolor": INK, "axes.labelcolor": INK, "text.color": INK,
+    "xtick.color": INK, "ytick.color": INK,
+})
+
+def de(x, n=1):
+    """Zahl mit Dezimalkomma: de(2.5) ergibt 2,5"""
+    return f"{x:.{n}f}".replace(".", ",")
+
+def de_ganz(x):
+    """Ganze Zahl mit Tausenderpunkt: de_ganz(5000) ergibt 5.000"""
+    return f"{x:,.0f}".replace(",", ".")
+
+def titel(fig, text, breite=26):
+    """Titel über die ganze Figur setzen und nach höchstens 26 Zeichen umbrechen.
+    So passt er auch auf ein Handy (Plot rund 290 px breit).
+    Ein eigener Zeilenumbruch im Text bleibt erhalten."""
+    zeilen = [textwrap.fill(z, breite) for z in text.split("\n")]
+    return fig.suptitle("\n".join(zeilen), fontsize=11, fontweight="bold")
+
+class _Layout(ConstrainedLayoutEngine):
+    # Shiny ersetzt layout="constrained" sonst stillschweigend durch "tight".
+    # Mit diesem Schalter bleibt Constrained Layout aktiv: Titel, Achsentexte
+    # und die Legende unter dem Plot bekommen ihren Platz, nichts wird abgeschnitten.
+    _adjust_compatible = True
+
+def figur(*args, **kw):
+    """Wie plt.subplots, aber mit Constrained Layout, das Shiny nicht überschreibt."""
+    fig, ax = plt.subplots(*args, **kw)
+    fig.set_layout_engine(_Layout())
+    return fig, ax
+
+def legende_unten(fig, ax, **kw):
+    """Legende unter den Plot setzen, außerhalb der Datenfläche.
+    Braucht eine Figur aus figur(), dann macht matplotlib selbst Platz dafür."""
+    griffe, namen = ax.get_legend_handles_labels()
+    return fig.legend(griffe, namen, loc="outside lower center", ncols=1, **kw)
+
+APP_CSS = """
+@font-face { font-family: "Inter"; font-weight: 100 900; font-display: swap;
+  src: url("../assets/fonts/inter-latin.woff2") format("woff2"); }
+html, body { background: #fff; }
+body { font-family: "Inter", system-ui, -apple-system, "Segoe UI", sans-serif; color: #1B2436; }
+.container-fluid { padding: 0; }
+.card { border: 0; border-radius: 0; box-shadow: none; margin: 0 !important; }
+.card-header { background: #2A3F66; color: #fff; font-weight: 700; border-radius: 0 !important; }
+.card-body { padding: .75rem 1rem; }
+h5 { font-size: 1rem; font-weight: 700; margin-bottom: .75rem; }
+.control-label { font-size: .92rem; }
+.irs--shiny .irs-bar { background: #2A3F66; border-color: #2A3F66; }
+.irs--shiny .irs-handle { background: #2A3F66; border-color: #2A3F66; }
+.irs--shiny .irs-single { background: #2A3F66; }
+.shiny-input-container { width: 100% !important; }
+.irs--shiny .irs-single, .irs--shiny .irs-min, .irs--shiny .irs-max { font-variant-numeric: tabular-nums; }
+.bslib-grid { margin-bottom: 0 !important; }
+.shiny-plot-output { margin-bottom: 0; }
+/* Infofeld: feste Zeilenzahl, jede Zeile einzeilig, Ziffern gleicher Breite.
+   So springt beim Verstellen nichts. */
+.ws-info { background: #F7F2EA; border-radius: 10px; padding: 12px 14px; font-size: .92rem; }
+.ws-zahl { font-variant-numeric: tabular-nums; }
+.ws-info p { margin: 2px 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.ws-info .ws-klein { font-size: .82rem; color: #5b6577; margin-top: 8px; }
+.shiny-html-output.recalculating, .shiny-plot-output.recalculating { opacity: 1; }
+:focus-visible { outline: 3px solid #E27C5C; outline-offset: 2px; }
+"""
+# ---------------------------------------------------------------
+
+# Regler zeigen Dezimalzahlen mit Komma (2,5 statt 2.5)
+KOMMA_JS = """
+$(document).on("shiny:sessioninitialized", function () {
+  $(".js-range-slider").each(function () {
+    var s = $(this).data("ionRangeSlider");
+    if (s) { s.update({ prettify_enabled: true,
+                        prettify: function (n) { return String(n).replace(".", ","); } }); }
+  });
+});
+"""
+
+# Feste Daten D: dieselben fünf Testfahrten wie in Kapitel 4
+DATEN = np.array([3.0, 7.0, 5.0, 9.0, 6.0])
+DATEN_MITTE = DATEN.mean()                               # 6,0 Minuten
+DATEN_SD = DATEN.std(ddof=1) / np.sqrt(len(DATEN))       # SD der Likelihood-Kurve: 1,0 Minute
+
+X = np.linspace(-5, 25, 601)
+Y_MAX = 0.6     # höchste Kurve des Reglerbereichs: Posterior bei Prior-SD 1 (Dichte 0,56)
+
+def posterior(p_mitte, p_sd):
+    """Prior und Daten sind Glockenkurven, dann ist es der Posterior auch.
+    Jede Seite zählt mit ihrer Genauigkeit (1 durch SD im Quadrat)."""
+    g_prior = 1.0 / p_sd**2
+    g_daten = 1.0 / DATEN_SD**2
+    post_var = 1.0 / (g_prior + g_daten)
+    post_mitte = post_var * (p_mitte * g_prior + DATEN_MITTE * g_daten)
+    return post_mitte, np.sqrt(post_var)
 
 app_ui = ui.page_fluid(
+    ui.tags.style(APP_CSS),
+    ui.tags.script(KOMMA_JS),
     ui.card(
-        ui.card_header("SmartRail: Prior und Testdaten fusionieren"),
+        ui.card_header("SmartRail: Aus Prior und Testfahrten wird der Posterior"),
         ui.layout_columns(
             ui.div(
-                ui.h5("Prior P(Theta) konfigurieren"),
-                ui.input_slider("prior_mean", "Erwartete Reduktion", 0, 20, 8, step=1),
-                ui.input_slider("prior_sd", "Unsicherheit (SD)", 0.5, 10, 5, step=0.5),
-                ui.hr(),
-                ui.p("Die Testdaten D sind fixiert (Rote Kurve: 5 Fahrten, Schnitt 6 Min Reduktion). Ändere den Prior und beobachte den violetten Posterior."),
+                ui.h5("Prior einstellen"),
+                ui.layout_columns(
+                    ui.input_slider("prior_mean", "Mitte (Minuten)", 0, 20, 8, step=1),
+                    ui.input_slider("prior_sd", "Unsicherheit (SD)", 1, 10, 2, step=0.5),
+                    col_widths={"sm": (6, 6)},
+                ),
             ),
-            ui.output_plot("posterior_plot"),
-            col_widths=(4, 8)
-        )
-    )
+            ui.output_ui("info"),
+            col_widths={"sm": (6, 6)},
+        ),
+        ui.output_plot("posterior_plot", height="330px"),
+    ),
 )
 
 def server(input, output, session):
+
     @render.plot
     def posterior_plot():
-        p_mean = input.prior_mean()
+        p_mitte = input.prior_mean()
         p_sd = input.prior_sd()
-        
-        # Bayesian Updating fuer Normalverteilungen (Conjugate Math)
-        prior_var = p_sd**2
-        data_var = data_se**2
-        
-        post_var = 1.0 / ((1.0 / prior_var) + (1.0 / data_var))
-        post_mean = post_var * ((p_mean / prior_var) + (data_mean / data_var))
-        post_sd = np.sqrt(post_var)
-        
-        x_vals = np.linspace(-5, 25, 400)
-        
-        prior_y = norm.pdf(x_vals, p_mean, p_sd)
-        like_y = norm.pdf(x_vals, data_mean, data_se)
-        post_y = norm.pdf(x_vals, post_mean, post_sd)
-        
-        fig, ax = plt.subplots(figsize=(10, 6), layout="constrained")
-        
-        ax.plot(x_vals, prior_y, color='#7f8c8d', linewidth=2, linestyle='dotted', label='Prior P(Theta)')
-        ax.plot(x_vals, like_y, color='#e74c3c', linewidth=2, linestyle='dashed', label='Likelihood P(D|Theta)')
-        ax.plot(x_vals, post_y, color='#8e44ad', linewidth=3, label='Posterior P(Theta|D)')
-        
-        # 95 Prozent Glaubwuerdigkeitsintervall berechnen
-        ci_lower, ci_upper = norm.interval(0.95, loc=post_mean, scale=post_sd)
-        
-        # Intervall schattieren
-        x_fill = np.linspace(ci_lower, ci_upper, 100)
-        y_fill = norm.pdf(x_fill, post_mean, post_sd)
-        ax.fill_between(x_fill, 0, y_fill, color='#8e44ad', alpha=0.3, label='95 % Glaubwürdigkeitsintervall')
-        
-        ax.set_title("Aktualisierung deiner Überzeugung")
-        ax.set_xlabel("Wahre durchschnittliche Verspätungsreduktion Theta (Minuten)")
-        ax.set_ylabel("Wahrscheinlichkeitsdichte")
-        ax.set_xlim(-5, 25)
-        ax.set_ylim(0, max(np.max(like_y), np.max(post_y), np.max(prior_y)) * 1.2)
-        ax.set_yticks([])
+        post_mitte, post_sd = posterior(p_mitte, p_sd)
+        lo, hi = norm.interval(0.95, post_mitte, post_sd)
 
-        ax.legend(loc="upper right")
-        ax.spines['top'].set_visible(False)
-        ax.spines['right'].set_visible(False)
-        
+        fig, ax = figur()
+        x_int = np.linspace(lo, hi, 200)
+        ax.fill_between(x_int, 0, norm.pdf(x_int, post_mitte, post_sd), color=NAVY,
+                        alpha=0.25, label="95-%-Glaubwürdigkeitsintervall")
+        ax.plot(X, norm.pdf(X, p_mitte, p_sd), color=GRAU, linewidth=2.5,
+                linestyle="dotted", label="Prior P(θ)")
+        ax.plot(X, norm.pdf(X, DATEN_MITTE, DATEN_SD), color=TEAL, linewidth=2.5,
+                linestyle="dashed", label="Likelihood P(D | θ)")
+        ax.plot(X, norm.pdf(X, post_mitte, post_sd), color=NAVY, linewidth=2.5,
+                label="Posterior P(θ | D)")
+
+        ax.set_xlim(-5, 25)
+        ax.set_ylim(0, Y_MAX)
+        ax.set_xticks([-5, 0, 5, 10, 15, 20, 25])
+        ax.set_yticks([0, 0.2, 0.4, 0.6])
+        ax.xaxis.set_major_formatter(FuncFormatter(lambda v, _: f"{v:.0f}".replace("-", "−")))
+        ax.yaxis.set_major_formatter(FuncFormatter(lambda v, _: de(v, 1)))
+        ax.set_xlabel("Einsparung θ (Minuten)")
+        ax.set_ylabel("Dichte")
+        titel(fig, "Prior mal Likelihood ergibt den Posterior")
+        legende_unten(fig, ax)
         return fig
+
+    @render.ui
+    def info():
+        p_mitte = input.prior_mean()
+        p_sd = input.prior_sd()
+        post_mitte, post_sd = posterior(p_mitte, p_sd)
+        lo, hi = norm.interval(0.95, post_mitte, post_sd)
+        return ui.div(
+            ui.tags.p("Prior: Mitte ",
+                      ui.tags.span(f"{p_mitte}", class_="ws-zahl"), ", SD ",
+                      ui.tags.span(de(p_sd), class_="ws-zahl")),
+            ui.tags.p("Daten: Mitte 6,0, SD 1,0"),
+            ui.tags.p(ui.tags.strong("Posterior: Mitte ",
+                                     ui.tags.span(de(post_mitte), class_="ws-zahl"), ", SD ",
+                                     ui.tags.span(de(post_sd), class_="ws-zahl"))),
+            ui.tags.p("95 %: ",
+                      ui.tags.span(f"{de(lo)} bis {de(hi)}", class_="ws-zahl"), " Minuten"),
+            class_="ws-info",
+        )
 
 app = App(app_ui, server)
 ```
+
+::: {.callout-note collapse="true" title="Auflösung"}
+| Prior | Posterior | 95-%-Intervall |
+|---|---|---|
+| Mitte 8, SD 2 (Start) | Mitte 6,4, SD 0,9 | 4,6 bis 8,2 Minuten |
+| Mitte 8, SD 10 | Mitte 6,0, SD 1,0 | 4,1 bis 8,0 Minuten |
+| Mitte 8, SD 1 | Mitte 7,0, SD 0,7 | 5,6 bis 8,4 Minuten |
+| Mitte 20, SD 1 | Mitte 13,0, SD 0,7 | 11,6 bis 14,4 Minuten |
+
+**Start:** Die Spitze liegt bei **6,4 Minuten**, also viel näher an den Daten als am Prior. Der Grund: Die Daten sind doppelt so genau, und Genauigkeit zählt im Quadrat. Die Daten bekommen vier Fünftel des Gewichts, der Prior ein Fünftel. Von 6 aus ist das ein Fünftel des Wegs zur 8: 6 + 0,4 = 6,4.
+
+Der Posterior ist außerdem **schmaler als beide Zutaten** (SD 0,9 statt 2 und 1). Zwei Quellen zusammen wissen mehr als jede allein.
+
+**Unsicherer Prior:** Bei SD 10 liegt der Posterior fast genau auf der Likelihood. Ein Prior, der sich auf nichts festlegt, überlässt den Daten das Wort.
+
+**Sicherer Prior:** Bei SD 1 sind Prior und Daten gleich genau. Der Posterior landet genau in der Mitte, bei 7,0.
+
+**Sicher und falsch:** Der Posterior liegt bei 13 Minuten, obwohl keine einzige Fahrt mehr als 9 Minuten gespart hat. Ein enger, falscher Prior verbiegt das Ergebnis. Deshalb gehört zu jeder bayesianischen Auswertung die Angabe, welcher Prior benutzt wurde und was sich mit einem anderen ändert.
+
+**Formulieren:** Zum Beispiel so: „Nach fünf Testfahrten spart SmartRail im Schnitt etwa 6,4 Minuten. Mit 95 % Wahrscheinlichkeit liegt die durchschnittliche Einsparung zwischen 4,6 und 8,2 Minuten.“
+:::
+
+## Prüfe dich
+
+::: {.ws-pruefe}
+**Frage 1.** Du hast 500 statt 5 Testfahrten, wieder mit Mittelwert 6. Wie wichtig ist der Prior dann noch?
+
+::: {.callout-note collapse="true" title="Lösung"}
+Kaum noch. Mit 500 Fahrten ist die Likelihood sehr schmal, die Daten sind viel genauer als der Prior. Der Posterior liegt dann praktisch bei 6. Mit vielen Daten kommen Menschen mit verschiedenen Priors fast zum selben Ergebnis.
+:::
+
+**Frage 2.** Ein Posterior hat das 95-%-Glaubwürdigkeitsintervall 4,6 bis 8,2 Minuten. Welcher Satz ist richtig? (a) „95 % aller Fahrten sparen zwischen 4,6 und 8,2 Minuten.“ (b) „Die durchschnittliche Einsparung liegt mit 95 % Wahrscheinlichkeit zwischen 4,6 und 8,2 Minuten.“
+
+::: {.callout-note collapse="true" title="Lösung"}
+Richtig ist (b). Der Posterior beschreibt dein Wissen über den Durchschnitt $\theta$, nicht über einzelne Fahrten. Einzelne Fahrten streuen viel stärker. Darum geht es im nächsten Kapitel.
+:::
+
+**Frage 3.** Erkläre einer Mitstudentin in zwei Sätzen, warum der Posterior bei 6,4 liegt und nicht bei 7.
+
+::: {.callout-note collapse="true" title="Lösung"}
+Der Posterior ist ein Kompromiss zwischen Prior (8) und Daten (6). Er liegt näher an den Daten, weil die Daten genauer sind als der Prior: Wer sicherer ist, zieht stärker.
+:::
+:::
+
+::: {.callout-tip title="Merksatz"}
+Der Posterior ist der Kompromiss aus Vorwissen und Daten: Prior mal Likelihood. Wer sicherer ist, zieht stärker, und mit vielen Daten gewinnen die Daten.
+:::
+
+Prior, Likelihood, Posterior und Evidenz stehen nebeneinander unter [Begriffe und Formeln](begriffe.qmd).
+
+## Wie es weitergeht
+
+Der Posterior beschreibt den Durchschnitt: etwa 6,4 Minuten. Das Projektteam will aber wissen, was bei der Fahrt morgen früh passiert. Das ist eine andere Frage, und sie hat eine breitere Antwort.
 
 <nav class="workshop-nav" aria-label="Kapitelnavigation">
   <a class="wnav-prev" href="chap4.html"><span class="wnav-dir">Zurück</span><span class="wnav-sub">4 · Die Likelihood</span></a>
