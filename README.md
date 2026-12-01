@@ -15,7 +15,7 @@ installation is needed.
 | Chapter | Topic |
 |---|---|
 | 1 | Wahrscheinlichkeitsbegriffe (concepts of probability) |
-| 2 | Das Bayes Theorem |
+| 2 | Das Bayes-Theorem |
 | 3 | Der Prior |
 | 4 | Die Likelihood |
 | 5 | Der Posterior |
@@ -27,9 +27,11 @@ installation is needed.
 - `index.qmd`: start page
 - `chap1.qmd` to `chap7.qmd`: one chapter each; the app code sits in the
   `shinylive-python` block of the chapter
-- `setup.qmd`: older setup notes, rendered but not linked in the navigation
 - `_quarto.yml`: site configuration and sidebar
-- `styles.css`: navigation bar between chapters and workshops
+- `bp-workshop.scss`, `styles.css`, `assets/`: shared design of the three workshops
+  (identical in all three repositories except for the accent colour line in
+  `bp-workshop.scss`); `assets/` holds the logo, the Inter font and a small script
+- `begriffe.qmd`: glossary page
 - `.github/workflows/publish.yaml`: build and deployment
 
 ## Build locally
@@ -51,7 +53,7 @@ Every push to `main` publishes the site to GitHub Pages.
 
 ## License
 
-Code: MIT (see `LICENSE`). This repository states no separate license for the workshop texts.
+Code: MIT (see `LICENSE`). Texts and figures: CC BY 4.0 (see `LICENSE-TEXTE.md`).
 
 ## Author
 
