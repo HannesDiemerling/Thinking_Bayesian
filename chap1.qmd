@@ -74,6 +74,8 @@ Wie diese Kurve genau entsteht, lernst du in den Kapiteln 2 bis 5. Hier reicht e
 
 Die App beobachtet für dich SmartRail-Fahrten. Der Balken zeigt die frequentistische Sicht: die bisher beobachtete Quote. Die Kurve zeigt die bayesianische Sicht: wie plausibel jede denkbare Quote ist. Die gepunktete Linie markiert in beiden Bildern die wahre Quote von 85 %.
 
+Die Kurve ist so gezeichnet, dass ihr höchster Punkt immer bei 1 liegt. Achte deshalb auf Lage und Breite, nicht auf die Höhe.
+
 1. **Erst schätzen.** Du beobachtest gleich nur 5 Fahrten. Welche Quoten hältst du für möglich, wenn die wahre Quote 85 % ist? Notiere den kleinsten und den größten Wert, den du erwartest.
 2. **Ausprobieren.** Lass „Fahrten pro Klick“ auf 5 und klicke einmal auf „Beobachten“. Welche Quote zeigt der Balken? Wie breit ist die Kurve?
 3. **Mehr Daten.** Klicke weiter, bis du 10, 20 und 50 Fahrten hast. Stelle dann 50 Fahrten pro Klick ein und sammle 500 Fahrten. Was passiert mit dem Balken, was mit der Breite der Kurve?
@@ -299,13 +301,15 @@ def server(input, output, session):
         k = puenktlich(runde.get(), n)
         quote = f"{100.0 * k / n:.0f} %" if n > 0 else "noch keine"
         lo, hi = beta.interval(0.95, 1 + k, 1 + n - k)
+        bereich = f"{100 * lo:.0f} % bis {100 * hi:.0f} %" if n > 0 else "noch keine Daten"
         return ui.div(
             ui.tags.p("Pünktlich: ",
-                      ui.tags.span(f"{de_ganz(k)} von {de_ganz(n)}", class_="ws-zahl"), " Fahrten"),
+                      ui.tags.span(f"{de_ganz(k)} von {de_ganz(n)}", class_="ws-zahl"),
+                      " Fahrt" if n == 1 else " Fahrten"),
             ui.tags.p(ui.tags.strong("Beobachtete Quote: ",
                                      ui.tags.span(quote, class_="ws-zahl"))),
             ui.tags.p("Plausibel (95 %): ",
-                      ui.tags.span(f"{100 * lo:.0f} % bis {100 * hi:.0f} %", class_="ws-zahl")),
+                      ui.tags.span(bereich, class_="ws-zahl")),
             ui.tags.p("Wahre Quote in der Simulation: 85 %", class_="ws-klein"),
             class_="ws-info",
         )
@@ -328,7 +332,7 @@ Alle sehen nach dem Laden dieselbe erste Stichprobe. Sie liefert diese Zahlen:
 
 Die nächsten vier Stichproben mit je 5 Fahrten liefern 80 %, 80 %, 100 % und 80 %. Zusammen mit den 60 % vom Anfang reicht die Spanne also von 60 % bis 100 %, bei derselben wahren Quote.
 
-Die Spitze der Kurve liegt immer genau auf dem Wert des Balkens. Der Unterschied ist ein anderer: **Der Balken zeigt nur diesen einen Wert. Die Kurve zeigt zusätzlich, welche anderen Werte noch plausibel sind.** Nach 5 Fahrten ist fast alles zwischen 22 % und 88 % denkbar. Das sieht man dem Balken nicht an.
+Die Spitze der Kurve liegt hier immer genau auf dem Wert des Balkens. Das gilt, weil die App ohne Vorwissen startet. Mit Vorwissen läge die Spitze zwischen Vorwissen und Balken (Kapitel 5). Der Unterschied zwischen den beiden Bildern ist ein anderer: **Der Balken zeigt nur diesen einen Wert. Die Kurve zeigt zusätzlich, welche anderen Werte noch plausibel sind.** Nach 5 Fahrten ist fast alles zwischen 22 % und 88 % denkbar. Das sieht man dem Balken nicht an.
 
 Ehrlicherweise: Auch frequentistisch lässt sich Unsicherheit angeben, mit einem Konfidenzintervall. Es sagt aber etwas über das Verfahren, nicht darüber, wie plausibel einzelne Quoten sind.
 :::
@@ -351,8 +355,10 @@ Der Balken wäre bei beiden gleich hoch. Die Kurve von Team A wäre sehr breit, 
 **Frage 3.** Jemand sagt: „Mein 95-%-Konfidenzintervall reicht von 70 % bis 90 %. Also liegt die wahre Quote mit 95 % Wahrscheinlichkeit dazwischen.“ Was stimmt daran nicht?
 
 ::: {.callout-note collapse="true" title="Lösung"}
-Das Konfidenzintervall ist frequentistisch gemeint. Die 95 % beschreiben das Verfahren: In 95 von 100 Wiederholungen enthält ein so berechnetes Intervall den wahren Wert. Eine Wahrscheinlichkeit für dieses eine Intervall ist eine bayesianische Aussage. Die liefert erst der Posterior aus Kapitel 5.
+Das Konfidenzintervall ist frequentistisch gemeint. Die 95 % beschreiben das Verfahren: In 95 von 100 Wiederholungen enthält ein so berechnetes Intervall den wahren Wert. Eine Wahrscheinlichkeit für dieses eine Intervall ist eine bayesianische Aussage. Wie du sie bekommst, zeigt Kapitel 5.
 :::
+
+**Sag es weiter.** Erkläre jemandem in zwei Sätzen den Unterschied zwischen den beiden Lesarten von Wahrscheinlichkeit. Vergleiche danach mit dem Merksatz.
 :::
 
 ::: {.callout-tip title="Merksatz"}
