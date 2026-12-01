@@ -11,7 +11,7 @@ format: html
 
 Dein Prior aus Kapitel 3 steht: Mitte 8 Minuten, SD 2. Inzwischen sind fünf Testfahrten gelaufen. **Was sagen die Daten?** Das beantwortet der zweite Baustein des Bayes-Theorems, die **Likelihood**:
 
-$$\underbrace{P(\theta \mid D)}_{\text{Posterior}} = \frac{\overbrace{P(D \mid \theta)}^{\text{Likelihood, heute}} \cdot \overbrace{P(\theta)}^{\text{Prior}}}{\underbrace{P(D)}_{\text{Evidenz}}}$$
+$$\underset{\text{Posterior}}{P(\theta \mid D)} = \frac{\overset{\text{Likelihood, heute}}{P(D \mid \theta)} \cdot \overset{\text{Prior}}{P(\theta)}}{\underset{\text{Evidenz}}{P(D)}}$$
 
 Danach kannst du erklären, was die Likelihood misst und was sie nicht misst.
 
@@ -42,6 +42,8 @@ Man kann fragen: Bei welchem $\theta$ ist die Likelihood am größten? Dieser We
 Du hast bei fünf Testfahrten gemessen, wie viele Minuten Verspätung SmartRail gegenüber dem alten System einspart: **3, 7, 5, 9 und 6 Minuten.** Diese fünf Zahlen sind deine Daten $D$. Sie stehen fest.
 
 Gesucht ist $\theta$, die **durchschnittliche** Einsparung über alle Fahrten. Einzelne Fahrten weichen davon ab, mal nach oben, mal nach unten. Wir nehmen an: Sie streuen glockenförmig um $\theta$, mit einer SD von rund 2,2 Minuten. So stark streuen auch die fünf Messwerte.
+
+Das ist eine Vereinfachung: Aus fünf Fahrten kennt man die Streuung nur ungefähr. Eine vollständige Auswertung schätzt sie mit, und alle Intervalle werden dann etwas breiter.
 
 Jetzt probierst du Annahmen durch. Für jede Annahme rechnet die App so:
 
@@ -167,7 +169,7 @@ $(document).on("shiny:sessioninitialized", function () {
   $(".js-range-slider").each(function () {
     var s = $(this).data("ionRangeSlider");
     if (s) { s.update({ prettify_enabled: true,
-                        prettify: function (n) { return String(n).replace(".", ","); } }); }
+                        prettify: function (n) { return String(n).replace(".", ",").replace("-", "−"); } }); }
   });
 });
 """
@@ -311,6 +313,8 @@ Fest bleiben die Daten: die fünf Messwerte. Du änderst die Annahme über $\the
 ::: {.callout-note collapse="true" title="Lösung"}
 Deutlich schlechter. Jede weitere Fahrt liefert einen weiteren Faktor im Produkt. Bei 50 Fahrten, die um 6 streuen, passt die 8 fast gar nicht mehr. Mehr Daten machen die Likelihood wählerischer: Nur noch Werte nah am Mittelwert passen gut.
 :::
+
+**Sag es weiter.** Erkläre jemandem in zwei Sätzen, was die Likelihood misst und was sie nicht misst. Vergleiche danach mit dem Merksatz.
 :::
 
 ::: {.callout-tip title="Merksatz"}
