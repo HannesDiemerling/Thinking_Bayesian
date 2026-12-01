@@ -1,30 +1,91 @@
 ---
-title: "Denke Bayesianisch"
+pagetitle: "Start"
 ---
 
-## Worum geht es?
+::: {.ws-hero}
+[Workshop 03 · Vertiefung]{.ws-eyebrow}
 
-Bayesianische Statistik dreht die gewohnte Frage um: Statt zu fragen *„Wie wahrscheinlich sind meine Daten?"*, fragen wir *„Was glaube ich über die Welt — und wie ändert sich dieser Glaube, sobald neue Daten eintreffen?"*
+# Denke Bayesianisch
+
+Lerne Schritt für Schritt, wie du eine Überzeugung mit neuen Daten aktualisierst.
+
+[7 Kapitel]{.ws-pill} [ca. 70 min]{.ws-pill} [im eigenen Tempo]{.ws-pill}
+
+[Kapitel 1 starten](chap1.qmd){.ws-btn}
+:::
+
+## Worum es geht
+
+Bayesianische Statistik dreht die gewohnte Frage um. Statt zu fragen *„Wie wahrscheinlich sind meine Daten?“*, fragen wir *„Was glaube ich über die Welt, und wie ändert sich dieser Glaube, sobald neue Daten eintreffen?“*
 
 In diesem Workshop lernst du diese Denkweise Schritt für Schritt am durchgehenden Beispiel **SmartRail** kennen: einem System zur Steuerung von Zügen, dessen wahre Pünktlichkeitsquote wir aus einzelnen Beobachtungen erschließen.
 
-## Dein Weg durch den Workshop
-
 Die sieben Kapitel bauen aufeinander auf und folgen dem bayesianischen Grundgedanken:
 
-- **Grundlagen** — Wahrscheinlichkeit verstehen und das Bayes-Theorem (Kap. 1–2)
-- **Die drei Zutaten** — Prior, Likelihood und Posterior (Kap. 3–5)
-- **Anwendung** — Vorhersagen treffen und alles numerisch berechnen (Kap. 6–7)
+- **Grundlagen:** Wahrscheinlichkeit verstehen und das Bayes-Theorem (Kapitel 1–2)
+- **Die drei Zutaten:** Prior, Likelihood und Posterior (Kapitel 3–5)
+- **Anwendung:** Vorhersagen treffen und alles numerisch berechnen (Kapitel 6–7)
 
 Am Ende kannst du aus einer Vorannahme und beobachteten Daten eine begründete, mit Unsicherheit versehene Schlussfolgerung ziehen.
 
-## So nutzt du ihn
+## Für wen
 
-Jedes Kapitel verbindet eine kurze Erklärung mit einer **interaktiven App**, die direkt im Browser läuft — keine Installation nötig. Probiere die Apps aktiv aus: Bewege die Regler, beobachte, wie sich die Kurven verändern. Genau dort entsteht die Intuition.
+Der Workshop ist für Forschende, Studierende und alle gedacht, die bayesianisch denken lernen wollen. Du kannst ihn allein und im eigenen Tempo durcharbeiten. Besuchst du ihn in einer begleiteten Veranstaltung, stimmt die Kursleitung das Vorgehen mit dir ab.
 
-Arbeite die Kapitel am besten der Reihe nach durch. Plane pro Kapitel etwa 10 Minuten ein.
-<nav class="workshop-nav">
+## So funktioniert der Workshop
+
+::: {.ws-steps}
+::: {}
+**1 · Lesen**
+
+Jedes Kapitel beginnt mit einer kurzen Erklärung und einem Beispiel.
+:::
+
+::: {}
+**2 · Ausprobieren**
+
+In einer App im Browser wendest du das Gelesene sofort an.
+:::
+
+::: {}
+**3 · Prüfen**
+
+Am Ende vergleichst du deine Beobachtung mit der Auflösung.
+:::
+:::
+
+Die Apps laufen mit Python und Shinylive direkt in deinem Browser. Du musst nichts installieren. Alle Daten und Berechnungen bleiben auf deinem Gerät. Beim ersten Aufruf lädt der Browser im Hintergrund eine Python-Umgebung. Das kann einen Moment dauern.
+
+Probiere die Apps aktiv aus: Bewege die Regler und beobachte, wie sich die Kurven verändern. Genau dort entsteht die Intuition.
+
+## Die Kapitel
+
+Der ganze Workshop dauert etwa 70 Minuten. Plane pro Kapitel etwa 10 Minuten ein. Arbeite die Kapitel am besten der Reihe nach durch.
+
+::: {.ws-chapters}
+1. [Wahrscheinlichkeitsbegriffe](chap1.qmd) [ca. 10 min]{.ws-pill}
+2. [Das Bayes-Theorem](chap2.qmd) [10 min]{.ws-pill}
+3. [Der Prior](chap3.qmd) [10 min]{.ws-pill}
+4. [Die Likelihood](chap4.qmd) [10 min]{.ws-pill}
+5. [Der Posterior](chap5.qmd) [10 min]{.ws-pill}
+6. [Vorhersagen](chap6.qmd) [10 min]{.ws-pill}
+7. [Numerische Berechnung (MCMC)](chap7.qmd) [10 min]{.ws-pill}
+:::
+
+## Fragen und Rückmeldungen
+
+Deine Rückmeldung hilft, diesen Workshop zu verbessern. Bei Fragen oder Anregungen wende dich an die Kursleitung oder nutze die [Kontaktseite von Beyond p-values](https://hannesdiemerling.github.io/Frequent-Reformation/kontakt/).
+
+## Die anderen Workshops
+
+::: {.ws-more}
+- [Workshop 01 · Beyond Significance](https://hannesdiemerling.github.io/Beyond_Significance/) Effekte verstehen statt p-Werte ablesen
+- [Workshop 02 · Repräsentativität & Stichprobengröße](https://hannesdiemerling.github.io/True_Reliability/) Wie verlässlich verallgemeinert deine Studie?
+- [Beyond p-values](https://hannesdiemerling.github.io/Frequent-Reformation/) Alle Workshops, Methoden und Ressourcen im Überblick.
+:::
+
+<nav class="workshop-nav" aria-label="Kapitelnavigation">
   <span class="wnav-prev wnav-spacer"></span>
-  <a class="wnav-hub" href="https://hannesdiemerling.github.io/Frequent-Reformation/"><span class="wnav-dir">⌂ Hub</span><span class="wnav-sub">Übersicht aller Workshops</span></a>
-  <a class="wnav-next" href="chap1.html"><span class="wnav-dir">Workshop starten →</span><span class="wnav-sub">1. Wahrscheinlichkeitsbegriffe</span></a>
+  <a class="wnav-hub" href="https://hannesdiemerling.github.io/Frequent-Reformation/workshops/"><span class="wnav-dir">Übersicht</span><span class="wnav-sub">Alle Workshops</span></a>
+  <a class="wnav-next" href="chap1.html"><span class="wnav-dir">Weiter</span><span class="wnav-sub">1 · Wahrscheinlichkeitsbegriffe</span></a>
 </nav>
