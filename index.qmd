@@ -16,17 +16,19 @@ Lerne Schritt für Schritt, wie du eine Überzeugung mit neuen Daten aktualisier
 
 ## Worum es geht
 
-Bayesianische Statistik dreht die gewohnte Frage um. Statt zu fragen *„Wie wahrscheinlich sind meine Daten?“*, fragen wir *„Was glaube ich über die Welt, und wie ändert sich dieser Glaube, sobald neue Daten eintreffen?“*
+Bayesianische Statistik dreht die gewohnte Frage um. Die klassische Statistik fragt: *„Wie wahrscheinlich wären solche Daten, wenn es keinen Effekt gäbe?“* Bayesianisch fragst du: *„Was glaube ich über die Welt, und wie ändert sich dieser Glaube, sobald neue Daten eintreffen?“*
 
-In diesem Workshop lernst du diese Denkweise Schritt für Schritt am durchgehenden Beispiel **SmartRail** kennen: einem System zur Steuerung von Zügen, dessen wahre Pünktlichkeitsquote wir aus einzelnen Beobachtungen erschließen.
+Du lernst diese Denkweise Schritt für Schritt an einem durchgehenden Beispiel: **SmartRail**, ein erfundenes Pilot-System der Deutschen Bahn, das Signale und Weichen automatisch schaltet. Du willst herausfinden, was SmartRail bringt und wie sicher man sich dabei sein kann.
 
-Die sieben Kapitel bauen aufeinander auf und folgen dem bayesianischen Grundgedanken:
+Die sieben Kapitel bauen aufeinander auf:
 
-- **Grundlagen:** Wahrscheinlichkeit verstehen und das Bayes-Theorem (Kapitel 1–2)
-- **Die drei Zutaten:** Prior, Likelihood und Posterior (Kapitel 3–5)
-- **Anwendung:** Vorhersagen treffen und alles numerisch berechnen (Kapitel 6–7)
+- **Grundlagen:** Was Wahrscheinlichkeit bedeutet und was das Bayes-Theorem sagt (Kapitel 1–2)
+- **Die Bausteine einzeln:** Prior, Likelihood und Posterior (Kapitel 3–5)
+- **Anwendung:** Vorhersagen treffen und den Posterior vom Computer annähern lassen (Kapitel 6–7)
 
-Am Ende kannst du aus einer Vorannahme und beobachteten Daten eine begründete, mit Unsicherheit versehene Schlussfolgerung ziehen.
+Das Beispiel stellt dabei drei Fragen. Kapitel 1: Wie oft ist ein Zug pünktlich? Kapitel 2: Ist ein Störungsalarm echt? Kapitel 3 bis 7: Wie viele Minuten Verspätung spart SmartRail im Schnitt?
+
+Am Ende kannst du aus Vorwissen und Daten eine begründete Aussage ableiten und dazusagen, wie sicher sie ist. Alle Formeln, Zeichen und Fachbegriffe stehen jederzeit griffbereit auf der Seite [Begriffe und Formeln](begriffe.qmd).
 
 ## Für wen
 
@@ -44,13 +46,13 @@ Jedes Kapitel beginnt mit einer kurzen Erklärung und einem Beispiel.
 ::: {}
 **2 · Ausprobieren**
 
-In einer App im Browser wendest du das Gelesene sofort an.
+Du schätzt erst selbst und prüfst dann in einer App im Browser.
 :::
 
 ::: {}
 **3 · Prüfen**
 
-Am Ende vergleichst du deine Beobachtung mit der Auflösung.
+Auflösung, Verständnisfragen und ein Merksatz zum Weitersagen.
 :::
 :::
 
