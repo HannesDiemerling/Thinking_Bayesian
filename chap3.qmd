@@ -7,32 +7,69 @@ format: html
 [Dauer: 10 min]{.ws-pill}
 :::
 
-## Theorie: Die Quantifizierung von Vorwissen
-Ob Studentin, Wissenschaftler, Dozentin oder KI-System: Wir alle arbeiten mit Annahmen darüber, wie die Welt funktioniert. Dieses Vorwissen kann auf Erfahrung, Theorie, Intuition oder früheren Daten beruhen. Manchmal ist es gut begründet, manchmal eher vage, und in manchen Kontexten kann es auch die Form von Vorurteilen annehmen.
-In der bayesianischen Statistik wird dieses Vorwissen nicht ignoriert, sondern explizit gemacht und in eine mathematische Form gebracht. Diese formalisierte Vorannahme nennen wir den Prior.
-Der Prior beschreibt, welche Werte eines unbekannten Parameters wir vor Beobachtung der neuen Daten für plausibel halten. Mathematisch wird er meist geschrieben als:
- $P(\theta)$.
-Dabei steht θ für den unbekannten Parameter — in unserem SmartRail-Beispiel also für die wahre Pünktlichkeitsquote.
+## Worum es geht
 
+Kapitel 2 hat das Bayes-Theorem mit seinen vier Bausteinen vorgestellt. Die nächsten drei Kapitel sehen sich die Bausteine einzeln an. Heute ist **der Prior** dran:
 
-Der Prior zwingt uns, unsere Annahmen transparent zu machen. Es gibt zwei Hauptarten von Priors:
+$$\underbrace{P(\theta \mid D)}_{\text{Posterior}} = \frac{\overbrace{P(D \mid \theta)}^{\text{Likelihood}} \cdot \overbrace{P(\theta)}^{\text{Prior, heute}}}{\underbrace{P(D)}_{\text{Evidenz}}}$$
 
-* **Uninformative Priors:** Sie gehen davon aus, dass alle möglichen Werte eines Parameters gleich wahrscheinlich sind, und repräsentieren keinerlei Vorwissen (sog. flacher Prior). Hier ist es wichtig zu verstehen, dass „uninformativ“ nicht gleichbedeutend mit „neutral“ ist. Ein uninformativer Prior kann in bestimmten Kontexten tatsächlich starke Annahmen implizieren.
-* **Informative Priors:** Sie nutzen bestehendes Wissen aus früheren Studien oder logischen Überlegungen, um unrealistische Werte auszuschließen bzw. mit einer geringeren Wahrscheinlichkeit zu versehen. Ein typisches Beispiel ist der weakly Informative Prior, der den plausiblen Parameterbereich grob eingrenzt, ohne das Ergebnis durch zu starke Vorannahmen zu dominieren. 
+Dabei wechselt das Beispiel zum letzten Mal. Bisher ging es um eine Quote und um eine Ja-Nein-Frage. **Ab jetzt fragen wir: Wie viele Minuten Verspätung spart SmartRail im Schnitt?** Bei dieser Frage bleiben wir bis zum Ende.
 
-Kritiker werfen der bayesianischen Statistik oft vor, durch Priors Subjektivität in die Wissenschaft zu bringen. Die moderne statistische Literatur entgegnet, dass exakt das Gegenteil der Fall ist. Der Prior macht inhärente und ohnehin vorhandene subjektive Annahmen mathematisch angreifbar und transparent. Er zwingt uns, unsere Vorurteile offen zu legen und zu reflektieren, anstatt sie im Dunkeln zu belassen. In der Praxis können informative Priors die Stabilität von Modellen erheblich verbessern, insbesondere bei kleinen Stichproben oder komplexen Modellen, und so zu robusteren und realistischeren Ergebnissen führen.
+Danach kannst du Vorwissen als Kurve beschreiben und sagen, was ein breiter und was ein schmaler Prior behauptet.
 
-## Beispiel SmartRail: Die erwartete Verspätungsreduktion
-Du möchtest abschätzen, um wie viele Minuten SmartRail die durchschnittliche Verspätung auf der Pilotstrecke München–Stuttgart reduziert. Bevor die ersten Testdaten eintreffen, formalisierst du dein Vorwissen.
+## Theorie: Vorwissen als Kurve
 
-Ein uninformativer Prior würde annehmen, dass jede Reduktion gleich wahrscheinlich ist, von einer massiven Verschlechterung bis hin zu einer unrealistischen Verbesserung um 30 Minuten. Das ist unlogisch. Ein informativer Prior konzentriert die Wahrscheinlichkeitsmasse auf realistische Werte. Basierend auf Simulationen und vergleichbaren Systemen im europäischen Ausland erwartest du eine moderate Verbesserung im Bereich von wenigen Minuten.
+Bevor die erste Testfahrt läuft, hast du schon eine Vermutung: SmartRail spart wahrscheinlich ein paar Minuten, sicher keine halbe Stunde. Diese Vermutung heißt **Prior**. Der Prior sagt, welche Werte du **vor den neuen Daten** für plausibel hältst.
+
+::: {.callout-note title="Begriff: Prior"}
+Der Prior $P(\theta)$ ist dein Wissen über $\theta$, bevor du die neuen Daten kennst. Alltagsbeispiel: Bevor du ein neues Restaurant betrittst, erwartest du „wahrscheinlich ganz gut“, weil eine Freundin es empfohlen hat. Das ist dein Prior. Das Essen selbst sind die Daten.
+:::
+
+Geschrieben wird der Prior als $P(\theta)$. In Kapitel 2 hatte $\theta$ zwei mögliche Werte: Störung oder keine Störung. Jetzt ist $\theta$ **die durchschnittliche Verspätungsreduktion in Minuten**, also die Zeit, die SmartRail pro Fahrt im Schnitt einspart. Das kann 6 sein, 6,5 oder auch −2. Aus zwei Balken wird deshalb eine Kurve.
+
+::: {.callout-note title="Begriff: Parameter"}
+Ein Parameter ist eine feste, aber unbekannte Zahl, die du schätzen willst. Bei uns: Wie viele Minuten spart SmartRail im Durchschnitt über alle Fahrten? Eine einzelne Fahrt kann davon abweichen, der Durchschnitt ist der Parameter $\theta$.
+:::
+
+### Die Kurve lesen
+
+Als Prior nehmen wir eine Glockenkurve, in der Fachsprache Normalverteilung. Zwei Zahlen legen sie fest: die **Mitte** (welchen Wert erwartest du?) und die **Breite** (wie unsicher bist du?). Die Breite misst man mit der Standardabweichung.
+
+::: {.callout-note title="Begriff: Standardabweichung (SD)"}
+Die Standardabweichung, kurz SD, sagt, wie breit eine Glockenkurve ist. Rund 95 % der Fläche liegen zwischen Mitte minus 2 SD und Mitte plus 2 SD. Beispiel: Mitte 8 Minuten und SD 2 heißt, du hältst Werte zwischen etwa 4 und 12 Minuten für gut möglich.
+:::
+
+::: {.callout-note title="Begriff: Wahrscheinlichkeitsdichte"}
+$\theta$ kann unendlich viele Werte annehmen. Ein einzelner, exakter Wert wie 6,000 Minuten hat deshalb die Wahrscheinlichkeit null. Wahrscheinlichkeiten sind bei einer Kurve **Flächen**: Die Fläche unter der ganzen Kurve ist 100 %, die Fläche zwischen 4 und 12 ist die Wahrscheinlichkeit für „zwischen 4 und 12 Minuten“.
+
+Die Höhe der Kurve heißt Wahrscheinlichkeitsdichte, kurz **Dichte**. Wo die Kurve hoch ist, liegt viel Fläche, dort sind die plausiblen Werte.
+:::
+
+### Drei Arten von Priors
+
+- **Flacher Prior:** Alle Werte gelten als gleich plausibel. Das klingt neutral, ist es aber nicht. Ein flacher Prior behauptet zum Beispiel, 30 Minuten Zeitgewinn seien so plausibel wie 3.
+- **Schwach informativer Prior:** Er schließt nur unsinnige Werte aus und lässt den Rest offen.
+- **Informativer Prior:** Er nutzt Wissen aus früheren Studien oder Simulationen und legt sich auf einen engeren Bereich fest.
+
+**Ist ein Prior nicht subjektiv?** Ja, und das ist gewollt. Annahmen stecken in jeder Auswertung. Der Prior schreibt sie offen hin, sodass andere sie prüfen und anzweifeln können. Bei wenigen Daten hält ein gut begründeter Prior die Schätzung außerdem stabil.
+
+## Beispiel SmartRail: Was der Hersteller verspricht
+
+Die Testfahrten stehen noch aus. Du hast aber die Unterlagen des Herstellers gelesen. Er verspricht: **SmartRail spart im Schnitt 8 Minuten Verspätung pro Fahrt.** Auch seine Simulationen kommen auf diesen Wert.
+
+Ganz traust du dem Versprechen nicht. Hersteller rechnen gern großzügig. Du nimmst die 8 Minuten als Mitte und lässt Luft nach beiden Seiten: Alles zwischen etwa 4 und 12 Minuten hältst du für gut möglich. Dass SmartRail die Verspätung sogar vergrößert, also $\theta$ unter 0 liegt, hältst du für so gut wie ausgeschlossen.
+
+In Zahlen ist das eine Glockenkurve mit **Mitte 8 und SD 2**. Diesen Prior baust du jetzt selbst und nimmst ihn mit in Kapitel 5.
 
 ## Deine Aufgabe
-Die Applikation erlaubt es dir, deine Erwartung an SmartRail mathematisch exakt als Prior zu modellieren.
 
-1. **Beobachten:** Belasse die Startwerte. Der Graph zeigt noch relative Ahnungslosigkeit. Eine Verschlechterung durch SmartRail (links im roten Bereich) wird als genauso wahrscheinlich erachtet wie eine Verbesserung.
-2. **Erfahrung einfließen lassen:** Du kennst die Simulationsergebnisse. Setze den Erwartungswert auf 5 Minuten Verspätungsreduktion.
-3. **Unsicherheit reduzieren:** Basierend auf den Simulationsdaten bist du dir relativ sicher. Reduziere die Unsicherheit (SD) so weit, bis der Bereich links von der Nulllinie (SmartRail verschlechtert) praktisch keine Wahrscheinlichkeitsmasse mehr abbekommt. Du hast soeben einen fundierten, informativen Prior gebaut.
+In der App stellst du die Mitte und die SD des Priors ein. Die eingefärbte Fläche links von 0 steht für „SmartRail macht es schlechter“. Das Infofeld nennt ihren Anteil.
+
+1. **Erst überlegen.** Die App startet mit Mitte 0 und SD 10. Wie viel Fläche liegt links von 0? Prüfe deine Antwort im Infofeld.
+2. **Das Versprechen eintragen.** Stelle die Mitte auf 8 Minuten, die SD bleibt bei 10. Wie viel Fläche liegt jetzt links von 0? Passt das zu deiner Einschätzung „so gut wie ausgeschlossen“?
+3. **Festlegen.** Verkleinere die SD Schritt für Schritt. Ab welcher SD liegt weniger als 1 % der Fläche links von 0?
+4. **Der Prior des Workshops.** Stelle die SD auf 2. Zwischen welchen Werten liegen 95 % der Fläche?
+5. **Zu sicher?** Stelle die SD auf 1. Was würdest du mit diesem Prior behaupten, bevor es eine einzige Messung gibt?
 
 ::: {.ws-loading}
 Die App wird geladen. Beim ersten Aufruf kann das bis zu einer Minute dauern.
@@ -40,76 +77,237 @@ Die App wird geladen. Beim ersten Aufruf kann das bis zu einer Minute dauern.
 
 ```{shinylive-python}
 #| standalone: true
-#| viewerHeight: 650
+#| viewerHeight: 546
 
 from shiny import App, render, ui
+import textwrap
 import numpy as np
 import matplotlib.pyplot as plt
+from matplotlib.ticker import FuncFormatter
+from matplotlib.layout_engine import ConstrainedLayoutEngine
 from scipy.stats import norm
 
+# ---------------------------------------------------------------
+# Gemeinsamer Kopf aller Workshop-Apps (siehe App-Vorlage.md)
+# ---------------------------------------------------------------
+# Farben des Hubs mit festen Rollen
+NAVY  = "#2A3F66"   # das Neue, die Hauptreihe (SmartRail)
+GRAU  = "#8A94A6"   # das Alte, die Vergleichsreihe
+CORAL = "#E27C5C"   # Hervorhebung: aktueller Wert, Schwelle
+TEAL  = "#4FA8A0"   # zweite Hervorhebung, Hilfslinien
+SAND  = "#E8C9A4"   # Flächen, Bereiche
+INK   = "#1B2436"   # Text, Achsen
+
+PLOT_H = "270px"    # feste Höhe jedes Plots, in jeder Fensterbreite
+
+plt.rcParams.update({
+    "font.size": 10.5,
+    "axes.labelsize": 10.5, "xtick.labelsize": 10, "ytick.labelsize": 10,
+    "legend.fontsize": 9.5, "legend.frameon": False,
+    "axes.spines.top": False, "axes.spines.right": False,
+    "axes.edgecolor": INK, "axes.labelcolor": INK, "text.color": INK,
+    "xtick.color": INK, "ytick.color": INK,
+})
+
+def de(x, n=1):
+    """Zahl mit Dezimalkomma: de(2.5) ergibt 2,5"""
+    return f"{x:.{n}f}".replace(".", ",")
+
+def de_ganz(x):
+    """Ganze Zahl mit Tausenderpunkt: de_ganz(5000) ergibt 5.000"""
+    return f"{x:,.0f}".replace(",", ".")
+
+def titel(fig, text, breite=26):
+    """Titel über die ganze Figur setzen und nach höchstens 26 Zeichen umbrechen.
+    So passt er auch auf ein Handy (Plot rund 290 px breit).
+    Ein eigener Zeilenumbruch im Text bleibt erhalten."""
+    zeilen = [textwrap.fill(z, breite) for z in text.split("\n")]
+    return fig.suptitle("\n".join(zeilen), fontsize=11, fontweight="bold")
+
+class _Layout(ConstrainedLayoutEngine):
+    # Shiny ersetzt layout="constrained" sonst stillschweigend durch "tight".
+    # Mit diesem Schalter bleibt Constrained Layout aktiv: Titel, Achsentexte
+    # und die Legende unter dem Plot bekommen ihren Platz, nichts wird abgeschnitten.
+    _adjust_compatible = True
+
+def figur(*args, **kw):
+    """Wie plt.subplots, aber mit Constrained Layout, das Shiny nicht überschreibt."""
+    fig, ax = plt.subplots(*args, **kw)
+    fig.set_layout_engine(_Layout())
+    return fig, ax
+
+def legende_unten(fig, ax, **kw):
+    """Legende unter den Plot setzen, außerhalb der Datenfläche.
+    Braucht eine Figur aus figur(), dann macht matplotlib selbst Platz dafür."""
+    griffe, namen = ax.get_legend_handles_labels()
+    return fig.legend(griffe, namen, loc="outside lower center", ncols=1, **kw)
+
+APP_CSS = """
+@font-face { font-family: "Inter"; font-weight: 100 900; font-display: swap;
+  src: url("../assets/fonts/inter-latin.woff2") format("woff2"); }
+html, body { background: #fff; }
+body { font-family: "Inter", system-ui, -apple-system, "Segoe UI", sans-serif; color: #1B2436; }
+.container-fluid { padding: 0; }
+.card { border: 0; border-radius: 0; box-shadow: none; margin: 0 !important; }
+.card-header { background: #2A3F66; color: #fff; font-weight: 700; border-radius: 0 !important; }
+.card-body { padding: .75rem 1rem; }
+h5 { font-size: 1rem; font-weight: 700; margin-bottom: .75rem; }
+.control-label { font-size: .92rem; }
+.irs--shiny .irs-bar { background: #2A3F66; border-color: #2A3F66; }
+.irs--shiny .irs-handle { background: #2A3F66; border-color: #2A3F66; }
+.irs--shiny .irs-single { background: #2A3F66; }
+.shiny-input-container { width: 100% !important; }
+.irs--shiny .irs-single, .irs--shiny .irs-min, .irs--shiny .irs-max { font-variant-numeric: tabular-nums; }
+.bslib-grid { margin-bottom: 0 !important; }
+.shiny-plot-output { margin-bottom: 0; }
+/* Infofeld: feste Zeilenzahl, jede Zeile einzeilig, Ziffern gleicher Breite.
+   So springt beim Verstellen nichts. */
+.ws-info { background: #F7F2EA; border-radius: 10px; padding: 12px 14px; font-size: .92rem; }
+.ws-zahl { font-variant-numeric: tabular-nums; }
+.ws-info p { margin: 2px 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.ws-info .ws-klein { font-size: .82rem; color: #5b6577; margin-top: 8px; }
+.shiny-html-output.recalculating, .shiny-plot-output.recalculating { opacity: 1; }
+:focus-visible { outline: 3px solid #E27C5C; outline-offset: 2px; }
+"""
+# ---------------------------------------------------------------
+
+# Regler zeigen Dezimalzahlen mit Komma (2,5 statt 2.5)
+KOMMA_JS = """
+$(document).on("shiny:sessioninitialized", function () {
+  $(".js-range-slider").each(function () {
+    var s = $(this).data("ionRangeSlider");
+    if (s) { s.update({ prettify_enabled: true,
+                        prettify: function (n) { return String(n).replace(".", ","); } }); }
+  });
+});
+"""
+
+X = np.linspace(-30, 35, 651)
+Y_MAX = 0.42     # höchste Kurve des Reglerbereichs: SD 1 ergibt Dichte 0,40
+
 app_ui = ui.page_fluid(
+    ui.tags.style(APP_CSS),
+    ui.tags.script(KOMMA_JS),
     ui.card(
-        ui.card_header("SmartRail: Prior für die Verspätungsreduktion"),
+        ui.card_header("SmartRail: Dein Prior für die Verspätungsreduktion"),
         ui.layout_columns(
             ui.div(
-                ui.h5("Prior Parameter konfigurieren"),
-                ui.input_slider("mean", "Erwartete Reduktion (Minuten)", -10, 20, 0),
-                ui.input_slider("sd", "Unsicherheit (SD)", 1, 25, 20),
-                ui.hr(),
-                ui.p("Ein hoher SD-Wert spiegelt eine größere Ahnungslosigkeit über SmartRails Effekt wider. Ein niedriger SD-Wert zeigt fundiertes Vorwissen aus Simulationen."),
+                ui.h5("Prior einstellen"),
+                ui.layout_columns(
+                    ui.input_slider("mean", "Mitte (Minuten)", -10, 20, 0, step=1),
+                    ui.input_slider("sd", "Unsicherheit (SD)", 1, 10, 10, step=0.5),
+                    col_widths={"sm": (6, 6)},
+                ),
             ),
-            ui.output_plot("prior_plot"),
-            col_widths=(4, 8)
-        )
-    )
+            ui.output_ui("info"),
+            col_widths={"sm": (6, 6)},
+        ),
+        ui.output_plot("prior_plot", height="340px"),
+    ),
 )
 
 def server(input, output, session):
+
     @render.plot
     def prior_plot():
         mu = input.mean()
-        sigma = input.sd()
-        
-        x = np.linspace(-30, 35, 500)
-        y = norm.pdf(x, mu, sigma)
-        
-        fig, ax = plt.subplots(figsize=(10, 5), layout="constrained")
-        
-        # x in Datenkoordinaten, y in Achsenanteilen (0..1): Beschriftungen bleiben fix
-        label_tf = ax.get_xaxis_transform()
+        sd = input.sd()
+        y = norm.pdf(X, mu, sd)
+        links = X <= 0
 
-        # Negativer Bereich (Verschlechterung) rot hinterlegen
-        ax.axvspan(-30, 0, color='#e74c3c', alpha=0.1)
-        ax.text(-15, 0.88, 'SmartRail\nverschlechtert', transform=label_tf, color='#c0392b', ha='center', va='center', fontweight='bold')
+        fig, ax = figur()
+        ax.fill_between(X, 0, y, color=SAND, alpha=0.6)
+        ax.fill_between(X[links], 0, y[links], color=CORAL, alpha=0.8,
+                        label="Links von 0: Verschlechterung")
+        ax.plot(X, y, color=GRAU, linewidth=2.5, label="Prior P(θ)")
+        ax.axvline(0, color=INK, linestyle="dotted", linewidth=1.5,
+                   label="Kein Effekt (0 Minuten)")
 
-        # Positiver Bereich (Verbesserung) grün hinterlegen
-        ax.axvspan(0, 35, color='#2ecc71', alpha=0.1)
-        ax.text(17.5, 0.88, 'SmartRail\nverbessert', transform=label_tf, color='#27ae60', ha='center', va='center', fontweight='bold')
-        
-        # Prior zeichnen
-        ax.plot(x, y, color='#2c3e50', linewidth=2.5)
-        ax.fill_between(x, 0, y, color='#34495e', alpha=0.3)
-        
-        ax.set_title("Deine Prior Verteilung $P(\\theta)$")
-        ax.set_xlabel("Verspätungsreduktion durch SmartRail (Minuten)")
-        ax.set_ylabel("Wahrscheinlichkeitsdichte")
-        
         ax.set_xlim(-30, 35)
-        ax.set_ylim(0, y.max() * 1.2)
-        ax.set_yticks([])
-        
-        # Null-Linie
-        ax.axvline(0, color='black', linewidth=1.5, linestyle=':')
-        ax.text(-1.5, 0.97, 'Kein Effekt (0 Min)', transform=label_tf, rotation=90,
-                ha='right', va='top')
-        
-        ax.spines['top'].set_visible(False)
-        ax.spines['right'].set_visible(False)
-        
+        ax.set_ylim(0, Y_MAX)
+        ax.set_xticks([-30, -20, -10, 0, 10, 20, 30])
+        ax.set_yticks([0, 0.1, 0.2, 0.3, 0.4])
+        ax.xaxis.set_major_formatter(FuncFormatter(lambda v, _: f"{v:.0f}".replace("-", "−")))
+        ax.yaxis.set_major_formatter(FuncFormatter(lambda v, _: de(v, 1)))
+        ax.set_xlabel("Einsparung θ (Minuten)")
+        ax.set_ylabel("Dichte")
+        titel(fig, "Dein Prior: Was glaubst du vor den Daten?")
+        legende_unten(fig, ax)
         return fig
+
+    @render.ui
+    def info():
+        mu = input.mean()
+        sd = input.sd()
+        links = 100 * norm.cdf(0, mu, sd)
+        lo, hi = norm.interval(0.95, mu, sd)
+        zahl = lambda v: de(v).replace("-", "−")
+        return ui.div(
+            ui.tags.p("Prior: Mitte ",
+                      ui.tags.span(zahl(mu).replace(",0", ""), class_="ws-zahl"), " Minuten, SD ",
+                      ui.tags.span(de(sd), class_="ws-zahl")),
+            ui.tags.p(ui.tags.strong("Fläche links von 0: ",
+                                     ui.tags.span(f"{de(links)} %", class_="ws-zahl"))),
+            ui.tags.p("95 %: ",
+                      ui.tags.span(f"{zahl(lo)} bis {zahl(hi)}", class_="ws-zahl"), " Minuten"),
+            ui.tags.p("Links von 0 heißt: Verschlechterung", class_="ws-klein"),
+            class_="ws-info",
+        )
 
 app = App(app_ui, server)
 ```
+
+::: {.callout-note collapse="true" title="Auflösung"}
+| Mitte | SD | Fläche links von 0 | 95 % der Fläche |
+|---|---|---|---|
+| 0 | 10 | 50,0 % | −19,6 bis 19,6 Minuten |
+| 8 | 10 | 21,2 % | −11,6 bis 27,6 Minuten |
+| 8 | 3 | 0,4 % | 2,1 bis 13,9 Minuten |
+| 8 | 2 | 0,0 % | 4,1 bis 11,9 Minuten |
+| 8 | 1 | 0,0 % | 6,0 bis 10,0 Minuten |
+
+**Startwerte:** Die Kurve liegt genau mittig über der Null. Verschlechterung und Verbesserung sind gleich plausibel, je 50 %. Die Kurve ist außerdem sehr flach: Du legst dich auf nichts fest.
+
+**Mitte 8, SD 10:** Noch immer liegt gut ein Fünftel der Fläche links von 0. Dieser Prior hält es für durchaus möglich, dass SmartRail schadet, und sogar für möglich, dass es 25 Minuten spart. Das passt nicht zu dem, was du weißt.
+
+**Festlegen:** Bei SD 3,5 liegen noch 1,1 % links von 0, ab SD 3 sind es weniger als 1 %. Die Kurve wird dabei schmaler und höher. Die Fläche bleibt immer 100 %.
+
+**SD 2** ist der Prior aus dem Beispiel: 95 % der Fläche liegen zwischen 4,1 und 11,9 Minuten.
+
+**SD 1** wäre sehr selbstsicher. Du würdest behaupten, die Reduktion liege fast sicher zwischen 6 und 10 Minuten, obwohl noch kein Zug gefahren ist. Was ein so enger Prior anrichtet, siehst du in Kapitel 5.
+:::
+
+## Prüfe dich
+
+::: {.ws-pruefe}
+**Frage 1.** Richtig oder falsch: „Ein flacher Prior ist immer die neutralste Wahl.“
+
+::: {.callout-note collapse="true" title="Lösung"}
+Falsch. Auch ein flacher Prior behauptet etwas: dass alle Werte gleich plausibel sind. Bei SmartRail hieße das, 30 Minuten Zeitgewinn seien so glaubhaft wie 3, und eine Verschlechterung so glaubhaft wie eine Verbesserung. Das widerspricht dem, was man weiß.
+:::
+
+**Frage 2.** Zwei Kolleginnen haben beide die Mitte 8 gewählt. Anna nimmt SD 1, Bahar nimmt SD 5. Beschreibe in einem Satz, worin sich ihr Vorwissen unterscheidet.
+
+::: {.callout-note collapse="true" title="Lösung"}
+Anna ist sich sehr sicher: Sie hält fast nur Werte zwischen 6 und 10 Minuten für möglich. Bahar hält die 8 für den besten Tipp, lässt aber alles zwischen etwa −2 und 18 Minuten zu. Die Mitte ist gleich, die Unsicherheit verschieden.
+:::
+
+**Frage 3.** Der Hersteller verspricht 8 Minuten. Warum ist es trotzdem keine gute Idee, den Prior ganz eng um die 8 zu legen?
+
+::: {.callout-note collapse="true" title="Lösung"}
+Ein Versprechen ist keine Messung. Ein sehr enger Prior würde so tun, als wüsstest du den Wert schon fast genau. Dann könnten ihn die Testfahrten kaum noch korrigieren. Die Breite des Priors soll zeigen, wie viel du wirklich weißt.
+:::
+:::
+
+::: {.callout-tip title="Merksatz"}
+Der Prior ist dein Wissen vor den Daten, aufgeschrieben als Kurve. Eine breite Kurve heißt: Ich weiß wenig. Eine schmale Kurve heißt: Ich lege mich fest.
+:::
+
+Mitte, SD und Dichte stehen zum Nachschlagen unter [Begriffe und Formeln](begriffe.qmd).
+
+## Wie es weitergeht
+
+Der Prior steht: Mitte 8, SD 2. Jetzt kommen die Daten. Im nächsten Kapitel wertest du fünf Testfahrten aus und lernst den zweiten Baustein kennen, die Likelihood.
 
 <nav class="workshop-nav" aria-label="Kapitelnavigation">
   <a class="wnav-prev" href="chap2.html"><span class="wnav-dir">Zurück</span><span class="wnav-sub">2 · Das Bayes-Theorem</span></a>
