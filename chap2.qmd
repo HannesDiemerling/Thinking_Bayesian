@@ -11,7 +11,7 @@ format: html
 
 In Kapitel 1 wurde die Kurve mit jeder beobachteten Fahrt schmaler. Dein Wissen hat sich also mit den Daten verändert. Die Regel dahinter heißt **Bayes-Theorem**.
 
-Um sie zu üben, wechseln wir kurz die Frage. Statt um die Pünktlichkeitsquote geht es um eine einfache Ja-Nein-Frage: **Ein Alarm geht los. Ist wirklich etwas kaputt?** Danach kannst du die vier Bausteine des Bayes-Theorems benennen und erklären, warum ein Alarm oft ein Fehlalarm ist.
+Um sie zu üben, wechseln wir kurz die Frage. Statt um die Pünktlichkeitsquote geht es um eine einfache Ja-Nein-Frage: **Ein Alarm geht los. Ist wirklich etwas kaputt?** Danach kannst du die vier Bausteine des Bayes-Theorems benennen und erklären, was ein Alarm wirklich aussagt.
 
 ## Theorie: Wissen mit Daten aktualisieren
 
@@ -299,6 +299,8 @@ $P(\text{Alarm} \mid \text{Störung})$ = 95 %: Wenn eine Störung da ist, kommt 
 ::: {.callout-note collapse="true" title="Lösung"}
 1.000 Tage mit Störung, davon 900 erkannt. 9.000 Tage ohne Störung, davon 900 mit Fehlalarm. Zusammen 1.800 Alarme, 900 davon echt: **50 %**. Die App zeigt mit den Reglern 10, 90 und 10 dasselbe.
 :::
+
+**Sag es weiter.** Erkläre jemandem in zwei Sätzen, was das Bayes-Theorem tut und warum ein Alarm allein wenig sagen kann. Vergleiche danach mit dem Merksatz.
 :::
 
 ::: {.callout-tip title="Merksatz"}
