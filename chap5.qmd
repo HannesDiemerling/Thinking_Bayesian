@@ -11,7 +11,7 @@ format: html
 
 Der Hersteller verspricht 8 Minuten. Deine fünf Testfahrten zeigen im Schnitt 6. **Was glaubst du jetzt?** Die Antwort gibt der **Posterior**. In ihm kommen Prior und Likelihood zusammen:
 
-$$\underbrace{P(\theta \mid D)}_{\text{Posterior, heute}} = \frac{\overbrace{P(D \mid \theta)}^{\text{Likelihood}} \cdot \overbrace{P(\theta)}^{\text{Prior}}}{\underbrace{P(D)}_{\text{Evidenz}}}$$
+$$\underset{\text{Posterior, heute}}{P(\theta \mid D)} = \frac{\overset{\text{Likelihood}}{P(D \mid \theta)} \cdot \overset{\text{Prior}}{P(\theta)}}{\underset{\text{Evidenz}}{P(D)}}$$
 
 Danach kannst du vorhersagen, wohin der Posterior rückt, und sein Intervall in einem Satz deuten.
 
@@ -34,7 +34,7 @@ Vier Werte zum Nachrechnen, mit dem Prior aus Kapitel 3 und der relativen Likeli
 | 4 Minuten | 0,027 | 0,135 | 0,004 |
 | 6 Minuten | 0,121 | 1,000 | 0,121 |
 | 6,4 Minuten | 0,145 | 0,923 | 0,134 |
-| 8 Minuten | 0,200 | 0,135 | 0,027 |
+| 8 Minuten | 0,199 | 0,135 | 0,027 |
 
 Die 8 hat den höchsten Prior, passt aber schlecht zu den Daten. Die 6 passt am besten zu den Daten, war vorher aber weniger plausibel. **Das größte Produkt liegt dazwischen.**
 
@@ -47,7 +47,7 @@ Aus dem Posterior kannst du direkt ablesen, in welchem Bereich $\theta$ wahrsche
 ::: {.callout-note title="Begriff: 95-%-Glaubwürdigkeitsintervall"}
 Der Bereich, in dem $\theta$ **mit 95 % Wahrscheinlichkeit liegt**, wenn Modell und Prior stimmen. Unter der Posterior-Kurve liegen dort 95 % der Fläche. Das ist die Aussage, die viele fälschlich dem Konfidenzintervall zuschreiben (Kapitel 1).
 
-Auf Englisch heißt es „credible interval“. Im Hub und in vielen Programmen begegnet dir auch die Abkürzung HDI. Bei einer symmetrischen Kurve wie hier ist das derselbe Bereich.
+Auf Englisch heißt es „credible interval“. Die App schneidet dafür an beiden Rändern je 2,5 % der Fläche ab. Im Hub und in vielen Programmen begegnet dir auch das HDI (Highest Density Interval): der schmalste Bereich, der 95 % der Fläche enthält. Bei einer symmetrischen Kurve mit einem Gipfel wie hier ist das derselbe Bereich.
 :::
 
 ## Beispiel SmartRail: Versprechen trifft Messung
@@ -57,13 +57,17 @@ Du bringst mit, was du in den letzten beiden Kapiteln gebaut hast:
 - **Prior** aus Kapitel 3: Mitte 8 Minuten, SD 2. Das ist das Versprechen des Herstellers, mit deiner Skepsis.
 - **Daten** aus Kapitel 4: fünf Fahrten mit 3, 7, 5, 9 und 6 Minuten. Die Likelihood hat ihre Spitze beim Mittelwert 6.
 
-Fünf Fahrten legen den Durchschnitt nicht genau fest. Als Kurve über $\theta$ gezeichnet hat die Likelihood eine SD von 1 Minute. **Die Daten sind also doppelt so genau wie dein Prior.**
+Fünf Fahrten legen den Durchschnitt nicht genau fest. Einzelne Fahrten streuen mit einer SD von 2,2 Minuten. Der Mittelwert aus fünf Fahrten ist genauer: 2,2 geteilt durch die Wurzel aus 5 ergibt 1 Minute.
+
+Diese 1 Minute ist die SD der Likelihood, wenn man sie als Kurve über $\theta$ zeichnet. **Die Daten sind also doppelt so genau wie dein Prior** (SD 1 statt SD 2).
 
 Der Posterior wird irgendwo zwischen 6 und 8 liegen. Wo genau, hängt davon ab, wer sicherer ist: der Prior oder die Daten. Das probierst du jetzt aus.
 
 ## Deine Aufgabe
 
 Die App zeichnet drei Kurven: den **Prior** (gepunktet), die **Likelihood** aus den fünf Testfahrten (gestrichelt) und den **Posterior** (durchgezogen). Die Fläche unter dem Posterior markiert das 95-%-Glaubwürdigkeitsintervall. Die Daten stehen fest, du veränderst den Prior.
+
+Die Likelihood ist hier zum Vergleich auf dieselbe Fläche gebracht wie die beiden anderen Kurven. Sie bleibt, was sie in Kapitel 4 war: ein Maß für die Passung und keine Wahrscheinlichkeit für $\theta$. Bei ihr zählen Lage und Breite.
 
 1. **Erst schätzen.** Prior bei 8, Daten bei 6, die Daten sind doppelt so genau. Wo liegt die Spitze des Posteriors: genau bei 7, näher an 8 oder näher an 6?
 2. **Vergleichen.** Die App startet mit dem Prior aus Kapitel 3. Lies im Infofeld die Mitte des Posteriors und das 95-%-Intervall ab.
@@ -78,7 +82,7 @@ Die App wird geladen. Beim ersten Aufruf kann das bis zu einer Minute dauern.
 
 ```{shinylive-python}
 #| standalone: true
-#| viewerHeight: 538
+#| viewerHeight: 478
 
 from shiny import App, render, ui
 import textwrap
@@ -178,10 +182,21 @@ $(document).on("shiny:sessioninitialized", function () {
   $(".js-range-slider").each(function () {
     var s = $(this).data("ionRangeSlider");
     if (s) { s.update({ prettify_enabled: true,
-                        prettify: function (n) { return String(n).replace(".", ","); } }); }
+                        prettify: function (n) { return String(n).replace(".", ",").replace("-", "−"); } }); }
   });
 });
 """
+
+# Am Handy bekommt der Plot mehr Höhe, weil die Legende dort einspaltig ist
+HANDY_CSS = """
+@media (max-width: 575px) { #posterior_plot { height: 340px !important; } }
+"""
+
+def legende_breit(fig, ax, breite_px):
+    """Legende unter dem Plot: zweispaltig, wenn der Plot breit genug ist, sonst einspaltig."""
+    griffe, namen = ax.get_legend_handles_labels()
+    spalten = 2 if (breite_px or 0) >= 500 else 1
+    return fig.legend(griffe, namen, loc="outside lower center", ncols=spalten)
 
 # Feste Daten D: dieselben fünf Testfahrten wie in Kapitel 4
 DATEN = np.array([3.0, 7.0, 5.0, 9.0, 6.0])
@@ -201,7 +216,7 @@ def posterior(p_mitte, p_sd):
     return post_mitte, np.sqrt(post_var)
 
 app_ui = ui.page_fluid(
-    ui.tags.style(APP_CSS),
+    ui.tags.style(APP_CSS + HANDY_CSS),
     ui.tags.script(KOMMA_JS),
     ui.card(
         ui.card_header("SmartRail: Aus Prior und Testfahrten wird der Posterior"),
@@ -217,7 +232,7 @@ app_ui = ui.page_fluid(
             ui.output_ui("info"),
             col_widths={"sm": (6, 6)},
         ),
-        ui.output_plot("posterior_plot", height="330px"),
+        ui.output_plot("posterior_plot", height=PLOT_H),
     ),
 )
 
@@ -250,7 +265,7 @@ def server(input, output, session):
         ax.set_xlabel("Einsparung θ (Minuten)")
         ax.set_ylabel("Dichte")
         titel(fig, "Prior mal Likelihood ergibt den Posterior")
-        legende_unten(fig, ax)
+        legende_breit(fig, ax, session.clientdata.output_width("posterior_plot"))
         return fig
 
     @render.ui
@@ -316,6 +331,8 @@ Richtig ist (b). Der Posterior beschreibt dein Wissen über den Durchschnitt $\t
 ::: {.callout-note collapse="true" title="Lösung"}
 Der Posterior ist ein Kompromiss zwischen Prior (8) und Daten (6). Er liegt näher an den Daten, weil die Daten genauer sind als der Prior: Wer sicherer ist, zieht stärker.
 :::
+
+**Sag es weiter.** Erkläre jemandem in zwei Sätzen, wie der Posterior aus Prior und Daten entsteht. Vergleiche danach mit dem Merksatz.
 :::
 
 ::: {.callout-tip title="Merksatz"}
