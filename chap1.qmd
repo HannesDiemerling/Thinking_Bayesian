@@ -7,43 +7,78 @@ format: html
 [Dauer: ca. 10 min]{.ws-pill}
 :::
 
-## Warum Wahrscheinlichkeit?
-Jeden Tag triffst du Entscheidungen unter Unsicherheit. Kommt dein Zug heute pünktlich an? Lohnt es sich, am Bahnsteig zu warten, oder gehst du lieber zu Fuß? Da wir die Zukunft (leider) nicht mit Gewissheit vorhersehen können, möchten wir stattdessen die Unsicherheit in unserer Vorhersage greifbar machen. Genau hier setzt die Statistik an. Sie hilft uns dabei, aus vergangenen Beobachtungen auf zukünftige Ereignisse zu schließen. 
+## Worum es geht
 
-Bevor wir jedoch Daten analysieren, müssen wir klären, worauf genau sich die Wahrscheinlichkeit bezieht. In der Wissenschaft existieren dazu zwei grundlegend verschiedene Ansichten.
+Kommt dein Zug heute pünktlich? Niemand weiß es sicher. Statistik hilft dir, mit dieser Unsicherheit zu rechnen. Zuerst musst du aber klären, was das Wort „Wahrscheinlichkeit“ überhaupt meint. Dafür gibt es **zwei Lesarten**.
 
-## Zwei Welten der Wahrscheinlichkeit
+Danach kannst du an einem Beispiel erklären, was Wahrscheinlichkeit frequentistisch bedeutet und was bayesianisch.
 
-**Der frequentistische Ansatz**
-Hier wird Wahrscheinlichkeit als der Grenzwert relativer Häufigkeiten bei unendlich vielen Wiederholungen definiert. 
-Wenn die Deutsche Bahn angibt, ein Zug sei zu 80 % pünktlich, bedeutet das im klassischen Sinne Folgendes: Würde exakt dieser Zug unter exakt denselben Bedingungen unendlich oft fahren, wäre er in 80 % der Fälle pünktlich. Über deine heutige, einmalige Fahrt um 14 Uhr lässt sich damit streng genommen keine Wahrscheinlichkeitsaussage treffen.
+## Theorie: Zwei Lesarten von Wahrscheinlichkeit
 
-**Der bayesianische Ansatz**
-Hier ist Wahrscheinlichkeit ein Maß für den Grad der persönlichen Überzeugung, basierend auf dem aktuellen Informationsstand. 
-Im bayesianischen Sinne lautet die Aussage: Basierend auf meinen bisherigen Erfahrungen mit dieser Strecke und dem aktuellen Wetter bin ich mir zu 80 % sicher, dass mein heutiger Zug pünktlich ankommt. Hier lässt sich also eine direkte Aussage über die Unsicherheit bezüglich eines einmaligen Ereignisses treffen, was sowohl im Alltag als auch in der Wissenschaft oft intuitiver und nützlicher ist.
+Die Bahn sagt: „Dieser Zug ist zu 85 % pünktlich.“ Den Satz kannst du auf zwei Arten verstehen.
 
-**Warum ist diese Unterscheidung wichtig?**
-Klassische frequentistische Metriken wie p-Werte oder Konfidenzintervalle sind oft unintuitiv. Ein 95-%-Konfidenzintervall bedeutet nicht, dass der wahre Wert mit 95 % Wahrscheinlichkeit in diesem Intervall liegt. Es beschreibt lediglich die langfristige Erfolgsquote des Verfahrens: Würde man das Experiment unendlich oft wiederholen, würden 95 % der so berechneten Intervalle den fixen, wahren Wert einschließen. Die bayesianische Statistik erlaubt hingegen direkte und leicht verständliche Wahrscheinlichkeitsaussagen über unsichere Ereignisse in der realen Welt.
+### Frequentistisch: wie oft auf lange Sicht
+
+**Wahrscheinlichkeit ist ein Anteil bei sehr vielen Wiederholungen.** Würde dieser Zug unter gleichen Bedingungen immer wieder fahren, wäre er in 85 von 100 Fahrten pünktlich.
+
+Über deine eine Fahrt heute um 14 Uhr sagt diese Lesart streng genommen nichts. Heute ist der Zug entweder pünktlich oder nicht.
+
+### Bayesianisch: wie sicher bin ich mir
+
+**Wahrscheinlichkeit ist ein Maß dafür, wie sicher du dir bist**, mit allem, was du gerade weißt. Du kennst die Strecke, du siehst das Wetter, und du sagst: „Ich bin mir zu 85 % sicher, dass mein Zug heute pünktlich kommt.“
+
+Diese Lesart erlaubt eine Aussage über ein einzelnes Ereignis. Im Alltag und in der Forschung ist das oft genau das, was man wissen will.
+
+::: {.callout-note title="Begriff: Wahrscheinlichkeit, zwei Lesarten"}
+**Frequentistisch:** Anteil, der sich bei sehr vielen Wiederholungen einpendelt. Beispiel: Bei sehr vielen Münzwürfen fällt in der Hälfte der Fälle Kopf.
+
+**Bayesianisch:** wie sicher du dir bist. Beispiel: „Ich bin mir zu 90 % sicher, dass ich die Haustür abgeschlossen habe.“ Die Tür ist zu oder offen, unsicher ist nur dein Wissen.
+:::
+
+### Warum der Unterschied zählt
+
+Viele klassische Kennzahlen sind frequentistisch gemeint und werden bayesianisch gelesen. Das bekannteste Beispiel ist das Konfidenzintervall, das du vielleicht aus Workshop 01 kennst.
+
+::: {.callout-note title="Begriff: 95-%-Konfidenzintervall"}
+Es heißt **nicht**: „Der wahre Wert liegt mit 95 % Wahrscheinlichkeit in diesem Bereich.“ Es heißt: „Das Verfahren liefert in 95 von 100 Wiederholungen einen Bereich, der den wahren Wert enthält.“
+
+Die erste Aussage ist die, die sich die meisten wünschen. Sie ist eine bayesianische Aussage. Wie du sie bekommst, zeigt Kapitel 5.
+:::
 
 ## Beispiel SmartRail: Pünktlichkeit auf der Pilotstrecke
-Die Deutsche Bahn testet SmartRail auf der Pilotstrecke München–Stuttgart. Das System steuert Signale und Weichen in Echtzeit und soll die Pünktlichkeit deutlich verbessern. Die wahre Pünktlichkeitsquote unter SmartRail liegt bei 85 %, als Analyst kennen wir diesen Wert jedoch nicht. Wir sehen nur Stichproben einzelner Fahrten.
 
-In einer ersten Stichprobe beobachten wir 10 SmartRail-Fahrten. Davon sind 7 pünktlich. Die beobachtete Quote beträgt also: 7 von 10 Fahrten waren pünktlich — das entspricht 70 %.
-In einer zweiten Stichprobe sind 9 von 10 Fahrten pünktlich. Die beobachtete Quote beträgt nun: 9 von 10 Fahrten waren pünktlich — das entspricht 90 %.
+::: {.callout-note title="Begriff: SmartRail"}
+SmartRail ist ein **erfundenes Pilot-System** der Deutschen Bahn. Es schaltet Signale und Weichen auf der Strecke zwischen München und Stuttgart automatisch. Du arbeitest im Datenteam und sollst herausfinden, was SmartRail bringt und wie sicher man sich dabei sein kann.
 
-Das Beispiel zeigt: Bei kleinen Datenmengen kann die beobachtete Quote stark schwanken. Eine reine Punktschätzung beschreibt zwar die jeweilige Stichprobe, sagt aber allein noch wenig darüber aus, wie unsicher wir über die wahre Pünktlichkeitsquote sind.
-Hier unterscheiden sich die beiden Sichtweisen auf Wahrscheinlichkeit:
+Der Workshop stellt dazu drei Fragen. Kapitel 1: **Wie oft** ist ein Zug pünktlich? Kapitel 2: Ist ein **Störungsalarm** echt? Kapitel 3 bis 7: **Wie viele Minuten** Verspätung spart SmartRail im Schnitt?
+:::
 
-Frequentistisch betrachtet ist die wahre Pünktlichkeitsquote ein fester, aber unbekannter Wert. Die Unsicherheit liegt in den Stichproben: Würden wir den Test viele Male wiederholen, erhielten wir unterschiedliche beobachtete Quoten. Diese Stichprobenunsicherheit lässt sich zum Beispiel mit einem Konfidenzintervall ausdrücken.
+In diesem Kapitel geht es um die **Pünktlichkeitsquote**: den Anteil der Fahrten, die pünktlich ankommen. In unserer Simulation liegt die wahre Quote bei 85 %. In der echten Welt würdest du diesen Wert nicht kennen. Hier verraten wir ihn, damit du siehst, wie gut eine Schätzung ist.
 
-Bayesianisch betrachtet wird unser Wissen über die unbekannte Pünktlichkeitsquote durch eine Wahrscheinlichkeitsverteilung beschrieben. Wir starten mit einer breiten Vorannahme und aktualisieren diese mit jeder beobachteten Fahrt. Nach 10 Fahrten erhalten wir daher nicht nur einen einzelnen Schätzwert, sondern eine Posterior-Verteilung. Diese Verteilung zeigt direkt, welche Werte für die wahre SmartRail-Pünktlichkeit nach den beobachteten Daten plausibel sind — und wie groß die verbleibende Unsicherheit ist.
+Du beobachtest 10 Fahrten. 7 sind pünktlich, das sind 70 %. Eine Kollegin beobachtet 10 andere Fahrten. Bei ihr sind 9 pünktlich, also 90 %. **Bei wenigen Fahrten schwankt die beobachtete Quote stark**, obwohl sich an der Strecke nichts geändert hat.
+
+Eine einzelne Zahl wie „70 %“ verschweigt diese Unsicherheit. Beide Lesarten gehen unterschiedlich damit um:
+
+- **Frequentistisch** ist die wahre Quote eine feste, unbekannte Zahl. Unsicher ist die Stichprobe: Eine andere Stichprobe hätte eine andere Quote geliefert.
+- **Bayesianisch** beschreibst du dein Wissen über die wahre Quote als Kurve. Sie zeigt für jede denkbare Quote, wie plausibel sie nach den bisherigen Fahrten ist.
+
+::: {.callout-note title="Begriff: Wahrscheinlichkeitsverteilung"}
+Eine Verteilung sagt für jeden möglichen Wert, wie plausibel er ist. Als Kurve gezeichnet: Wo die Kurve hoch ist, liegen plausible Werte. Wo sie flach am Boden liegt, liegen unplausible.
+
+Alltagsbeispiel: Du schätzt das Alter einer fremden Person. „Um die 30“ ist die Spitze der Kurve, 25 und 35 sind noch gut möglich, 60 ist so gut wie ausgeschlossen.
+:::
+
+Wie diese Kurve genau entsteht, lernst du in den Kapiteln 2 bis 5. Hier reicht es, sie zu lesen: **Eine breite Kurve heißt, du weißt wenig. Eine schmale Kurve heißt, du weißt viel.**
 
 ## Deine Aufgabe
-Die Applikation simuliert die Überwachung von SmartRail auf der Pilotstrecke.
 
-1. **Beobachten:** Klicke wiederholt auf den Button. Jeder Klick beobachtet neue SmartRail-Fahrten und fügt sie den bisherigen hinzu (mit dem Schieberegler stellst du ein, wie viele Fahrten pro Klick dazukommen). Die frequentistische Sicht (links) zeigt den aktuellen Anteil pünktlicher Fahrten über alle bisher beobachteten Fahrten. Bei wenigen Fahrten schwankt dieser Wert nach jedem Klick deutlich.
-2. **Verstehen:** Die bayesianische Sicht (rechts) zeigt eine Kurve. Diese Kurve repräsentiert deinen Grad der Überzeugung über SmartRails wahre Pünktlichkeitsquote. Sie beginnt breit (hohe Unsicherheit) und wird mit jeder beobachteten Fahrt schmaler (höhere Gewissheit).
-3. **Auswerten:** Sammle durch wiederholtes Klicken viele Fahrten (oder erhöhe die Fahrten pro Klick). Bei sehr vielen Beobachtungen liefern beide Ansätze ein ähnliches Ergebnis: Der Balken links und der Hochpunkt der Kurve rechts nähern sich beide dem wahren Wert. Der Weg dorthin und die Interpretation der Unsicherheit unterscheiden sich jedoch fundamental. Mit „Zurücksetzen" startest du von vorne.
+Die App beobachtet für dich SmartRail-Fahrten. Der Balken zeigt die frequentistische Sicht: die bisher beobachtete Quote. Die Kurve zeigt die bayesianische Sicht: wie plausibel jede denkbare Quote ist. Die gepunktete Linie markiert in beiden Bildern die wahre Quote von 85 %.
+
+1. **Erst schätzen.** Du beobachtest gleich nur 5 Fahrten. Welche Quoten hältst du für möglich, wenn die wahre Quote 85 % ist? Notiere den kleinsten und den größten Wert, den du erwartest.
+2. **Ausprobieren.** Lass „Fahrten pro Klick“ auf 5 und klicke einmal auf „Beobachten“. Welche Quote zeigt der Balken? Wie breit ist die Kurve?
+3. **Mehr Daten.** Klicke weiter, bis du 10, 20 und 50 Fahrten hast. Stelle dann 50 Fahrten pro Klick ein und sammle 500 Fahrten. Was passiert mit dem Balken, was mit der Breite der Kurve?
+4. **Neue Stichprobe.** Stelle wieder 5 Fahrten pro Klick ein. Klicke auf „Neue Stichprobe“ und dann auf „Beobachten“. Mache das insgesamt viermal und notiere jedes Mal die Quote.
+5. **Erklären.** Wo liegt die Spitze der Kurve im Vergleich zum Balken? Was zeigt die Kurve, das der Balken nicht zeigt?
 
 ::: {.ws-loading}
 Die App wird geladen. Beim ersten Aufruf kann das bis zu einer Minute dauern.
@@ -51,93 +86,284 @@ Die App wird geladen. Beim ersten Aufruf kann das bis zu einer Minute dauern.
 
 ```{shinylive-python}
 #| standalone: true
-#| viewerHeight: 600
+#| viewerHeight: 515
 
 from shiny import App, render, ui, reactive
+import textwrap
 import numpy as np
 import matplotlib.pyplot as plt
+from matplotlib.ticker import FuncFormatter
+from matplotlib.layout_engine import ConstrainedLayoutEngine
 from scipy.stats import beta
 
+# ---------------------------------------------------------------
+# Gemeinsamer Kopf aller Workshop-Apps (siehe App-Vorlage.md)
+# ---------------------------------------------------------------
+# Farben des Hubs mit festen Rollen
+NAVY  = "#2A3F66"   # das Neue, die Hauptreihe (SmartRail)
+GRAU  = "#8A94A6"   # das Alte, die Vergleichsreihe
+CORAL = "#E27C5C"   # Hervorhebung: aktueller Wert, Schwelle
+TEAL  = "#4FA8A0"   # zweite Hervorhebung, Hilfslinien
+SAND  = "#E8C9A4"   # Flächen, Bereiche
+INK   = "#1B2436"   # Text, Achsen
+
+PLOT_H = "270px"    # feste Höhe jedes Plots, in jeder Fensterbreite
+
+plt.rcParams.update({
+    "font.size": 10.5,
+    "axes.labelsize": 10.5, "xtick.labelsize": 10, "ytick.labelsize": 10,
+    "legend.fontsize": 9.5, "legend.frameon": False,
+    "axes.spines.top": False, "axes.spines.right": False,
+    "axes.edgecolor": INK, "axes.labelcolor": INK, "text.color": INK,
+    "xtick.color": INK, "ytick.color": INK,
+})
+
+def de(x, n=1):
+    """Zahl mit Dezimalkomma: de(2.5) ergibt 2,5"""
+    return f"{x:.{n}f}".replace(".", ",")
+
+def de_ganz(x):
+    """Ganze Zahl mit Tausenderpunkt: de_ganz(5000) ergibt 5.000"""
+    return f"{x:,.0f}".replace(",", ".")
+
+def titel(fig, text, breite=26):
+    """Titel über die ganze Figur setzen und nach höchstens 26 Zeichen umbrechen.
+    So passt er auch auf ein Handy (Plot rund 290 px breit).
+    Ein eigener Zeilenumbruch im Text bleibt erhalten."""
+    zeilen = [textwrap.fill(z, breite) for z in text.split("\n")]
+    return fig.suptitle("\n".join(zeilen), fontsize=11, fontweight="bold")
+
+class _Layout(ConstrainedLayoutEngine):
+    # Shiny ersetzt layout="constrained" sonst stillschweigend durch "tight".
+    # Mit diesem Schalter bleibt Constrained Layout aktiv: Titel, Achsentexte
+    # und die Legende unter dem Plot bekommen ihren Platz, nichts wird abgeschnitten.
+    _adjust_compatible = True
+
+def figur(*args, **kw):
+    """Wie plt.subplots, aber mit Constrained Layout, das Shiny nicht überschreibt."""
+    fig, ax = plt.subplots(*args, **kw)
+    fig.set_layout_engine(_Layout())
+    return fig, ax
+
+def legende_unten(fig, ax, **kw):
+    """Legende unter den Plot setzen, außerhalb der Datenfläche.
+    Braucht eine Figur aus figur(), dann macht matplotlib selbst Platz dafür."""
+    griffe, namen = ax.get_legend_handles_labels()
+    return fig.legend(griffe, namen, loc="outside lower center", ncols=1, **kw)
+
+APP_CSS = """
+@font-face { font-family: "Inter"; font-weight: 100 900; font-display: swap;
+  src: url("../assets/fonts/inter-latin.woff2") format("woff2"); }
+html, body { background: #fff; }
+body { font-family: "Inter", system-ui, -apple-system, "Segoe UI", sans-serif; color: #1B2436; }
+.container-fluid { padding: 0; }
+.card { border: 0; border-radius: 0; box-shadow: none; margin: 0 !important; }
+.card-header { background: #2A3F66; color: #fff; font-weight: 700; border-radius: 0 !important; }
+.card-body { padding: .75rem 1rem; }
+h5 { font-size: 1rem; font-weight: 700; margin-bottom: .75rem; }
+.control-label { font-size: .92rem; }
+.irs--shiny .irs-bar { background: #2A3F66; border-color: #2A3F66; }
+.irs--shiny .irs-handle { background: #2A3F66; border-color: #2A3F66; }
+.irs--shiny .irs-single { background: #2A3F66; }
+.shiny-input-container { width: 100% !important; }
+.irs--shiny .irs-single, .irs--shiny .irs-min, .irs--shiny .irs-max { font-variant-numeric: tabular-nums; }
+.bslib-grid { margin-bottom: 0 !important; }
+.shiny-plot-output { margin-bottom: 0; }
+/* Infofeld: feste Zeilenzahl, jede Zeile einzeilig, Ziffern gleicher Breite.
+   So springt beim Verstellen nichts. */
+.ws-info { background: #F7F2EA; border-radius: 10px; padding: 12px 14px; font-size: .92rem; }
+.ws-zahl { font-variant-numeric: tabular-nums; }
+.ws-info p { margin: 2px 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.ws-info .ws-klein { font-size: .82rem; color: #5b6577; margin-top: 8px; }
+.shiny-html-output.recalculating, .shiny-plot-output.recalculating { opacity: 1; }
+:focus-visible { outline: 3px solid #E27C5C; outline-offset: 2px; }
+"""
+# ---------------------------------------------------------------
+
+# Hub-Farben auch für die Knöpfe
+KNOPF_CSS = """
+.ws-knoepfe { display: flex; gap: .5rem; flex-wrap: nowrap; }
+.ws-knoepfe .btn { flex: 1 1 0; margin: 0; padding: .45rem .4rem; white-space: nowrap; }
+.btn-primary { background: #2A3F66; border-color: #2A3F66; }
+.btn-primary:hover, .btn-primary:focus, .btn-primary:active { background: #1B2436 !important; border-color: #1B2436 !important; }
+.btn-outline-secondary { color: #1B2436; border-color: #8A94A6; }
+"""
+
+WAHR = 0.85   # wahre Pünktlichkeitsquote der Simulation
+SEED = 64     # fester Startwert: Die erste Stichprobe ist bei allen gleich
+
+def puenktlich(runde, n):
+    """Anzahl pünktlicher Fahrten unter den ersten n Fahrten der Stichprobe.
+    Dieselbe Stichprobe wird nur verlängert, nie neu gezogen.
+    Erst der Knopf 'Neue Stichprobe' (runde + 1) zieht andere Fahrten."""
+    if n == 0:
+        return 0
+    return int((np.random.default_rng(SEED + runde).random(n) < WAHR).sum())
+
 app_ui = ui.page_fluid(
+    ui.tags.style(APP_CSS + KNOPF_CSS),
     ui.card(
         ui.card_header("SmartRail: Pünktlichkeit auf der Pilotstrecke"),
         ui.layout_columns(
             ui.div(
-                ui.h5("Steuerung"),
-                ui.input_slider("step", "Fahrten pro Klick", 1, 50, 1, step=1),
-                ui.input_action_button("sim_btn", "Fahrten beobachten", class_="btn-primary"),
-                ui.input_action_button("reset_btn", "Zurücksetzen", class_="btn-outline-secondary"),
-                ui.hr(),
-                ui.p("Jeder Klick beobachtet neue SmartRail-Fahrten und fügt sie den bisherigen hinzu."),
-                ui.p("Die wahre, dir unbekannte Pünktlichkeitsquote unter SmartRail liegt bei 85 %."),
+                ui.h5("Fahrten sammeln"),
+                ui.input_slider("step", "Fahrten pro Klick", 1, 50, 5, step=1),
+                ui.div(
+                    ui.input_action_button("sim_btn", "Beobachten", class_="btn-primary"),
+                    ui.input_action_button("reset_btn", "Neue Stichprobe", class_="btn-outline-secondary"),
+                    class_="ws-knoepfe",
+                ),
             ),
-            ui.output_plot("prob_plot"),
-            col_widths=(3, 9)
-        )
-    )
+            ui.output_ui("info"),
+            col_widths={"sm": (6, 6)},
+        ),
+        ui.layout_columns(
+            ui.output_plot("freq_plot", height=PLOT_H),
+            ui.output_plot("bayes_plot", height=PLOT_H),
+            col_widths={"sm": (6, 6)},
+        ),
+    ),
 )
 
 def server(input, output, session):
 
-    data = reactive.Value(np.array([], dtype=int))
+    n_fahrten = reactive.Value(0)
+    runde = reactive.Value(0)
 
     @reactive.Effect
     @reactive.event(input.sim_btn)
-    def add_trains():
-        new = np.random.binomial(1, 0.85, input.step())
-        data.set(np.concatenate([data.get(), new]))
+    def mehr_fahrten():
+        n_fahrten.set(n_fahrten.get() + input.step())
 
     @reactive.Effect
     @reactive.event(input.reset_btn)
-    def reset_trains():
-        data.set(np.array([], dtype=int))
+    def neue_stichprobe():
+        n_fahrten.set(0)
+        runde.set(runde.get() + 1)
 
     @render.plot
-    def prob_plot():
-        trains = data.get()
-        n = len(trains)
-        on_time = int(np.sum(trains))
+    def freq_plot():
+        n = n_fahrten.get()
+        k = puenktlich(runde.get(), n)
+        quote = 100.0 * k / n if n > 0 else 0.0
 
-        fig, (ax1, ax2) = plt.subplots(1, 2, figsize=(12, 5), layout="constrained")
+        fig, ax = figur()
+        ax.bar([0], [quote], width=0.5, color=TEAL, label="Beobachtete Quote")
+        ax.axhline(100 * WAHR, color=CORAL, linestyle="dotted", linewidth=2,
+                   label="Wahre Quote (85 %)")
+        if n == 0:
+            ax.text(0.5, 0.45, "Noch keine Fahrten", ha="center", va="center",
+                    transform=ax.transAxes)
 
-        # Frequentistisch: aktueller Anteil pünktlicher Fahrten
-        if n > 0:
-            freq_est = on_time / n
-            ax1.bar(["Aktuelle Quote"], [freq_est], color="#3498db")
-            ax1.set_title(f"Frequentistisch\n{on_time} von {n} Fahrten pünktlich ({freq_est:.2f})")
-        else:
-            ax1.text(0.5, 0.5, "Noch keine\nFahrten beobachtet",
-                     ha="center", va="center", color="#7f8c8d", transform=ax1.transAxes)
-            ax1.set_title("Frequentistisch\n0 von 0 Fahrten")
-        ax1.axhline(0.85, color="#e74c3c", linestyle="dotted", label="Wahrer Wert")
-        ax1.set_ylim(0, 1)
-        ax1.legend()
-        ax1.spines['top'].set_visible(False)
-        ax1.spines['right'].set_visible(False)
-
-        # Bayesianisch: Posterior bei flachem Prior Beta(1, 1)
-        x = np.linspace(0, 1, 200)
-        alpha_post = 1 + on_time
-        beta_post = 1 + (n - on_time)
-        y = beta.pdf(x, alpha_post, beta_post)
-
-        ax2.plot(x, y, color="#2ecc71", linewidth=2)
-        ax2.fill_between(x, 0, y, color="#2ecc71", alpha=0.3)
-        ax2.axvline(0.85, color="#e74c3c", linestyle="dotted")
-        kurve = "Prior (noch keine Daten)" if n == 0 else f"Posterior nach {n} Fahrten"
-        ax2.set_title(f"Bayesianisch\n{kurve}")
-        ax2.set_xlabel("Mögliche Pünktlichkeitsquote SmartRail")
-        ax2.set_xlim(0, 1)
-        ax2.set_ylim(bottom=0)
-        ax2.set_yticks([])
-        ax2.spines['top'].set_visible(False)
-        ax2.spines['right'].set_visible(False)
-        ax2.spines['left'].set_visible(False)
-
+        ax.set_xlim(-1, 1)
+        ax.set_ylim(0, 100)
+        ax.set_xticks([])
+        ax.set_yticks([0, 25, 50, 75, 100])
+        ax.set_xlabel("Alle bisherigen Fahrten")
+        ax.set_ylabel("Pünktliche Fahrten (%)")
+        titel(fig, "Frequentistisch: ein Wert")
+        legende_unten(fig, ax)
         return fig
+
+    @render.plot
+    def bayes_plot():
+        n = n_fahrten.get()
+        k = puenktlich(runde.get(), n)
+
+        # Wissen über die Quote bei flacher Vorannahme: Beta(1 + pünktlich, 1 + unpünktlich).
+        # Gezeichnet relativ zum plausibelsten Wert, damit die Achse fest bleibt.
+        x = np.linspace(0.0005, 0.9995, 1000)
+        log_y = beta.logpdf(x, 1 + k, 1 + n - k)
+        y = np.exp(log_y - log_y.max())
+
+        fig, ax = figur()
+        ax.plot(100 * x, y, color=NAVY, linewidth=2, label="Plausibilität jeder Quote")
+        ax.fill_between(100 * x, 0, y, color=NAVY, alpha=0.15)
+        ax.axvline(100 * WAHR, color=CORAL, linestyle="dotted", linewidth=2,
+                   label="Wahre Quote (85 %)")
+
+        ax.set_xlim(0, 100)
+        ax.set_ylim(0, 1.08)
+        ax.set_xticks([0, 25, 50, 75, 100])
+        ax.set_yticks([0, 0.5, 1])
+        ax.yaxis.set_major_formatter(FuncFormatter(lambda v, _: de(v, 1)))
+        ax.set_xlabel("Mögliche Quote (%)")
+        ax.set_ylabel("Plausibilität\n(höchster Wert = 1)")
+        titel(fig, "Bayesianisch: eine Kurve")
+        legende_unten(fig, ax)
+        return fig
+
+    @render.ui
+    def info():
+        n = n_fahrten.get()
+        k = puenktlich(runde.get(), n)
+        quote = f"{100.0 * k / n:.0f} %" if n > 0 else "noch keine"
+        lo, hi = beta.interval(0.95, 1 + k, 1 + n - k)
+        return ui.div(
+            ui.tags.p("Pünktlich: ",
+                      ui.tags.span(f"{de_ganz(k)} von {de_ganz(n)}", class_="ws-zahl"), " Fahrten"),
+            ui.tags.p(ui.tags.strong("Beobachtete Quote: ",
+                                     ui.tags.span(quote, class_="ws-zahl"))),
+            ui.tags.p("Plausibel (95 %): ",
+                      ui.tags.span(f"{100 * lo:.0f} % bis {100 * hi:.0f} %", class_="ws-zahl")),
+            ui.tags.p("Wahre Quote in der Simulation: 85 %", class_="ws-klein"),
+            class_="ws-info",
+        )
 
 app = App(app_ui, server)
 ```
+
+::: {.callout-note collapse="true" title="Auflösung"}
+Alle sehen nach dem Laden dieselbe erste Stichprobe. Sie liefert diese Zahlen:
+
+| Fahrten | pünktlich | Balken | Kurve: plausibel (95 %) |
+|---|---|---|---|
+| 5 | 3 | 60 % | 22 % bis 88 % |
+| 10 | 7 | 70 % | 39 % bis 89 % |
+| 20 | 16 | 80 % | 58 % bis 92 % |
+| 50 | 41 | 82 % | 69 % bis 90 % |
+| 500 | 428 | 86 % | 82 % bis 88 % |
+
+**Der Balken springt** bei wenigen Fahrten und beruhigt sich mit mehr Daten in der Nähe von 85 %. **Die Kurve wird mit jeder Fahrt schmaler.**
+
+Die nächsten vier Stichproben mit je 5 Fahrten liefern 80 %, 80 %, 100 % und 80 %. Zusammen mit den 60 % vom Anfang reicht die Spanne also von 60 % bis 100 %, bei derselben wahren Quote.
+
+Die Spitze der Kurve liegt immer genau auf dem Wert des Balkens. Der Unterschied ist ein anderer: **Der Balken zeigt nur diesen einen Wert. Die Kurve zeigt zusätzlich, welche anderen Werte noch plausibel sind.** Nach 5 Fahrten ist fast alles zwischen 22 % und 88 % denkbar. Das sieht man dem Balken nicht an.
+
+Ehrlicherweise: Auch frequentistisch lässt sich Unsicherheit angeben, mit einem Konfidenzintervall. Es sagt aber etwas über das Verfahren, nicht darüber, wie plausibel einzelne Quoten sind.
+:::
+
+## Prüfe dich
+
+::: {.ws-pruefe}
+**Frage 1.** Die Wetter-App meldet: „Regenwahrscheinlichkeit morgen 30 %.“ Erkläre den Satz einmal frequentistisch und einmal bayesianisch.
+
+::: {.callout-note collapse="true" title="Lösung"}
+Frequentistisch: An 30 von 100 Tagen mit genau dieser Wetterlage regnet es. Bayesianisch: Mit allem, was man heute weiß, ist man sich zu 30 % sicher, dass es morgen regnet. Die zweite Aussage gilt für den einen Tag morgen.
+:::
+
+**Frage 2.** Zwei Teams melden beide „80 % pünktlich“. Team A hat 5 Fahrten beobachtet, Team B 500. Worin unterscheidet sich ihr Wissen?
+
+::: {.callout-note collapse="true" title="Lösung"}
+Der Balken wäre bei beiden gleich hoch. Die Kurve von Team A wäre sehr breit, die von Team B schmal. Team B weiß viel genauer, wo die wahre Quote liegt. Diese Information steckt in der Breite der Kurve, nicht in der einen Zahl.
+:::
+
+**Frage 3.** Jemand sagt: „Mein 95-%-Konfidenzintervall reicht von 70 % bis 90 %. Also liegt die wahre Quote mit 95 % Wahrscheinlichkeit dazwischen.“ Was stimmt daran nicht?
+
+::: {.callout-note collapse="true" title="Lösung"}
+Das Konfidenzintervall ist frequentistisch gemeint. Die 95 % beschreiben das Verfahren: In 95 von 100 Wiederholungen enthält ein so berechnetes Intervall den wahren Wert. Eine Wahrscheinlichkeit für dieses eine Intervall ist eine bayesianische Aussage. Die liefert erst der Posterior aus Kapitel 5.
+:::
+:::
+
+::: {.callout-tip title="Merksatz"}
+Frequentistisch heißt Wahrscheinlichkeit: wie oft etwas auf lange Sicht passiert. Bayesianisch heißt sie: wie sicher ich mir bin. Bayesianisch beschreibst du dein Wissen als Kurve, und die Breite der Kurve ist deine Unsicherheit.
+:::
+
+Alle Begriffe und Zeichen des Workshops findest du jederzeit unter [Begriffe und Formeln](begriffe.qmd).
+
+## Wie es weitergeht
+
+Die Kurve wurde mit jeder Fahrt schmaler. Nach welcher Regel neue Daten dein Wissen verändern, zeigt das nächste Kapitel: das Bayes-Theorem.
 
 <nav class="workshop-nav" aria-label="Kapitelnavigation">
   <a class="wnav-prev" href="https://hannesdiemerling.github.io/True_Reliability/"><span class="wnav-dir">Zurück</span><span class="wnav-sub">Workshop 02 · Repräsentativität &amp; Stichprobengröße</span></a>
