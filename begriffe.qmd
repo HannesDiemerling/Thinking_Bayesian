@@ -2,7 +2,131 @@
 title: "Begriffe und Formeln"
 ---
 
-Hier findest du die wichtigsten Fachbegriffe und Formeln dieses Workshops zum Nachschlagen.
+Hier findest du alle Formeln, Zeichen und Fachbegriffe dieses Workshops zum Nachschlagen. Die Seite ist von jedem Kapitel aus über „Begriffe“ in der Kopfzeile erreichbar.
+
+## Die Formel auf einen Blick
+
+$$\underbrace{P(\theta \mid D)}_{\text{Posterior}} = \frac{\overbrace{P(D \mid \theta)}^{\text{Likelihood}} \cdot \overbrace{P(\theta)}^{\text{Prior}}}{\underbrace{P(D)}_{\text{Evidenz}}}$$
+
+In Worten: **Posterior = Likelihood mal Prior, geteilt durch die Evidenz.** Noch kürzer: Neues Wissen entsteht aus Vorwissen und Daten.
+
+## Formeln und Zeichen
+
+| Zeichen | Name | Bedeutung in einem Satz | Kapitel |
+|----------|----------------|--------------------------------------------------|-------|
+| $P(A)$ | Wahrscheinlichkeit von $A$ | Wie wahrscheinlich $A$ ist, als Zahl zwischen 0 und 1 oder in Prozent. | 2 |
+| $\mid$ | senkrechter Strich, „gegeben“ | $P(A \mid B)$ ist die Wahrscheinlichkeit von $A$, wenn du schon weißt, dass $B$ gilt. | 2 |
+| $\theta$ | Theta, der Parameter | Die Größe, die du nicht kennst und schätzen willst: ab Kapitel 3 die durchschnittliche Verspätungsreduktion in Minuten. | 2, 3 |
+| $D$ | Daten | Das, was du beobachtet hast: ab Kapitel 4 die fünf Testfahrten mit 3, 7, 5, 9 und 6 Minuten. | 2, 4 |
+| $P(\theta)$ | Prior | Wie plausibel jeder Wert von $\theta$ ist, bevor du die Daten kennst. | 3 |
+| $P(D \mid \theta)$ | Likelihood | Wie gut die Daten zu einem angenommenen Wert von $\theta$ passen. | 4 |
+| $P(D)$ | Evidenz | Wie wahrscheinlich die Daten insgesamt sind, über alle Werte von $\theta$ hinweg. Sie sorgt dafür, dass der Posterior zusammen 100 % ergibt. | 2, 7 |
+| $P(\theta \mid D)$ | Posterior | Wie plausibel jeder Wert von $\theta$ ist, nachdem du die Daten kennst. | 5 |
+| $\tilde{y}$ | „y Schlange“ | Eine neue, noch nicht beobachtete Messung: die Fahrt morgen. | 6 |
+| $P(\tilde{y} \mid D)$ | posterior-prädiktive Verteilung | Die Vorhersage für eine neue Messung. Sie ist breiter als der Posterior. | 6 |
+| SD | Standardabweichung | Wie breit eine Glockenkurve ist. Große SD heißt große Unsicherheit. | 3 |
+| Dichte | Wahrscheinlichkeitsdichte | Die Höhe einer Kurve. Wahrscheinlichkeiten sind Flächen unter der Kurve. | 3 |
+| MCMC | Markov Chain Monte Carlo | Ein Zufallsspaziergang, dessen besuchte Orte eine Stichprobe aus dem Posterior bilden. | 7 |
+
+Zwei Rechenregeln aus dem Workshop:
+
+$$\text{Evidenz im Diagnose-Beispiel:}\quad P(\text{Alarm}) = P(\text{Alarm} \mid \text{Störung}) \cdot P(\text{Störung}) + P(\text{Alarm} \mid \text{keine Störung}) \cdot P(\text{keine Störung})$$
+
+$$\text{Vorhersage:}\quad \text{SD der Vorhersage} = \sqrt{(\text{SD des Posteriors})^2 + (\text{SD der einzelnen Fahrten})^2}$$
+
+## Die SmartRail-Zahlen
+
+| Kapitel | Frage | Zahlen |
+|------|--------------------|--------------------------------------------------|
+| 1 | Wie oft ist ein Zug pünktlich? | wahre Quote in der Simulation 85 % |
+| 2 | Ist der Alarm echt? | Störung an 3 % der Tage, Erkennungsrate 95 %, Fehlalarmrate 8 %, Störung bei Alarm 26,9 % |
+| 3 | Was glaubst du vor den Daten? | Prior: Mitte 8 Minuten, SD 2 |
+| 4 | Was sagen die Daten? | fünf Fahrten: 3, 7, 5, 9 und 6 Minuten, Mittelwert 6, SD der Fahrten rund 2,2 |
+| 5 | Was glaubst du nach den Daten? | Posterior: Mitte 6,4 Minuten, SD 0,9, 95-%-Intervall 4,6 bis 8,2 |
+| 6 | Was bringt die Fahrt morgen? | Vorhersage: Mitte 6,4 Minuten, SD 2,4, 95 % der Fahrten zwischen 1,7 und 11,1 |
+| 7 | Und ohne Formel? | MCMC trifft denselben Posterior: Mitte 6,4, SD 0,9 |
+
+## Begriffe von A bis Z
+
+::: {.callout-note title="Begriff: Bayes-Theorem"}
+Die Regel, nach der aus Vorwissen und Daten neues Wissen wird: Posterior = Likelihood mal Prior, geteilt durch die Evidenz. Kapitel 2.
+:::
+
+::: {.callout-note title="Begriff: Bedingte Wahrscheinlichkeit"}
+Die Wahrscheinlichkeit von $A$, wenn du schon weißt, dass $B$ gilt, geschrieben $P(A \mid B)$. Der senkrechte Strich bedeutet „gegeben“. Die Reihenfolge zählt: $P(\text{nass} \mid \text{Regen})$ ist fast 100 %, $P(\text{Regen} \mid \text{nass})$ ist viel kleiner. Kapitel 2.
+:::
+
+::: {.callout-note title="Begriff: Evidenz"}
+$P(D)$: wie wahrscheinlich die Daten insgesamt sind, egal welcher Wert von $\theta$ stimmt. Im Diagnose-Beispiel ist das die Wahrscheinlichkeit, dass überhaupt ein Alarm kommt. Sie steht im Nenner des Bayes-Theorems. Kapitel 2 und 7.
+:::
+
+::: {.callout-note title="Begriff: Glaubwürdigkeitsintervall (95 %)"}
+Der Bereich, in dem $\theta$ mit 95 % Wahrscheinlichkeit liegt, wenn Modell und Prior stimmen. Unter der Posterior-Kurve liegen dort 95 % der Fläche. Englisch „credible interval“, eine verbreitete Variante heißt HDI. Kapitel 5.
+:::
+
+::: {.callout-note title="Begriff: Konfidenzintervall (95 %)"}
+Ein frequentistisches Intervall. Es heißt nicht: „Der wahre Wert liegt mit 95 % Wahrscheinlichkeit in diesem Bereich.“ Es heißt: „Das Verfahren liefert in 95 von 100 Wiederholungen einen Bereich, der den wahren Wert enthält.“ Kapitel 1.
+:::
+
+::: {.callout-note title="Begriff: Likelihood"}
+$P(D \mid \theta)$: wie gut die beobachteten Daten zu einem angenommenen Wert von $\theta$ passen. Du hältst die Daten fest und probierst verschiedene Annahmen durch. Sie ist keine Wahrscheinlichkeit dafür, dass die Annahme stimmt. Kapitel 4.
+:::
+
+::: {.callout-note title="Begriff: Maximum-Likelihood-Schätzer"}
+Der Wert von $\theta$, zu dem die Daten am besten passen. Bei den fünf Testfahrten ist das ihr Mittelwert, 6 Minuten. Kapitel 4.
+:::
+
+::: {.callout-note title="Begriff: MCMC"}
+„Markov Chain Monte Carlo“. Monte Carlo heißt: mit Zufallszahlen rechnen. Markov-Kette heißt: eine Folge von Schritten, bei der jeder Schritt nur vom aktuellen Ort abhängt. Zusammen: ein Zufallsspaziergang, dessen besuchte Orte eine Stichprobe aus dem Posterior bilden. Kapitel 7.
+:::
+
+::: {.callout-note title="Begriff: Normalverteilung (Glockenkurve)"}
+Eine symmetrische Kurve mit einem Buckel in der Mitte. Zwei Zahlen legen sie fest: die Mitte und die Standardabweichung. Im Workshop sind Prior, Likelihood, Posterior und Vorhersage ab Kapitel 3 Glockenkurven. Kapitel 3.
+:::
+
+::: {.callout-note title="Begriff: Parameter"}
+Eine feste, aber unbekannte Zahl, die du schätzen willst. Bei uns: Wie viele Minuten spart SmartRail im Durchschnitt über alle Fahrten? Das Zeichen dafür ist $\theta$. Kapitel 3.
+:::
+
+::: {.callout-note title="Begriff: Posterior"}
+$P(\theta \mid D)$: wie plausibel jeder Wert von $\theta$ ist, nachdem du die Daten kennst. Er ist der Kompromiss aus Prior und Daten. Kapitel 5.
+:::
+
+::: {.callout-note title="Begriff: Posterior-prädiktive Verteilung"}
+$P(\tilde{y} \mid D)$: welche Werte du für eine neue Messung $\tilde{y}$ erwartest, nachdem du die Daten kennst. Kurz: die Vorhersage-Kurve. Kapitel 6.
+:::
+
+::: {.callout-note title="Begriff: Prior"}
+$P(\theta)$: dein Wissen über $\theta$, bevor du die neuen Daten kennst. Ein flacher Prior hält alle Werte für gleich plausibel, ein schwach informativer schließt nur unsinnige Werte aus, ein informativer legt sich auf einen engeren Bereich fest. Kapitel 3.
+:::
+
+::: {.callout-note title="Begriff: SmartRail"}
+Ein erfundenes Pilot-System der Deutschen Bahn. Es schaltet Signale und Weichen auf der Strecke zwischen München und Stuttgart automatisch. An diesem Beispiel erklärt der Workshop alle Begriffe. Kapitel 1.
+:::
+
+::: {.callout-note title="Begriff: Standardabweichung (SD)"}
+Sie sagt, wie breit eine Glockenkurve ist. Rund 95 % der Fläche liegen zwischen Mitte minus 2 SD und Mitte plus 2 SD. Kapitel 3.
+:::
+
+::: {.callout-note title="Begriff: Wahrscheinlichkeit, zwei Lesarten"}
+Frequentistisch: Anteil, der sich bei sehr vielen Wiederholungen einpendelt. Bayesianisch: wie sicher du dir bist, mit allem, was du gerade weißt. Kapitel 1.
+:::
+
+::: {.callout-note title="Begriff: Wahrscheinlichkeitsdichte"}
+Die Höhe einer Kurve über einer Größe mit unendlich vielen möglichen Werten, kurz Dichte. Wahrscheinlichkeiten sind Flächen unter der Kurve, die ganze Fläche ist 100 %. Wo die Kurve hoch ist, liegen die plausiblen Werte. Kapitel 3.
+:::
+
+::: {.callout-note title="Begriff: Wahrscheinlichkeitsverteilung"}
+Eine Verteilung sagt für jeden möglichen Wert, wie plausibel er ist. Als Kurve gezeichnet: Wo die Kurve hoch ist, liegen plausible Werte. Wo sie flach am Boden liegt, liegen unplausible. Kapitel 1.
+:::
+
+::: {.callout-note title="Begriff: Wissens-Unsicherheit und Zufalls-Schwankung"}
+Wissens-Unsicherheit (epistemisch): Du kennst den Durchschnitt nicht genau. Mehr Daten machen sie kleiner. Zufalls-Schwankung (aleatorisch): Einzelne Fälle weichen vom Durchschnitt ab. Sie bleibt, egal wie viele Daten du sammelst. Kapitel 6.
+:::
+
+## Mehr Begriffe
+
+Begriffe aus den anderen Workshops, etwa p-Wert, Effektgröße oder Bayes-Faktor, erklärt das [Glossar von Beyond p-values](https://hannesdiemerling.github.io/Frequent-Reformation/glossar/).
 
 <nav class="workshop-nav" aria-label="Kapitelnavigation">
   <a class="wnav-prev" href="index.html"><span class="wnav-dir">Zurück</span><span class="wnav-sub">Start</span></a>
