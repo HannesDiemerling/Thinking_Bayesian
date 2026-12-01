@@ -7,28 +7,57 @@ format: html
 [Dauer: 10 min]{.ws-pill}
 :::
 
-## Theorie: Die Zukunft berechnen
-Bisher haben wir nach innen geschaut. Wir haben aus den Daten gelernt, was der wahre Effekt von SmartRail vermutlich ist, und dieses Wissen in der Posterior Verteilung gebündelt. Doch ein Modell beweist seinen Wert erst, wenn es nach vorne schaut. Niemanden interessiert allein der geschätzte Durchschnittswert. Das Projektteam will wissen, was bei der nächsten konkreten Fahrt tatsächlich passiert. Genau diesen Schritt von der Analyse des Bekannten zur Vorhersage des Unbekannten gehen wir in diesem Kapitel.
+## Worum es geht
 
-Unser Ziel ist die Vorhersage der Zukunft. Wir bedienen uns unseres Priors (Die Vergangenheit) und unserer erhobenen Daten (Die Gegenwart), um unsere Posteriori (Zukunft) vorherzusagen. Die Posterior Prädiktive Verteilung $P(\tilde{y}|D)$ ist das bayesianische Werkzeug, um neue, noch ungesehene Datenpunkte $\tilde{y}$ vorherzusagen, basierend auf den bereits gesammelten Daten $D$.
+Dein Posterior aus Kapitel 5 sagt: SmartRail spart im Schnitt etwa 6,4 Minuten. Das Projektteam fragt weiter: **Und morgen früh, bei der nächsten Fahrt?** Das ist eine Vorhersage für einen Einzelfall, und sie ist unsicherer als die Aussage über den Durchschnitt.
 
-Klassische Regressionsmodelle schätzen oft nur einen einzelnen, festen Vorhersagewert. Das ignoriert fundamentale Unsicherheiten. Die bayesianische Methode ist mathematisch strikter. Sie nutzt deine gesamte Posterior Verteilung $P(\theta|D)$ und simuliert daraus die Zukunft. 
+Danach kannst du begründen, warum Vorhersagen für einzelne Fahrten breiter streuen als die Schätzung des Durchschnitts.
 
-Dabei kombiniert sie zwei völlig unterschiedliche Arten von Unsicherheit: Die epistemische Unsicherheit (Wie sicher bist du dir über den wahren Parameter $\theta$?) und die aleatorische Unsicherheit (Das natürliche Rauschen der realen Welt). Das Resultat ist eine Vorhersage, die echte Unsicherheiten nicht künstlich glattbügelt, sondern ehrlich ausweist.
+## Theorie: Vom Durchschnitt zum Einzelfall
 
-## Beispiel SmartRail: Die Prognose für morgen
-Du hast die Testfahrten $D$ ausgewertet. Deine Posterior Verteilung $P(\theta|D)$ sagt dir nun, dass SmartRails durchschnittliche Verspätungsreduktion $\theta$ bei etwa 6 Minuten liegt.
+Bisher ging es um $\theta$, die durchschnittliche Einsparung über alle Fahrten. Der Posterior sagt, was du heute über diesen Durchschnitt weißt. **Eine Vorhersage fragt etwas anderes: Welchen Wert wird eine neue, noch nicht beobachtete Fahrt haben?**
 
-Aber der Durchschnitt reicht dem Projektteam nicht. Es will wissen, wie verlässlich diese Reduktion von 6 Minuten bei einer konkreten Fahrt morgen auf der Pilotstrecke eintreten wird. Diese eine zukünftige Fahrt ist dein neuer Datenpunkt $\tilde{y}$.
+Diese neue Messung schreibt man als $\tilde{y}$, gesprochen „y Schlange“. Die Kurve, die sie beschreibt, heißt posterior-prädiktive Verteilung.
 
-Selbst wenn du die wahre durchschnittliche Reduktion $\theta$ exakt kennen würdest, kann die morgige Fahrt davon abweichen. Einzelfahrten unterliegen einer natürlichen Schwankung durch Wetter, Auslastung oder technische Störungen. Die Posterior Prädiktive Verteilung $P(\tilde{y}|D)$ nimmt deine bestehende Unsicherheit über den Durchschnitt $\theta$ und addiert das unvorhersehbare tägliche Chaos des Bahnbetriebs. Das Ergebnis ist eine Kurve, die dir genau sagt, mit welcher Wahrscheinlichkeit SmartRail morgen exakt $\tilde{y}$ Minuten Verspätung einspart.
+::: {.callout-note title="Begriff: Posterior-prädiktive Verteilung"}
+Die posterior-prädiktive Verteilung $P(\tilde{y} \mid D)$ sagt, welche Werte du für eine **neue Messung** $\tilde{y}$ erwartest, nachdem du die Daten $D$ kennst. Kurz: die Vorhersage-Kurve.
+
+Alltagsbeispiel: Du weißt recht genau, dass dein Arbeitsweg im Schnitt 30 Minuten dauert. Wie lange er morgen dauert, weißt du trotzdem nur ungefähr.
+:::
+
+### Zwei Arten von Unsicherheit
+
+In jeder Vorhersage stecken zwei Dinge, die du nicht weißt:
+
+- **Wissens-Unsicherheit:** Du kennst den Durchschnitt $\theta$ nicht genau. Das ist die Breite des Posteriors. Mehr Daten machen sie kleiner. Das Fachwort ist epistemische Unsicherheit.
+- **Zufalls-Schwankung:** Einzelne Fahrten weichen vom Durchschnitt ab, wegen Wetter, Auslastung oder Baustellen. Sie bleibt, egal wie viele Daten du sammelst. Das Fachwort ist aleatorische Unsicherheit.
+
+**Die Vorhersage zählt beides zusammen.** Deshalb ist sie immer breiter als der Posterior. Bei Glockenkurven gilt:
+
+$$\text{SD der Vorhersage} = \sqrt{(\text{SD des Posteriors})^2 + (\text{SD der einzelnen Fahrten})^2}$$
+
+Oft wird als Vorhersage nur eine einzelne Zahl genannt, etwa „6 Minuten“. Die bayesianische Vorhersage liefert die ganze Bandbreite gleich mit.
+
+## Beispiel SmartRail: Die Fahrt morgen früh
+
+Morgen um 7:28 Uhr fährt ein ICE in München ab. Das Projektteam fragt dich: „Spart SmartRail bei dieser Fahrt wieder gut 6 Minuten?“
+
+Deine ehrliche Antwort: „Im Schnitt ja. Bei einer einzelnen Fahrt kann es deutlich mehr oder weniger sein.“ Du weißt zwei Dinge:
+
+- Über den Durchschnitt: Der Posterior hat die Mitte 6,4 und die SD 0,9 (Kapitel 5).
+- Über einzelne Fahrten: Sie streuen um den Durchschnitt mit einer SD von rund 2,2 Minuten (Kapitel 4). Die fünf Testfahrten lagen zwischen 3 und 9 Minuten.
+
+Die Vorhersage-Kurve hat dieselbe Mitte wie der Posterior. Wie breit sie ist, findest du jetzt heraus.
 
 ## Deine Aufgabe
-Die Applikation zeigt dir die violette Posterior Verteilung $P(\theta|D)$ für den Durchschnittseffekt $\theta$ und die orange Posterior Prädiktive Verteilung $P(\tilde{y}|D)$ für die konkrete Fahrt morgen $\tilde{y}$.
 
-1. **Beobachten:** Die orange Vorhersagekurve für morgen $\tilde{y}$ ist immer breiter als die violette Kurve für den Durchschnitt $\theta$. Einzelfahrten schwanken immer stärker als der langfristige Durchschnitt.
-2. **Das Betriebsrauschen erhöhen:** Erhöhe die natürliche Schwankung im Bahnbetrieb (das aleatorische Rauschen). Die orange Kurve wird extrem breit. Präzise Vorhersagen für Einzelfahrten werden unmöglich, selbst wenn der Durchschnittseffekt $\theta$ perfekt geschätzt ist.
-3. **Parameter Unsicherheit erhöhen:** Mache deine Schätzung für $\theta$ unsicherer. Beide Kurven werden breiter. Dein fehlendes Wissen über SmartRails wahren Effekt überträgt sich direkt auf die Verlässlichkeit der Vorhersage der morgigen Fahrt.
+Die App zeigt zwei Kurven: den **Posterior** für den Durchschnitt $\theta$ (mit gefüllter Fläche) und die **Vorhersage** für eine einzelne Fahrt $\tilde{y}$.
+
+1. **Erst schätzen.** Das 95-%-Intervall des Posteriors reichte von 4,6 bis 8,2 Minuten. Liegt die Einsparung der Fahrt morgen mit 95 % Wahrscheinlichkeit auch in diesem Bereich?
+2. **Ablesen.** Die App startet mit den Werten aus dem Beispiel. In welchem Bereich liegen 95 % der einzelnen Fahrten? Wie wahrscheinlich ist eine Fahrt, die gar nichts einspart (unter 0 Minuten)?
+3. **Viel Wissen.** Stelle „Unsicherheit über θ“ auf den kleinsten Wert. Wird die Vorhersage dadurch genau?
+4. **Unruhiger Betrieb.** Stelle die Unsicherheit über θ zurück auf 0,9 und die „Schwankung je Fahrt“ auf 4. Was passiert mit den beiden Kurven?
+5. **Erklären.** Beschreibe in einem Satz, was die eine Kurve zeigt und was die andere.
 
 ::: {.ws-loading}
 Die App wird geladen. Beim ersten Aufruf kann das bis zu einer Minute dauern.
@@ -36,67 +65,242 @@ Die App wird geladen. Beim ersten Aufruf kann das bis zu einer Minute dauern.
 
 ```{shinylive-python}
 #| standalone: true
-#| viewerHeight: 650
+#| viewerHeight: 490
 
 from shiny import App, render, ui
+import textwrap
 import numpy as np
 import matplotlib.pyplot as plt
+from matplotlib.ticker import FuncFormatter
+from matplotlib.layout_engine import ConstrainedLayoutEngine
 from scipy.stats import norm
 
+# ---------------------------------------------------------------
+# Gemeinsamer Kopf aller Workshop-Apps (siehe App-Vorlage.md)
+# ---------------------------------------------------------------
+# Farben des Hubs mit festen Rollen
+NAVY  = "#2A3F66"   # das Neue, die Hauptreihe (SmartRail)
+GRAU  = "#8A94A6"   # das Alte, die Vergleichsreihe
+CORAL = "#E27C5C"   # Hervorhebung: aktueller Wert, Schwelle
+TEAL  = "#4FA8A0"   # zweite Hervorhebung, Hilfslinien
+SAND  = "#E8C9A4"   # Flächen, Bereiche
+INK   = "#1B2436"   # Text, Achsen
+
+PLOT_H = "270px"    # feste Höhe jedes Plots, in jeder Fensterbreite
+
+plt.rcParams.update({
+    "font.size": 10.5,
+    "axes.labelsize": 10.5, "xtick.labelsize": 10, "ytick.labelsize": 10,
+    "legend.fontsize": 9.5, "legend.frameon": False,
+    "axes.spines.top": False, "axes.spines.right": False,
+    "axes.edgecolor": INK, "axes.labelcolor": INK, "text.color": INK,
+    "xtick.color": INK, "ytick.color": INK,
+})
+
+def de(x, n=1):
+    """Zahl mit Dezimalkomma: de(2.5) ergibt 2,5"""
+    return f"{x:.{n}f}".replace(".", ",")
+
+def de_ganz(x):
+    """Ganze Zahl mit Tausenderpunkt: de_ganz(5000) ergibt 5.000"""
+    return f"{x:,.0f}".replace(",", ".")
+
+def titel(fig, text, breite=26):
+    """Titel über die ganze Figur setzen und nach höchstens 26 Zeichen umbrechen.
+    So passt er auch auf ein Handy (Plot rund 290 px breit).
+    Ein eigener Zeilenumbruch im Text bleibt erhalten."""
+    zeilen = [textwrap.fill(z, breite) for z in text.split("\n")]
+    return fig.suptitle("\n".join(zeilen), fontsize=11, fontweight="bold")
+
+class _Layout(ConstrainedLayoutEngine):
+    # Shiny ersetzt layout="constrained" sonst stillschweigend durch "tight".
+    # Mit diesem Schalter bleibt Constrained Layout aktiv: Titel, Achsentexte
+    # und die Legende unter dem Plot bekommen ihren Platz, nichts wird abgeschnitten.
+    _adjust_compatible = True
+
+def figur(*args, **kw):
+    """Wie plt.subplots, aber mit Constrained Layout, das Shiny nicht überschreibt."""
+    fig, ax = plt.subplots(*args, **kw)
+    fig.set_layout_engine(_Layout())
+    return fig, ax
+
+def legende_unten(fig, ax, **kw):
+    """Legende unter den Plot setzen, außerhalb der Datenfläche.
+    Braucht eine Figur aus figur(), dann macht matplotlib selbst Platz dafür."""
+    griffe, namen = ax.get_legend_handles_labels()
+    return fig.legend(griffe, namen, loc="outside lower center", ncols=1, **kw)
+
+APP_CSS = """
+@font-face { font-family: "Inter"; font-weight: 100 900; font-display: swap;
+  src: url("../assets/fonts/inter-latin.woff2") format("woff2"); }
+html, body { background: #fff; }
+body { font-family: "Inter", system-ui, -apple-system, "Segoe UI", sans-serif; color: #1B2436; }
+.container-fluid { padding: 0; }
+.card { border: 0; border-radius: 0; box-shadow: none; margin: 0 !important; }
+.card-header { background: #2A3F66; color: #fff; font-weight: 700; border-radius: 0 !important; }
+.card-body { padding: .75rem 1rem; }
+h5 { font-size: 1rem; font-weight: 700; margin-bottom: .75rem; }
+.control-label { font-size: .92rem; }
+.irs--shiny .irs-bar { background: #2A3F66; border-color: #2A3F66; }
+.irs--shiny .irs-handle { background: #2A3F66; border-color: #2A3F66; }
+.irs--shiny .irs-single { background: #2A3F66; }
+.shiny-input-container { width: 100% !important; }
+.irs--shiny .irs-single, .irs--shiny .irs-min, .irs--shiny .irs-max { font-variant-numeric: tabular-nums; }
+.bslib-grid { margin-bottom: 0 !important; }
+.shiny-plot-output { margin-bottom: 0; }
+/* Infofeld: feste Zeilenzahl, jede Zeile einzeilig, Ziffern gleicher Breite.
+   So springt beim Verstellen nichts. */
+.ws-info { background: #F7F2EA; border-radius: 10px; padding: 12px 14px; font-size: .92rem; }
+.ws-zahl { font-variant-numeric: tabular-nums; }
+.ws-info p { margin: 2px 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.ws-info .ws-klein { font-size: .82rem; color: #5b6577; margin-top: 8px; }
+.shiny-html-output.recalculating, .shiny-plot-output.recalculating { opacity: 1; }
+:focus-visible { outline: 3px solid #E27C5C; outline-offset: 2px; }
+"""
+# ---------------------------------------------------------------
+
+# Regler zeigen Dezimalzahlen mit Komma (2,5 statt 2.5)
+KOMMA_JS = """
+$(document).on("shiny:sessioninitialized", function () {
+  $(".js-range-slider").each(function () {
+    var s = $(this).data("ionRangeSlider");
+    if (s) { s.update({ prettify_enabled: true,
+                        prettify: function (n) { return String(n).replace(".", ","); } }); }
+  });
+});
+"""
+
+X = np.linspace(-15, 30, 901)
+Y_MAX = 0.85    # höchste Kurve des Reglerbereichs: Posterior mit SD 0,5 (Dichte 0,80)
+
 app_ui = ui.page_fluid(
+    ui.tags.style(APP_CSS),
+    ui.tags.script(KOMMA_JS),
     ui.card(
         ui.card_header("SmartRail: Vorhersage für die nächste Fahrt"),
+        # Zeile 1: die drei Regler. Zeile 2: Plot und Kernzahlen.
         ui.layout_columns(
-            ui.div(
-                ui.h5("Wissen über SmartRails Durchschnittseffekt"),
-                ui.input_slider("post_mean", "Geschätzte Reduktion Theta", 0, 20, 6),
-                ui.input_slider("post_sd", "Unsicherheit über Theta", 0.1, 10, 2),
-                ui.hr(),
-                ui.h5("Schwankungen im Bahnbetrieb"),
-                ui.input_slider("noise_sd", "Natürliche Schwankung pro Fahrt", 1, 15, 4),
-            ),
-            ui.output_plot("pred_plot"),
-            col_widths=(4, 8)
-        )
-    )
+            ui.input_slider("post_mean", "Durchschnitt θ", 0, 12, 6.4, step=0.1),
+            ui.input_slider("post_sd", "Unsicherheit über θ", 0.5, 3, 0.9, step=0.1),
+            ui.input_slider("noise_sd", "Schwankung je Fahrt", 0.5, 6, 2.2, step=0.1),
+            col_widths={"sm": (4, 4, 4)},
+        ),
+        ui.layout_columns(
+            ui.output_plot("pred_plot", height="330px"),
+            ui.output_ui("info"),
+            col_widths={"sm": (6, 6)},
+        ),
+    ),
 )
 
 def server(input, output, session):
+
+    def werte():
+        mitte = input.post_mean()
+        sd_theta = input.post_sd()
+        sd_fahrt = input.noise_sd()
+        # Die Varianzen addieren sich: Wissens-Unsicherheit plus Zufalls-Schwankung
+        sd_vorhersage = np.sqrt(sd_theta**2 + sd_fahrt**2)
+        return mitte, sd_theta, sd_vorhersage
+
     @render.plot
     def pred_plot():
-        mu = input.post_mean()
-        sd_theta = input.post_sd()
-        sd_noise = input.noise_sd()
-        
-        # Varianz der Vorhersage ist die Summe aus Parameter Varianz und System Varianz
-        sd_pred = np.sqrt(sd_theta**2 + sd_noise**2)
-        
-        x_vals = np.linspace(-20, 50, 400)
-        post_y = norm.pdf(x_vals, mu, sd_theta)
-        pred_y = norm.pdf(x_vals, mu, sd_pred)
-        
-        fig, ax = plt.subplots(figsize=(10, 6), layout="constrained")
-        
-        ax.plot(x_vals, post_y, color='#8e44ad', linewidth=2, label='Posterior P(Theta|D)')
-        ax.fill_between(x_vals, 0, post_y, color='#8e44ad', alpha=0.3)
-        
-        ax.plot(x_vals, pred_y, color='#e67e22', linewidth=3, label='Vorhersage P(y neu|D)')
-        
-        ax.set_title("Vorhersage für die nächste SmartRail-Fahrt")
-        ax.set_xlabel("Verspätungsreduktion in Minuten")
-        ax.set_ylabel("Wahrscheinlichkeitsdichte")
-        ax.set_xlim(-20, 50)
-        ax.set_ylim(0, max(np.max(post_y), np.max(pred_y)) * 1.2)
-        ax.set_yticks([])
+        mitte, sd_theta, sd_vorhersage = werte()
+        post_y = norm.pdf(X, mitte, sd_theta)
+        pred_y = norm.pdf(X, mitte, sd_vorhersage)
 
-        ax.legend(loc="upper right")
-        ax.spines['top'].set_visible(False)
-        ax.spines['right'].set_visible(False)
-        
+        fig, ax = figur()
+        ax.fill_between(X, 0, post_y, color=NAVY, alpha=0.2)
+        ax.plot(X, post_y, color=NAVY, linewidth=2, label="Posterior: Durchschnitt θ")
+        ax.plot(X, pred_y, color=CORAL, linewidth=2.5, label="Vorhersage: eine Fahrt ỹ")
+        ax.axvline(0, color=INK, linestyle="dotted", linewidth=1.5,
+                   label="Keine Einsparung (0 Minuten)")
+
+        ax.set_xlim(-15, 30)
+        ax.set_ylim(0, Y_MAX)
+        ax.set_xticks([-10, 0, 10, 20, 30])
+        ax.set_yticks([0, 0.2, 0.4, 0.6, 0.8])
+        ax.xaxis.set_major_formatter(FuncFormatter(lambda v, _: f"{v:.0f}".replace("-", "−")))
+        ax.yaxis.set_major_formatter(FuncFormatter(lambda v, _: de(v, 1)))
+        ax.set_xlabel("Einsparung (Minuten)")
+        ax.set_ylabel("Dichte")
+        titel(fig, "Durchschnitt und\neinzelne Fahrt")
+        legende_unten(fig, ax)
         return fig
+
+    @render.ui
+    def info():
+        mitte, sd_theta, sd_vorhersage = werte()
+        lo, hi = norm.interval(0.95, mitte, sd_vorhersage)
+        unter_null = 100 * norm.cdf(0, mitte, sd_vorhersage)
+        zahl = lambda v: de(v).replace("-", "−")
+        return ui.div(
+            ui.tags.p("Durchschnitt θ: ",
+                      ui.tags.span(de(mitte), class_="ws-zahl"), " (SD ",
+                      ui.tags.span(de(sd_theta), class_="ws-zahl"), ")"),
+            ui.tags.p(ui.tags.strong("Einzelne Fahrt: ",
+                                     ui.tags.span(de(mitte), class_="ws-zahl"), " (SD ",
+                                     ui.tags.span(de(sd_vorhersage), class_="ws-zahl"), ")")),
+            ui.tags.p("95 % der Fahrten: ",
+                      ui.tags.span(f"{zahl(lo)} bis {zahl(hi)}", class_="ws-zahl")),
+            ui.tags.p("Fahrt unter 0 Minuten: ",
+                      ui.tags.span(f"{de(unter_null)} %", class_="ws-zahl")),
+            ui.tags.p("Alle Angaben in Minuten", class_="ws-klein"),
+            class_="ws-info",
+        )
 
 app = App(app_ui, server)
 ```
+
+::: {.callout-note collapse="true" title="Auflösung"}
+| Unsicherheit über θ | Schwankung je Fahrt | SD der Vorhersage | 95 % der Fahrten | Fahrt unter 0 |
+|---|---|---|---|---|
+| 0,9 (Start) | 2,2 | 2,4 | 1,7 bis 11,1 Minuten | 0,4 % |
+| 0,5 | 2,2 | 2,3 | 2,0 bis 10,8 Minuten | 0,2 % |
+| 0,9 | 4,0 | 4,1 | −1,6 bis 14,4 Minuten | 5,9 % |
+
+**Erst schätzen:** Nein. 4,6 bis 8,2 Minuten gilt für den Durchschnitt. Für eine einzelne Fahrt reicht der Bereich von **1,7 bis 11,1 Minuten**. Er ist mehr als doppelt so breit.
+
+**Nachrechnen:** $\sqrt{0{,}9^2 + 2{,}2^2} = \sqrt{0{,}81 + 4{,}84} \approx 2{,}4$. Der größere Teil kommt von der Schwankung der einzelnen Fahrten.
+
+**Viel Wissen:** Auch wenn du den Durchschnitt fast genau kennst, bleibt die Vorhersage breit (SD 2,3 statt 2,4). **Mehr Daten machen den Posterior schmal, aber nicht die einzelne Fahrt berechenbar.**
+
+**Unruhiger Betrieb:** Der Posterior bleibt, wie er ist. Die Vorhersage wird deutlich breiter (SD 4,1 statt 2,4), und etwa jede siebzehnte Fahrt (5,9 %) würde gar nichts einsparen.
+
+**Erklären:** Die Kurve mit der gefüllten Fläche zeigt, was du über den Durchschnitt weißt. Die andere zeigt, was du für eine einzelne Fahrt erwartest.
+:::
+
+## Prüfe dich
+
+::: {.ws-pruefe}
+**Frage 1.** Warum ist die Vorhersage für eine einzelne Fahrt unsicherer als die Schätzung des Durchschnitts?
+
+::: {.callout-note collapse="true" title="Lösung"}
+Weil zwei Unsicherheiten zusammenkommen: Du kennst den Durchschnitt nicht genau, und jede einzelne Fahrt weicht zufällig vom Durchschnitt ab. Der Posterior enthält nur die erste, die Vorhersage beide.
+:::
+
+**Frage 2.** Du sammelst 10.000 weitere Testfahrten. Welche der beiden Unsicherheiten wird kleiner, welche bleibt?
+
+::: {.callout-note collapse="true" title="Lösung"}
+Die Wissens-Unsicherheit über den Durchschnitt wird sehr klein, der Posterior wird sehr schmal. Die Zufalls-Schwankung der einzelnen Fahrten bleibt. Wetter und Auslastung ändern sich nicht, nur weil du mehr gemessen hast.
+:::
+
+**Frage 3.** Eine Pressemitteilung meldet: „SmartRail spart 6,4 Minuten pro Fahrt.“ Was fehlt, damit Fahrgäste den Satz nicht falsch verstehen?
+
+::: {.callout-note collapse="true" title="Lösung"}
+Es fehlt der Hinweis, dass 6,4 Minuten ein Durchschnitt ist. Einzelne Fahrten liegen nach unserer Vorhersage meist irgendwo zwischen knapp 2 und 11 Minuten. Wer bei jeder Fahrt 6,4 Minuten erwartet, wird oft enttäuscht.
+:::
+:::
+
+::: {.callout-tip title="Merksatz"}
+Eine Vorhersage für den Einzelfall ist immer unsicherer als die Schätzung des Durchschnitts. Zur Unsicherheit über den Durchschnitt kommt die Schwankung von Fall zu Fall, und die verschwindet auch mit vielen Daten nicht.
+:::
+
+Das Zeichen $\tilde{y}$ und die beiden Arten von Unsicherheit findest du unter [Begriffe und Formeln](begriffe.qmd).
+
+## Wie es weitergeht
+
+Bisher ließ sich jeder Posterior mit einer Formel ausrechnen. Bei größeren Modellen geht das nicht mehr. Das letzte Kapitel zeigt, wie der Computer den Posterior dann trotzdem findet.
 
 <nav class="workshop-nav" aria-label="Kapitelnavigation">
   <a class="wnav-prev" href="chap5.html"><span class="wnav-dir">Zurück</span><span class="wnav-sub">5 · Der Posterior</span></a>
