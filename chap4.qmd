@@ -7,28 +7,59 @@ format: html
 [Dauer: 10 min]{.ws-pill}
 :::
 
-## Theorie: Die Passgenauigkeit von Daten und Hypothese
-In der Statistik (aber auch im echten Leben) werten wir reale Beobachtungen aus. Die Likelihood, ausgedrückt als $P(D|\theta)$, bewertet, wie gut gesammelte Daten $D$ zu einer bestimmten theoretischen Annahme $\theta$ passen. Sie beantwortet die Frage: Wie wahrscheinlich ist es, exakt die vorliegenden Daten $D$ zu beobachten, falls die spezifische Hypothese $\theta$ wahr wäre?
+## Worum es geht
 
-In der klassischen Statistik ist die Maximum Likelihood Methode das zentrale Werkzeug. Man sucht exakt den Parameter $\theta$, der die beobachteten Daten $D$ am wahrscheinlichsten macht. In der bayesianischen Statistik nutzen wir die Likelihood als entscheidenden Filter. Dieser bestimmt, mit welchen theoretischen Vorannahmen die gesammelten Daten am ehesten vereinbar sind.
+Dein Prior aus Kapitel 3 steht: Mitte 8 Minuten, SD 2. Inzwischen sind fünf Testfahrten gelaufen. **Was sagen die Daten?** Das beantwortet der zweite Baustein des Bayes-Theorems, die **Likelihood**:
 
-## Beispiel SmartRail: Testfahrten auswerten
-Du führst fünf Testfahrten mit SmartRail auf der Pilotstrecke durch und misst, um wie viele Minuten sich die Verspätung im Vergleich zum alten System reduziert. Die gemessenen Reduktionen in Minuten lauten: 3, 7, 5, 9 und 6.
+$$\underbrace{P(\theta \mid D)}_{\text{Posterior}} = \frac{\overbrace{P(D \mid \theta)}^{\text{Likelihood, heute}} \cdot \overbrace{P(\theta)}^{\text{Prior}}}{\underbrace{P(D)}_{\text{Evidenz}}}$$
 
-Diese fixierten Werte sind deine Daten $D$. Sie verändern sich nicht mehr.
+Danach kannst du erklären, was die Likelihood misst und was sie nicht misst.
 
-Wir testen nun verschiedene Hypothesen über die tatsächliche durchschnittliche Verspätungsreduktion durch SmartRail. Diese angenommene durchschnittliche Reduktion ist dein Parameter $\theta$.
+## Theorie: Wie gut passen die Daten zu einer Annahme?
 
-Nehmen wir an, SmartRail hat überhaupt keinen Effekt ($\theta = 0$). Wie wahrscheinlich ist es dann, in der Realität Reduktionen von 5 oder 9 Minuten zu beobachten ($D$), wenn das System gar nichts bewirkt? Extrem unwahrscheinlich. Die Likelihood $P(D|\theta)$ unter der Hypothese $\theta = 0$ ist praktisch null.
+Du kommst nach Hause und findest nasse Schuhabdrücke im Flur. Zwei Annahmen: Es regnet draußen, oder die Sonne scheint. **Wenn es regnet**, sind nasse Abdrücke genau das, was du erwartest. **Wenn die Sonne scheint**, wären sie seltsam. Die Abdrücke passen also viel besser zur Annahme „Regen“.
 
-Verschieben wir die Hypothese auf eine durchschnittliche Reduktion von 6 Minuten ($\theta = 6$). Plötzlich passen die realen Datenpunkte $D$ wesentlich besser zu unserer Annahme. Der Likelihood Wert $P(D|\theta)$ schießt in die Höhe.
+Genau das misst die Likelihood: **Wie gut passen meine Beobachtungen zu einer bestimmten Annahme?** Geschrieben wird sie als $P(D \mid \theta)$, gelesen: die Wahrscheinlichkeit der Daten $D$, gegeben den Wert $\theta$.
+
+::: {.callout-note title="Begriff: Likelihood"}
+Die Likelihood $P(D \mid \theta)$ sagt, wie gut die beobachteten Daten zu einem angenommenen Wert von $\theta$ passen. Du hältst die Daten fest und probierst verschiedene Annahmen durch.
+
+Alltagsbeispiel: Deine Mitbewohnerin kommt mit nassen Haaren heim. Zur Annahme „Es regnet“ passt das gut, zur Annahme „Es ist trocken“ schlecht.
+:::
+
+### Was die Likelihood nicht ist
+
+**Die Likelihood ist keine Wahrscheinlichkeit dafür, dass die Annahme stimmt.** Nasse Abdrücke passen gut zu Regen. Ob es wirklich regnet, hängt auch davon ab, wie oft es bei dir überhaupt regnet. Das ist der Prior. Erst beide zusammen ergeben den Posterior.
+
+Du kennst die Verwechslung aus Kapitel 2: $P(\text{Alarm} \mid \text{Störung})$ war 95 %, $P(\text{Störung} \mid \text{Alarm})$ nur 26,9 %.
+
+### Der Wert, der am besten passt
+
+Man kann fragen: Bei welchem $\theta$ ist die Likelihood am größten? Dieser Wert heißt **Maximum-Likelihood-Schätzer**. Die klassische Statistik bleibt oft dort stehen. Bayesianisch ist die Likelihood nur eine Zutat: Sie wird im nächsten Kapitel mit dem Prior verrechnet.
+
+## Beispiel SmartRail: Fünf Testfahrten
+
+Du hast bei fünf Testfahrten gemessen, wie viele Minuten Verspätung SmartRail gegenüber dem alten System einspart: **3, 7, 5, 9 und 6 Minuten.** Diese fünf Zahlen sind deine Daten $D$. Sie stehen fest.
+
+Gesucht ist $\theta$, die **durchschnittliche** Einsparung über alle Fahrten. Einzelne Fahrten weichen davon ab, mal nach oben, mal nach unten. Wir nehmen an: Sie streuen glockenförmig um $\theta$, mit einer SD von rund 2,2 Minuten. So stark streuen auch die fünf Messwerte.
+
+Jetzt probierst du Annahmen durch. Für jede Annahme rechnet die App so:
+
+1. Sie legt eine Glockenkurve um den angenommenen Wert $\theta$.
+2. Sie liest für jeden der fünf Messwerte ab, wie hoch die Kurve dort ist.
+3. Sie multipliziert die fünf Höhen. Das Ergebnis ist die Likelihood.
+
+Liegen alle Messwerte unter dem Buckel der Kurve, ist das Produkt groß. Liegt auch nur ein Messwert weit draußen, wird es winzig. Die App zeigt die Likelihood **relativ zum besten Wert**: 1,000 heißt, besser passt keine Annahme.
 
 ## Deine Aufgabe
-In der Applikation siehst du die fixierten SmartRail-Messwerte $D$ als rote Markierungen auf der horizontalen Achse.
 
-1. **Beobachten:** Bewege den Schieberegler für deine Hypothese $\theta$ (die blaue Kurve). Die Kurve zeigt, wo die Datenpunkte liegen müssten, wenn deine Hypothese stimmt.
-2. **Analysieren:** Setze die Hypothese $\theta$ auf 1 Minute. Die Wahrscheinlichkeit, die roten Datenpunkte unter dieser blauen Glocke zu finden, ist eher gering. Der Likelihood Wert im unteren Diagramm fällt ab.
-3. **Maximieren:** Finde den Maximum Likelihood Schätzer manuell. Bewege den Regler so lange, bis die blaue Kurve die roten Punkte perfekt abdeckt und der Balken im unteren Diagramm seine maximale Höhe erreicht.
+Im ersten Bild siehst du die fünf Messwerte als Punkte und die Glockenkurve um deine Annahme. Im zweiten Bild zeigt ein Balken die relative Likelihood dieser Annahme.
+
+1. **Erst schätzen.** Schau dir die fünf Messwerte an: 3, 7, 5, 9 und 6. Bei welchem $\theta$ erwartest du die höchste Likelihood?
+2. **Schlechte Annahme.** Die App startet mit $\theta = 2$. Wie hoch ist die relative Likelihood? Woran siehst du im ersten Bild, warum?
+3. **Suchen.** Schiebe den Regler, bis der Balken am höchsten ist. Bei welchem $\theta$ ist das?
+4. **Vergleichen.** Stelle erst $\theta = 3$ ein, dann $\theta = 8$. Welche Annahme passt besser, und wie viel besser?
+5. **Erklären.** Beim besten Wert zeigt die App 1,000. Heißt das, dieser Wert stimmt zu 100 %?
 
 ::: {.ws-loading}
 Die App wird geladen. Beim ersten Aufruf kann das bis zu einer Minute dauern.
@@ -36,82 +67,261 @@ Die App wird geladen. Beim ersten Aufruf kann das bis zu einer Minute dauern.
 
 ```{shinylive-python}
 #| standalone: true
-#| viewerHeight: 650
+#| viewerHeight: 506
 
 from shiny import App, render, ui
+import textwrap
 import numpy as np
 import matplotlib.pyplot as plt
+from matplotlib.ticker import FuncFormatter
+from matplotlib.layout_engine import ConstrainedLayoutEngine
 from scipy.stats import norm
 
-data_points = np.array([3, 7, 5, 9, 6])
+# ---------------------------------------------------------------
+# Gemeinsamer Kopf aller Workshop-Apps (siehe App-Vorlage.md)
+# ---------------------------------------------------------------
+# Farben des Hubs mit festen Rollen
+NAVY  = "#2A3F66"   # das Neue, die Hauptreihe (SmartRail)
+GRAU  = "#8A94A6"   # das Alte, die Vergleichsreihe
+CORAL = "#E27C5C"   # Hervorhebung: aktueller Wert, Schwelle
+TEAL  = "#4FA8A0"   # zweite Hervorhebung, Hilfslinien
+SAND  = "#E8C9A4"   # Flächen, Bereiche
+INK   = "#1B2436"   # Text, Achsen
+
+PLOT_H = "270px"    # feste Höhe jedes Plots, in jeder Fensterbreite
+
+plt.rcParams.update({
+    "font.size": 10.5,
+    "axes.labelsize": 10.5, "xtick.labelsize": 10, "ytick.labelsize": 10,
+    "legend.fontsize": 9.5, "legend.frameon": False,
+    "axes.spines.top": False, "axes.spines.right": False,
+    "axes.edgecolor": INK, "axes.labelcolor": INK, "text.color": INK,
+    "xtick.color": INK, "ytick.color": INK,
+})
+
+def de(x, n=1):
+    """Zahl mit Dezimalkomma: de(2.5) ergibt 2,5"""
+    return f"{x:.{n}f}".replace(".", ",")
+
+def de_ganz(x):
+    """Ganze Zahl mit Tausenderpunkt: de_ganz(5000) ergibt 5.000"""
+    return f"{x:,.0f}".replace(",", ".")
+
+def titel(fig, text, breite=26):
+    """Titel über die ganze Figur setzen und nach höchstens 26 Zeichen umbrechen.
+    So passt er auch auf ein Handy (Plot rund 290 px breit).
+    Ein eigener Zeilenumbruch im Text bleibt erhalten."""
+    zeilen = [textwrap.fill(z, breite) for z in text.split("\n")]
+    return fig.suptitle("\n".join(zeilen), fontsize=11, fontweight="bold")
+
+class _Layout(ConstrainedLayoutEngine):
+    # Shiny ersetzt layout="constrained" sonst stillschweigend durch "tight".
+    # Mit diesem Schalter bleibt Constrained Layout aktiv: Titel, Achsentexte
+    # und die Legende unter dem Plot bekommen ihren Platz, nichts wird abgeschnitten.
+    _adjust_compatible = True
+
+def figur(*args, **kw):
+    """Wie plt.subplots, aber mit Constrained Layout, das Shiny nicht überschreibt."""
+    fig, ax = plt.subplots(*args, **kw)
+    fig.set_layout_engine(_Layout())
+    return fig, ax
+
+def legende_unten(fig, ax, **kw):
+    """Legende unter den Plot setzen, außerhalb der Datenfläche.
+    Braucht eine Figur aus figur(), dann macht matplotlib selbst Platz dafür."""
+    griffe, namen = ax.get_legend_handles_labels()
+    return fig.legend(griffe, namen, loc="outside lower center", ncols=1, **kw)
+
+APP_CSS = """
+@font-face { font-family: "Inter"; font-weight: 100 900; font-display: swap;
+  src: url("../assets/fonts/inter-latin.woff2") format("woff2"); }
+html, body { background: #fff; }
+body { font-family: "Inter", system-ui, -apple-system, "Segoe UI", sans-serif; color: #1B2436; }
+.container-fluid { padding: 0; }
+.card { border: 0; border-radius: 0; box-shadow: none; margin: 0 !important; }
+.card-header { background: #2A3F66; color: #fff; font-weight: 700; border-radius: 0 !important; }
+.card-body { padding: .75rem 1rem; }
+h5 { font-size: 1rem; font-weight: 700; margin-bottom: .75rem; }
+.control-label { font-size: .92rem; }
+.irs--shiny .irs-bar { background: #2A3F66; border-color: #2A3F66; }
+.irs--shiny .irs-handle { background: #2A3F66; border-color: #2A3F66; }
+.irs--shiny .irs-single { background: #2A3F66; }
+.shiny-input-container { width: 100% !important; }
+.irs--shiny .irs-single, .irs--shiny .irs-min, .irs--shiny .irs-max { font-variant-numeric: tabular-nums; }
+.bslib-grid { margin-bottom: 0 !important; }
+.shiny-plot-output { margin-bottom: 0; }
+/* Infofeld: feste Zeilenzahl, jede Zeile einzeilig, Ziffern gleicher Breite.
+   So springt beim Verstellen nichts. */
+.ws-info { background: #F7F2EA; border-radius: 10px; padding: 12px 14px; font-size: .92rem; }
+.ws-zahl { font-variant-numeric: tabular-nums; }
+.ws-info p { margin: 2px 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.ws-info .ws-klein { font-size: .82rem; color: #5b6577; margin-top: 8px; }
+.shiny-html-output.recalculating, .shiny-plot-output.recalculating { opacity: 1; }
+:focus-visible { outline: 3px solid #E27C5C; outline-offset: 2px; }
+"""
+# ---------------------------------------------------------------
+
+# Regler zeigen Dezimalzahlen mit Komma (2,5 statt 2.5)
+KOMMA_JS = """
+$(document).on("shiny:sessioninitialized", function () {
+  $(".js-range-slider").each(function () {
+    var s = $(this).data("ionRangeSlider");
+    if (s) { s.update({ prettify_enabled: true,
+                        prettify: function (n) { return String(n).replace(".", ","); } }); }
+  });
+});
+"""
+
+DATEN = np.array([3.0, 7.0, 5.0, 9.0, 6.0])   # fünf Testfahrten, Mittelwert 6
+SD_FAHRT = DATEN.std(ddof=1)                   # Streuung der Einzelfahrten: 2,24 Minuten
+X = np.linspace(-6, 18, 481)
+Y_MAX = 0.2                                    # Höhe der Glockenkurve: 0,18, immer gleich
+
+def log_lik(theta):
+    return np.sum(norm.logpdf(DATEN, theta, SD_FAHRT))
+
+LOG_LIK_MAX = log_lik(DATEN.mean())            # am Mittelwert der Daten ist sie am größten
 
 app_ui = ui.page_fluid(
+    ui.tags.style(APP_CSS),
+    ui.tags.script(KOMMA_JS),
     ui.card(
-        ui.card_header("SmartRail: Wie gut passt deine Hypothese zu den Messwerten?"),
+        ui.card_header("SmartRail: Wie gut passt deine Annahme zu den Messwerten?"),
         ui.layout_columns(
             ui.div(
-                ui.h5("Hypothese Theta testen"),
-                ui.input_slider("hypo_mean", "Wahre durchschnittliche Reduktion", 0, 15, 1, step=0.5),
-                ui.hr(),
-                ui.p("Bewege den Regler. Finde das Theta, das die roten SmartRail-Messwerte D am wahrscheinlichsten macht."),
+                ui.h5("Annahme prüfen"),
+                ui.input_slider("hypo_mean", "Angenommene Einsparung θ (Minuten)",
+                                0, 12, 2, step=0.5),
             ),
-            ui.output_plot("likelihood_plot"),
-            col_widths=(4, 8)
-        )
-    )
+            ui.output_ui("info"),
+            col_widths={"sm": (6, 6)},
+        ),
+        ui.layout_columns(
+            ui.output_plot("daten_plot", height="300px"),
+            ui.output_plot("lik_plot", height="300px"),
+            col_widths={"sm": (6, 6)},
+        ),
+    ),
 )
 
 def server(input, output, session):
+
     @render.plot
-    def likelihood_plot():
-        mu_hypo = input.hypo_mean()
-        sigma_fixed = 4.0 
-        
-        fig, (ax1, ax2) = plt.subplots(2, 1, figsize=(10, 8), gridspec_kw={'height_ratios': [2, 1]}, layout="constrained")
-        
-        x_vals = np.linspace(-5, 18, 200)
-        y_vals = norm.pdf(x_vals, mu_hypo, sigma_fixed)
-        
-        ax1.plot(x_vals, y_vals, color='#2980b9', linewidth=2, label=f"Hypothese Theta = {mu_hypo}")
-        ax1.fill_between(x_vals, 0, y_vals, color='#3498db', alpha=0.2)
-        
-        ax1.scatter(data_points, np.zeros_like(data_points), color='#c0392b', s=100, zorder=5, label="Daten D")
-        
-        for dp in data_points:
-            likelihood_of_dp = norm.pdf(dp, mu_hypo, sigma_fixed)
-            ax1.vlines(dp, 0, likelihood_of_dp, color='#e74c3c', linestyle='dotted', linewidth=1.5)
-            
-        ax1.set_title("SmartRail-Messwerte D unter deiner Hypothese Theta")
-        ax1.set_xlim(-5, 18)
-        ax1.set_ylim(-0.005, 0.15)
-        ax1.set_yticks([])
-        ax1.set_ylabel("Wahrscheinlichkeitsdichte")
-        ax1.set_xlabel("Verspätungsreduktion (Minuten)")
-        ax1.legend(loc="upper right")
-        ax1.spines['top'].set_visible(False)
-        ax1.spines['right'].set_visible(False)
-        
-        possible_mus = np.linspace(0, 15, 100)
-        max_likelihood = np.max([np.prod(norm.pdf(data_points, m, sigma_fixed)) for m in possible_mus])
+    def daten_plot():
+        theta = input.hypo_mean()
+        y = norm.pdf(X, theta, SD_FAHRT)
 
-        current_likelihood = np.prod(norm.pdf(data_points, mu_hypo, sigma_fixed))
-        current_likelihood_norm = current_likelihood / max_likelihood
+        fig, ax = figur()
+        ax.fill_between(X, 0, y, color=SAND, alpha=0.6)
+        ax.plot(X, y, color=INK, linewidth=1.5, label="Annahme: Fahrten streuen um θ")
+        ax.vlines(DATEN, 0, norm.pdf(DATEN, theta, SD_FAHRT), color=TEAL,
+                  linestyle="dotted", linewidth=2, label="Höhe der Kurve am Messwert")
+        ax.scatter(DATEN, np.zeros_like(DATEN), color=TEAL, edgecolor=INK, s=70,
+                   zorder=5, clip_on=False, label="Messwerte D (fünf Fahrten)")
 
-        ax2.bar([0], [current_likelihood_norm], width=0.5, color='#2c3e50')
-        ax2.text(0, current_likelihood_norm + 0.04, f"{current_likelihood_norm:.2f}", ha='center', va='bottom', fontweight='bold')
-
-        ax2.set_title(f"Gesamte Likelihood P(D|Theta) für deine Hypothese Theta = {mu_hypo}")
-        ax2.set_ylabel("Likelihood Wert")
-        ax2.set_xlim(-1, 1)
-        ax2.set_ylim(0, 1.15)
-        ax2.set_xticks([])
-        ax2.spines['top'].set_visible(False)
-        ax2.spines['right'].set_visible(False)
-        
+        ax.set_xlim(-6, 18)
+        ax.set_ylim(0, Y_MAX)
+        ax.set_xticks([-5, 0, 5, 10, 15])
+        ax.set_yticks([0, 0.1, 0.2])
+        ax.xaxis.set_major_formatter(FuncFormatter(lambda v, _: f"{v:.0f}".replace("-", "−")))
+        ax.yaxis.set_major_formatter(FuncFormatter(lambda v, _: de(v, 1)))
+        ax.set_xlabel("Einsparung (Minuten)")
+        ax.set_ylabel("Dichte")
+        titel(fig, "Messwerte und\ndeine Annahme")
+        legende_unten(fig, ax)
         return fig
+
+    @render.plot
+    def lik_plot():
+        theta = input.hypo_mean()
+        rel = np.exp(log_lik(theta) - LOG_LIK_MAX)
+
+        fig, ax = figur()
+        ax.bar([0], [rel], width=0.5, color=TEAL, label="Likelihood deiner Annahme")
+        ax.axhline(1.0, color=CORAL, linestyle="dotted", linewidth=2,
+                   label="Bester Wert (1,0)")
+
+        ax.set_xlim(-1, 1)
+        ax.set_ylim(0, 1.08)
+        ax.set_xticks([])
+        ax.set_yticks([0, 0.5, 1.0])
+        ax.yaxis.set_major_formatter(FuncFormatter(lambda v, _: de(v, 1)))
+        ax.set_xlabel("Deine Annahme θ")
+        ax.set_ylabel("Relative Likelihood")
+        titel(fig, "Likelihood relativ\nzum besten Wert")
+        legende_unten(fig, ax)
+        return fig
+
+    @render.ui
+    def info():
+        theta = input.hypo_mean()
+        rel = np.exp(log_lik(theta) - LOG_LIK_MAX)
+        return ui.div(
+            ui.tags.p("Deine Annahme: θ = ",
+                      ui.tags.span(de(theta), class_="ws-zahl"), " Minuten"),
+            ui.tags.p(ui.tags.strong("Relative Likelihood: ",
+                                     ui.tags.span(de(rel, 3), class_="ws-zahl"))),
+            ui.tags.p("Daten D: 3, 7, 5, 9, 6 Minuten"),
+            ui.tags.p("1,000 = der Wert, der am besten passt", class_="ws-klein"),
+            class_="ws-info",
+        )
 
 app = App(app_ui, server)
 ```
+
+::: {.callout-note collapse="true" title="Auflösung"}
+| Annahme $\theta$ | Relative Likelihood |
+|---|---|
+| 2 | 0,000 |
+| 3 | 0,011 |
+| 4 | 0,135 |
+| 5 | 0,607 |
+| 6 | 1,000 |
+| 7 | 0,607 |
+| 8 | 0,135 |
+
+**Schlechte Annahme:** Bei $\theta = 2$ zeigt die App 0,000. Im ersten Bild liegt die Glockenkurve weit neben den Punkten. Bei den Messwerten 7 und 9 ist sie fast am Boden. Ein Produkt mit so kleinen Faktoren wird winzig.
+
+**Suchen:** Am höchsten ist der Balken bei $\theta = 6$. Das ist genau der **Mittelwert** der fünf Messwerte: (3 + 7 + 5 + 9 + 6) / 5 = 6.
+
+**Vergleichen:** $\theta = 8$ kommt auf 0,135, $\theta = 3$ nur auf 0,011. Die 8 passt also etwa zwölfmal besser, obwohl beide Werte ähnlich weit daneben wirken. Die 8 ist 2 Minuten vom Mittelwert entfernt, die 3 dagegen 3 Minuten. Die Likelihood fällt mit dem Abstand immer schneller.
+
+**Erklären:** Nein. 1,000 heißt nur: Zu diesem Wert passen die Daten am besten. Auch 5 und 7 passen noch gut. Wie plausibel ein Wert insgesamt ist, weißt du erst, wenn du den Prior dazunimmst.
+
+Würdest du die Balkenhöhe für jedes $\theta$ nebeneinander auftragen, bekämst du eine Kurve mit der Spitze bei 6. Diese Kurve siehst du im nächsten Kapitel wieder.
+:::
+
+## Prüfe dich
+
+::: {.ws-pruefe}
+**Frage 1.** Ist die Likelihood die Wahrscheinlichkeit, dass eine Annahme stimmt?
+
+::: {.callout-note collapse="true" title="Lösung"}
+Nein. Sie sagt, wie gut die Daten zu der Annahme passen, also $P(D \mid \theta)$. Die Wahrscheinlichkeit der Annahme nach den Daten ist $P(\theta \mid D)$, der Posterior. Dafür brauchst du zusätzlich den Prior.
+:::
+
+**Frage 2.** Bei der Likelihood probierst du viele Werte durch. Was bleibt dabei fest, und was änderst du?
+
+::: {.callout-note collapse="true" title="Lösung"}
+Fest bleiben die Daten: die fünf Messwerte. Du änderst die Annahme über $\theta$ und fragst jedes Mal, wie gut die festen Daten dazu passen.
+:::
+
+**Frage 3.** Stell dir vor, du hättest 50 statt 5 Testfahrten, wieder mit Mittelwert 6. Wäre die Annahme $\theta = 8$ dann besser oder schlechter mit den Daten vereinbar als jetzt?
+
+::: {.callout-note collapse="true" title="Lösung"}
+Deutlich schlechter. Jede weitere Fahrt liefert einen weiteren Faktor im Produkt. Bei 50 Fahrten, die um 6 streuen, passt die 8 fast gar nicht mehr. Mehr Daten machen die Likelihood wählerischer: Nur noch Werte nah am Mittelwert passen gut.
+:::
+:::
+
+::: {.callout-tip title="Merksatz"}
+Die Likelihood sagt, wie gut die Daten zu einem angenommenen Wert passen. Sie sagt nicht, wie wahrscheinlich dieser Wert ist. Dafür fehlt noch der Prior.
+:::
+
+Die Schreibweise $P(D \mid \theta)$ und alle anderen Zeichen findest du unter [Begriffe und Formeln](begriffe.qmd).
+
+## Wie es weitergeht
+
+Du hast jetzt beide Zutaten: den Prior mit der Mitte 8 und die Likelihood mit der Spitze bei 6. Im nächsten Kapitel werden sie multipliziert. Heraus kommt der Posterior.
 
 <nav class="workshop-nav" aria-label="Kapitelnavigation">
   <a class="wnav-prev" href="chap3.html"><span class="wnav-dir">Zurück</span><span class="wnav-sub">3 · Der Prior</span></a>
