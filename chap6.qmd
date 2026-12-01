@@ -17,7 +17,7 @@ Danach kannst du begründen, warum Vorhersagen für einzelne Fahrten breiter str
 
 Bisher ging es um $\theta$, die durchschnittliche Einsparung über alle Fahrten. Der Posterior sagt, was du heute über diesen Durchschnitt weißt. **Eine Vorhersage fragt etwas anderes: Welchen Wert wird eine neue, noch nicht beobachtete Fahrt haben?**
 
-Diese neue Messung schreibt man als $\tilde{y}$, gesprochen „y Schlange“. Die Kurve, die sie beschreibt, heißt posterior-prädiktive Verteilung.
+Eine einzelne Messung nennt man in der Statistik oft $y$. Die neue, noch nicht beobachtete Messung bekommt eine Schlange über dem Buchstaben: $\tilde{y}$, gesprochen „y Schlange“. Die Kurve, die sie beschreibt, heißt posterior-prädiktive Verteilung.
 
 ::: {.callout-note title="Begriff: Posterior-prädiktive Verteilung"}
 Die posterior-prädiktive Verteilung $P(\tilde{y} \mid D)$ sagt, welche Werte du für eine **neue Messung** $\tilde{y}$ erwartest, nachdem du die Daten $D$ kennst. Kurz: die Vorhersage-Kurve.
@@ -34,7 +34,9 @@ In jeder Vorhersage stecken zwei Dinge, die du nicht weißt:
 
 **Die Vorhersage zählt beides zusammen.** Deshalb ist sie immer breiter als der Posterior. Bei Glockenkurven gilt:
 
-$$\text{SD der Vorhersage} = \sqrt{(\text{SD des Posteriors})^2 + (\text{SD der einzelnen Fahrten})^2}$$
+$$\text{SD}_{\text{Vorhersage}} = \sqrt{\text{SD}_{\text{Posterior}}^2 + \text{SD}_{\text{Fahrt}}^2}$$
+
+$\text{SD}_{\text{Posterior}}$ ist die Unsicherheit über den Durchschnitt, $\text{SD}_{\text{Fahrt}}$ die Schwankung der einzelnen Fahrten.
 
 Oft wird als Vorhersage nur eine einzelne Zahl genannt, etwa „6 Minuten“. Die bayesianische Vorhersage liefert die ganze Bandbreite gleich mit.
 
@@ -54,7 +56,7 @@ Die Vorhersage-Kurve hat dieselbe Mitte wie der Posterior. Wie breit sie ist, fi
 Die App zeigt zwei Kurven: den **Posterior** für den Durchschnitt $\theta$ (mit gefüllter Fläche) und die **Vorhersage** für eine einzelne Fahrt $\tilde{y}$.
 
 1. **Erst schätzen.** Das 95-%-Intervall des Posteriors reichte von 4,6 bis 8,2 Minuten. Liegt die Einsparung der Fahrt morgen mit 95 % Wahrscheinlichkeit auch in diesem Bereich?
-2. **Ablesen.** Die App startet mit den Werten aus dem Beispiel. In welchem Bereich liegen 95 % der einzelnen Fahrten? Wie wahrscheinlich ist eine Fahrt, die gar nichts einspart (unter 0 Minuten)?
+2. **Ablesen.** Die App startet mit den Werten aus dem Beispiel. In welchem Bereich liegt die nächste Fahrt mit 95 % Wahrscheinlichkeit? Wie wahrscheinlich ist es, dass sie gar nichts einspart (unter 0 Minuten)?
 3. **Viel Wissen.** Stelle „Unsicherheit über θ“ auf den kleinsten Wert. Wird die Vorhersage dadurch genau?
 4. **Unruhiger Betrieb.** Stelle die Unsicherheit über θ zurück auf 0,9 und die „Schwankung je Fahrt“ auf 4. Was passiert mit den beiden Kurven?
 5. **Erklären.** Beschreibe in einem Satz, was die eine Kurve zeigt und was die andere.
@@ -65,7 +67,7 @@ Die App wird geladen. Beim ersten Aufruf kann das bis zu einer Minute dauern.
 
 ```{shinylive-python}
 #| standalone: true
-#| viewerHeight: 490
+#| viewerHeight: 460
 
 from shiny import App, render, ui
 import textwrap
@@ -165,12 +167,12 @@ $(document).on("shiny:sessioninitialized", function () {
   $(".js-range-slider").each(function () {
     var s = $(this).data("ionRangeSlider");
     if (s) { s.update({ prettify_enabled: true,
-                        prettify: function (n) { return String(n).replace(".", ","); } }); }
+                        prettify: function (n) { return String(n).replace(".", ",").replace("-", "−"); } }); }
   });
 });
 """
 
-X = np.linspace(-15, 30, 901)
+X = np.linspace(-10, 25, 701)
 Y_MAX = 0.85    # höchste Kurve des Reglerbereichs: Posterior mit SD 0,5 (Dichte 0,80)
 
 app_ui = ui.page_fluid(
@@ -186,9 +188,9 @@ app_ui = ui.page_fluid(
             col_widths={"sm": (4, 4, 4)},
         ),
         ui.layout_columns(
-            ui.output_plot("pred_plot", height="330px"),
+            ui.output_plot("pred_plot", height="300px"),
             ui.output_ui("info"),
-            col_widths={"sm": (6, 6)},
+            col_widths={"sm": (7, 5)},
         ),
     ),
 )
@@ -212,13 +214,13 @@ def server(input, output, session):
         fig, ax = figur()
         ax.fill_between(X, 0, post_y, color=NAVY, alpha=0.2)
         ax.plot(X, post_y, color=NAVY, linewidth=2, label="Posterior: Durchschnitt θ")
-        ax.plot(X, pred_y, color=CORAL, linewidth=2.5, label="Vorhersage: eine Fahrt ỹ")
+        ax.plot(X, pred_y, color=CORAL, linewidth=2.5, label="Vorhersage: nächste Fahrt ỹ")
         ax.axvline(0, color=INK, linestyle="dotted", linewidth=1.5,
                    label="Keine Einsparung (0 Minuten)")
 
-        ax.set_xlim(-15, 30)
+        ax.set_xlim(-10, 25)
         ax.set_ylim(0, Y_MAX)
-        ax.set_xticks([-10, 0, 10, 20, 30])
+        ax.set_xticks([-10, 0, 10, 20])
         ax.set_yticks([0, 0.2, 0.4, 0.6, 0.8])
         ax.xaxis.set_major_formatter(FuncFormatter(lambda v, _: f"{v:.0f}".replace("-", "−")))
         ax.yaxis.set_major_formatter(FuncFormatter(lambda v, _: de(v, 1)))
@@ -235,15 +237,15 @@ def server(input, output, session):
         unter_null = 100 * norm.cdf(0, mitte, sd_vorhersage)
         zahl = lambda v: de(v).replace("-", "−")
         return ui.div(
-            ui.tags.p("Durchschnitt θ: ",
-                      ui.tags.span(de(mitte), class_="ws-zahl"), " (SD ",
-                      ui.tags.span(de(sd_theta), class_="ws-zahl"), ")"),
-            ui.tags.p(ui.tags.strong("Einzelne Fahrt: ",
-                                     ui.tags.span(de(mitte), class_="ws-zahl"), " (SD ",
-                                     ui.tags.span(de(sd_vorhersage), class_="ws-zahl"), ")")),
-            ui.tags.p("95 % der Fahrten: ",
+            ui.tags.p("Durchschnitt: ",
+                      ui.tags.span(de(mitte), class_="ws-zahl"), ", SD ",
+                      ui.tags.span(de(sd_theta), class_="ws-zahl")),
+            ui.tags.p(ui.tags.strong("Nächste Fahrt: ",
+                                     ui.tags.span(de(mitte), class_="ws-zahl"), ", SD ",
+                                     ui.tags.span(de(sd_vorhersage), class_="ws-zahl"))),
+            ui.tags.p("Mit 95 %: ",
                       ui.tags.span(f"{zahl(lo)} bis {zahl(hi)}", class_="ws-zahl")),
-            ui.tags.p("Fahrt unter 0 Minuten: ",
+            ui.tags.p("Unter 0 Minuten: ",
                       ui.tags.span(f"{de(unter_null)} %", class_="ws-zahl")),
             ui.tags.p("Alle Angaben in Minuten", class_="ws-klein"),
             class_="ws-info",
@@ -253,7 +255,7 @@ app = App(app_ui, server)
 ```
 
 ::: {.callout-note collapse="true" title="Auflösung"}
-| Unsicherheit über θ | Schwankung je Fahrt | SD der Vorhersage | 95 % der Fahrten | Fahrt unter 0 |
+| Unsicherheit über θ | Schwankung je Fahrt | SD der Vorhersage | Nächste Fahrt, 95 % | Fahrt unter 0 |
 |---|---|---|---|---|
 | 0,9 (Start) | 2,2 | 2,4 | 1,7 bis 11,1 Minuten | 0,4 % |
 | 0,5 | 2,2 | 2,3 | 2,0 bis 10,8 Minuten | 0,2 % |
@@ -265,7 +267,7 @@ app = App(app_ui, server)
 
 **Viel Wissen:** Auch wenn du den Durchschnitt fast genau kennst, bleibt die Vorhersage breit (SD 2,3 statt 2,4). **Mehr Daten machen den Posterior schmal, aber nicht die einzelne Fahrt berechenbar.**
 
-**Unruhiger Betrieb:** Der Posterior bleibt, wie er ist. Die Vorhersage wird deutlich breiter (SD 4,1 statt 2,4), und etwa jede siebzehnte Fahrt (5,9 %) würde gar nichts einsparen.
+**Unruhiger Betrieb:** In der App bleibt der Posterior, wie er ist, weil die Regler unabhängig sind. In echten Daten würde mit der Schwankung auch der Posterior breiter. Die Vorhersage wird deutlich breiter (SD 4,1 statt 2,4). Die Wahrscheinlichkeit, dass die nächste Fahrt gar nichts einspart, steigt auf 5,9 %.
 
 **Erklären:** Die Kurve mit der gefüllten Fläche zeigt, was du über den Durchschnitt weißt. Die andere zeigt, was du für eine einzelne Fahrt erwartest.
 :::
@@ -290,6 +292,8 @@ Die Wissens-Unsicherheit über den Durchschnitt wird sehr klein, der Posterior w
 ::: {.callout-note collapse="true" title="Lösung"}
 Es fehlt der Hinweis, dass 6,4 Minuten ein Durchschnitt ist. Einzelne Fahrten liegen nach unserer Vorhersage meist irgendwo zwischen knapp 2 und 11 Minuten. Wer bei jeder Fahrt 6,4 Minuten erwartet, wird oft enttäuscht.
 :::
+
+**Sag es weiter.** Erkläre jemandem in zwei Sätzen, warum die Vorhersage für eine einzelne Fahrt unsicherer ist als die Schätzung des Durchschnitts. Vergleiche danach mit dem Merksatz.
 :::
 
 ::: {.callout-tip title="Merksatz"}
