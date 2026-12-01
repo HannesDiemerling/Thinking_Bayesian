@@ -6,7 +6,7 @@ Hier findest du alle Formeln, Zeichen und Fachbegriffe dieses Workshops zum Nach
 
 ## Die Formel auf einen Blick
 
-$$\underbrace{P(\theta \mid D)}_{\text{Posterior}} = \frac{\overbrace{P(D \mid \theta)}^{\text{Likelihood}} \cdot \overbrace{P(\theta)}^{\text{Prior}}}{\underbrace{P(D)}_{\text{Evidenz}}}$$
+$$\underset{\text{Posterior}}{P(\theta \mid D)} = \frac{\overset{\text{Likelihood}}{P(D \mid \theta)} \cdot \overset{\text{Prior}}{P(\theta)}}{\underset{\text{Evidenz}}{P(D)}}$$
 
 In Worten: **Posterior = Likelihood mal Prior, geteilt durch die Evidenz.** Noch kürzer: Neues Wissen entsteht aus Vorwissen und Daten.
 
@@ -16,7 +16,7 @@ In Worten: **Posterior = Likelihood mal Prior, geteilt durch die Evidenz.** Noch
 |----------|----------------|--------------------------------------------------|-------|
 | $P(A)$ | Wahrscheinlichkeit von $A$ | Wie wahrscheinlich $A$ ist, als Zahl zwischen 0 und 1 oder in Prozent. | 2 |
 | $\mid$ | senkrechter Strich, „gegeben“ | $P(A \mid B)$ ist die Wahrscheinlichkeit von $A$, wenn du schon weißt, dass $B$ gilt. | 2 |
-| $\theta$ | Theta, der Parameter | Die Größe, die du nicht kennst und schätzen willst: ab Kapitel 3 die durchschnittliche Verspätungsreduktion in Minuten. | 2, 3 |
+| $\theta$ | Theta, der Parameter | Die Größe, die du nicht kennst und schätzen willst: ab Kapitel 3 die durchschnittliche Einsparung in Minuten. | 2, 3 |
 | $D$ | Daten | Das, was du beobachtet hast: ab Kapitel 4 die fünf Testfahrten mit 3, 7, 5, 9 und 6 Minuten. | 2, 4 |
 | $P(\theta)$ | Prior | Wie plausibel jeder Wert von $\theta$ ist, bevor du die Daten kennst. | 3 |
 | $P(D \mid \theta)$ | Likelihood | Wie gut die Daten zu einem angenommenen Wert von $\theta$ passen. | 4 |
@@ -25,14 +25,18 @@ In Worten: **Posterior = Likelihood mal Prior, geteilt durch die Evidenz.** Noch
 | $\tilde{y}$ | „y Schlange“ | Eine neue, noch nicht beobachtete Messung: die Fahrt morgen. | 6 |
 | $P(\tilde{y} \mid D)$ | posterior-prädiktive Verteilung | Die Vorhersage für eine neue Messung. Sie ist breiter als der Posterior. | 6 |
 | SD | Standardabweichung | Wie breit eine Glockenkurve ist. Große SD heißt große Unsicherheit. | 3 |
-| Dichte | Wahrscheinlichkeitsdichte | Die Höhe einer Kurve. Wahrscheinlichkeiten sind Flächen unter der Kurve. | 3 |
+| Dichte | Wahrscheinlichkeitsdichte | Die Höhe einer Kurve. Wahrscheinlichkeiten sind Flächen unter der Kurve. Ab Kapitel 3 meint $P(\theta)$ diese Höhe. | 3 |
 | MCMC | Markov Chain Monte Carlo | Ein Zufallsspaziergang, dessen besuchte Orte eine Stichprobe aus dem Posterior bilden. | 7 |
 
 Zwei Rechenregeln aus dem Workshop:
 
-$$\text{Evidenz im Diagnose-Beispiel:}\quad P(\text{Alarm}) = P(\text{Alarm} \mid \text{Störung}) \cdot P(\text{Störung}) + P(\text{Alarm} \mid \text{keine Störung}) \cdot P(\text{keine Störung})$$
+**Evidenz im Diagnose-Beispiel:** Ein Alarm ist entweder echt oder ein Fehlalarm. Beide Anteile werden addiert.
 
-$$\text{Vorhersage:}\quad \text{SD der Vorhersage} = \sqrt{(\text{SD des Posteriors})^2 + (\text{SD der einzelnen Fahrten})^2}$$
+$$P(\text{Alarm}) = 0{,}95 \cdot 0{,}03 + 0{,}08 \cdot 0{,}97 = 0{,}1061$$
+
+**Vorhersage:** Die Unsicherheit über den Durchschnitt und die Schwankung der einzelnen Fahrten kommen zusammen.
+
+$$\text{SD}_{\text{Vorhersage}} = \sqrt{\text{SD}_{\text{Posterior}}^2 + \text{SD}_{\text{Fahrt}}^2}$$
 
 ## Die SmartRail-Zahlen
 
@@ -43,8 +47,10 @@ $$\text{Vorhersage:}\quad \text{SD der Vorhersage} = \sqrt{(\text{SD des Posteri
 | 3 | Was glaubst du vor den Daten? | Prior: Mitte 8 Minuten, SD 2 |
 | 4 | Was sagen die Daten? | fünf Fahrten: 3, 7, 5, 9 und 6 Minuten, Mittelwert 6, SD der Fahrten rund 2,2 |
 | 5 | Was glaubst du nach den Daten? | Posterior: Mitte 6,4 Minuten, SD 0,9, 95-%-Intervall 4,6 bis 8,2 |
-| 6 | Was bringt die Fahrt morgen? | Vorhersage: Mitte 6,4 Minuten, SD 2,4, 95 % der Fahrten zwischen 1,7 und 11,1 |
+| 6 | Was bringt die Fahrt morgen? | Vorhersage: Mitte 6,4 Minuten, SD 2,4, nächste Fahrt mit 95 % Wahrscheinlichkeit zwischen 1,7 und 11,1 |
 | 7 | Und ohne Formel? | MCMC trifft denselben Posterior: Mitte 6,4, SD 0,9 |
+
+In diesen Zahlen steckt eine Vereinfachung: Die SD der Fahrten ist aus nur fünf Messwerten geschätzt und wird dann als bekannt behandelt. Eine vollständige Auswertung schätzt sie mit, und alle Intervalle werden dann etwas breiter.
 
 ## Begriffe von A bis Z
 
@@ -61,7 +67,7 @@ $P(D)$: wie wahrscheinlich die Daten insgesamt sind, egal welcher Wert von $\the
 :::
 
 ::: {.callout-note title="Begriff: Glaubwürdigkeitsintervall (95 %)"}
-Der Bereich, in dem $\theta$ mit 95 % Wahrscheinlichkeit liegt, wenn Modell und Prior stimmen. Unter der Posterior-Kurve liegen dort 95 % der Fläche. Englisch „credible interval“, eine verbreitete Variante heißt HDI. Kapitel 5.
+Der Bereich, in dem $\theta$ mit 95 % Wahrscheinlichkeit liegt, wenn Modell und Prior stimmen. Unter der Posterior-Kurve liegen dort 95 % der Fläche. Englisch „credible interval“. Die App schneidet dafür an beiden Rändern je 2,5 % der Fläche ab. Eine Variante ist das HDI (Highest Density Interval): der schmalste Bereich, der 95 % der Fläche enthält. Bei einer symmetrischen Kurve mit einem Gipfel ist beides derselbe Bereich. Kapitel 5.
 :::
 
 ::: {.callout-note title="Begriff: Konfidenzintervall (95 %)"}
@@ -77,7 +83,7 @@ Der Wert von $\theta$, zu dem die Daten am besten passen. Bei den fünf Testfahr
 :::
 
 ::: {.callout-note title="Begriff: MCMC"}
-„Markov Chain Monte Carlo“. Monte Carlo heißt: mit Zufallszahlen rechnen. Markov-Kette heißt: eine Folge von Schritten, bei der jeder Schritt nur vom aktuellen Ort abhängt. Zusammen: ein Zufallsspaziergang, dessen besuchte Orte eine Stichprobe aus dem Posterior bilden. Kapitel 7.
+„Markov Chain Monte Carlo“. Monte Carlo heißt: mit Zufallszahlen rechnen. Markov-Kette heißt: eine Folge von Schritten, bei der jeder Schritt nur vom aktuellen Ort abhängt. Zusammen: ein Zufallsspaziergang, dessen besuchte Orte eine Stichprobe aus dem Posterior bilden. Die einfache Variante im Workshop heißt Metropolis-Algorithmus. Kapitel 7.
 :::
 
 ::: {.callout-note title="Begriff: Normalverteilung (Glockenkurve)"}
@@ -113,7 +119,7 @@ Frequentistisch: Anteil, der sich bei sehr vielen Wiederholungen einpendelt. Bay
 :::
 
 ::: {.callout-note title="Begriff: Wahrscheinlichkeitsdichte"}
-Die Höhe einer Kurve über einer Größe mit unendlich vielen möglichen Werten, kurz Dichte. Wahrscheinlichkeiten sind Flächen unter der Kurve, die ganze Fläche ist 100 %. Wo die Kurve hoch ist, liegen die plausiblen Werte. Kapitel 3.
+Die Höhe einer Kurve über einer Größe mit unendlich vielen möglichen Werten, kurz Dichte. Wahrscheinlichkeiten sind Flächen unter der Kurve, die ganze Fläche ist 100 %. Wo die Kurve hoch ist, liegen die plausiblen Werte. Bei einer Kurve meint $P(\theta)$ diese Höhe. Kapitel 3.
 :::
 
 ::: {.callout-note title="Begriff: Wahrscheinlichkeitsverteilung"}
