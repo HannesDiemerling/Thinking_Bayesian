@@ -3,14 +3,16 @@ title: "Wahrscheinlichkeitsbegriffe"
 format: html
 ---
 
-## Zeit: ca. 10 min 
+::: {.ws-meta}
+[Dauer: ca. 10 min]{.ws-pill}
+:::
 
-### Warum Wahrscheinlichkeit?
+## Warum Wahrscheinlichkeit?
 Jeden Tag triffst du Entscheidungen unter Unsicherheit. Kommt dein Zug heute pünktlich an? Lohnt es sich, am Bahnsteig zu warten, oder gehst du lieber zu Fuß? Da wir die Zukunft (leider) nicht mit Gewissheit vorhersehen können, möchten wir stattdessen die Unsicherheit in unserer Vorhersage greifbar machen. Genau hier setzt die Statistik an. Sie hilft uns dabei, aus vergangenen Beobachtungen auf zukünftige Ereignisse zu schließen. 
 
 Bevor wir jedoch Daten analysieren, müssen wir klären, worauf genau sich die Wahrscheinlichkeit bezieht. In der Wissenschaft existieren dazu zwei grundlegend verschiedene Ansichten.
 
-### Zwei Welten der Wahrscheinlichkeit
+## Zwei Welten der Wahrscheinlichkeit
 
 **Der frequentistische Ansatz**
 Hier wird Wahrscheinlichkeit als der Grenzwert relativer Häufigkeiten bei unendlich vielen Wiederholungen definiert. 
@@ -23,7 +25,7 @@ Im bayesianischen Sinne lautet die Aussage: Basierend auf meinen bisherigen Erfa
 **Warum ist diese Unterscheidung wichtig?**
 Klassische frequentistische Metriken wie p-Werte oder Konfidenzintervalle sind oft unintuitiv. Ein 95-%-Konfidenzintervall bedeutet nicht, dass der wahre Wert mit 95 % Wahrscheinlichkeit in diesem Intervall liegt. Es beschreibt lediglich die langfristige Erfolgsquote des Verfahrens: Würde man das Experiment unendlich oft wiederholen, würden 95 % der so berechneten Intervalle den fixen, wahren Wert einschließen. Die bayesianische Statistik erlaubt hingegen direkte und leicht verständliche Wahrscheinlichkeitsaussagen über unsichere Ereignisse in der realen Welt.
 
-### Beispiel SmartRail: Pünktlichkeit auf der Pilotstrecke
+## Beispiel SmartRail: Pünktlichkeit auf der Pilotstrecke
 Die Deutsche Bahn testet SmartRail auf der Pilotstrecke München–Stuttgart. Das System steuert Signale und Weichen in Echtzeit und soll die Pünktlichkeit deutlich verbessern. Die wahre Pünktlichkeitsquote unter SmartRail liegt bei 85 %, als Analyst kennen wir diesen Wert jedoch nicht. Wir sehen nur Stichproben einzelner Fahrten.
 
 In einer ersten Stichprobe beobachten wir 10 SmartRail-Fahrten. Davon sind 7 pünktlich. Die beobachtete Quote beträgt also: 7 von 10 Fahrten waren pünktlich — das entspricht 70 %.
@@ -36,7 +38,7 @@ Frequentistisch betrachtet ist die wahre Pünktlichkeitsquote ein fester, aber u
 
 Bayesianisch betrachtet wird unser Wissen über die unbekannte Pünktlichkeitsquote durch eine Wahrscheinlichkeitsverteilung beschrieben. Wir starten mit einer breiten Vorannahme und aktualisieren diese mit jeder beobachteten Fahrt. Nach 10 Fahrten erhalten wir daher nicht nur einen einzelnen Schätzwert, sondern eine Posterior-Verteilung. Diese Verteilung zeigt direkt, welche Werte für die wahre SmartRail-Pünktlichkeit nach den beobachteten Daten plausibel sind — und wie groß die verbleibende Unsicherheit ist.
 
-### Deine Aufgabe
+## Deine Aufgabe
 Die Applikation simuliert die Überwachung von SmartRail auf der Pilotstrecke.
 
 1. **Beobachten:** Klicke wiederholt auf den Button. Jeder Klick beobachtet neue SmartRail-Fahrten und fügt sie den bisherigen hinzu (mit dem Schieberegler stellst du ein, wie viele Fahrten pro Klick dazukommen). Die frequentistische Sicht (links) zeigt den aktuellen Anteil pünktlicher Fahrten über alle bisher beobachteten Fahrten. Bei wenigen Fahrten schwankt dieser Wert nach jedem Klick deutlich.

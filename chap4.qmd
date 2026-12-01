@@ -3,14 +3,16 @@ title: "Die Likelihood"
 format: html
 ---
 
-## Zeit: 10 min
+::: {.ws-meta}
+[Dauer: 10 min]{.ws-pill}
+:::
 
-### Theorie: Die Passgenauigkeit von Daten und Hypothese
+## Theorie: Die Passgenauigkeit von Daten und Hypothese
 In der Statistik (aber auch im echten Leben) werten wir reale Beobachtungen aus. Die Likelihood, ausgedrückt als $P(D|\theta)$, bewertet, wie gut gesammelte Daten $D$ zu einer bestimmten theoretischen Annahme $\theta$ passen. Sie beantwortet die Frage: Wie wahrscheinlich ist es, exakt die vorliegenden Daten $D$ zu beobachten, falls die spezifische Hypothese $\theta$ wahr wäre?
 
 In der klassischen Statistik ist die Maximum Likelihood Methode das zentrale Werkzeug. Man sucht exakt den Parameter $\theta$, der die beobachteten Daten $D$ am wahrscheinlichsten macht. In der bayesianischen Statistik nutzen wir die Likelihood als entscheidenden Filter. Dieser bestimmt, mit welchen theoretischen Vorannahmen die gesammelten Daten am ehesten vereinbar sind.
 
-### Beispiel SmartRail: Testfahrten auswerten
+## Beispiel SmartRail: Testfahrten auswerten
 Du führst fünf Testfahrten mit SmartRail auf der Pilotstrecke durch und misst, um wie viele Minuten sich die Verspätung im Vergleich zum alten System reduziert. Die gemessenen Reduktionen in Minuten lauten: 3, 7, 5, 9 und 6.
 
 Diese fixierten Werte sind deine Daten $D$. Sie verändern sich nicht mehr.
@@ -21,7 +23,7 @@ Nehmen wir an, SmartRail hat überhaupt keinen Effekt ($\theta = 0$). Wie wahrsc
 
 Verschieben wir die Hypothese auf eine durchschnittliche Reduktion von 6 Minuten ($\theta = 6$). Plötzlich passen die realen Datenpunkte $D$ wesentlich besser zu unserer Annahme. Der Likelihood Wert $P(D|\theta)$ schießt in die Höhe.
 
-### Deine Aufgabe
+## Deine Aufgabe
 In der Applikation siehst du die fixierten SmartRail-Messwerte $D$ als rote Markierungen auf der horizontalen Achse.
 
 1. **Beobachten:** Bewege den Schieberegler für deine Hypothese $\theta$ (die blaue Kurve). Die Kurve zeigt, wo die Datenpunkte liegen müssten, wenn deine Hypothese stimmt.

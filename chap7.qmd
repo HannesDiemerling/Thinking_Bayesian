@@ -1,11 +1,13 @@
 ---
-title: "Numerische Berechnung"
+title: "Numerische Berechnung (MCMC)"
 format: html
 ---
 
-## Zeit: 10 min
+::: {.ws-meta}
+[Dauer: 10 min]{.ws-pill}
+:::
 
-### Theorie: Wenn die Mathematik aufgibt
+## Theorie: Wenn die Mathematik aufgibt
 Das Bayes Theorem berechnet die Posterior Verteilung $P(\theta|D)$. Die Formel erfordert im Nenner die totale Wahrscheinlichkeit der Daten $D$. Um diesen Wert zu ermitteln, verlangt die Mathematik ein Integral über alle erdenklichen Werte des Parameters $\theta$. 
 
 Bei simplen Modellen ist dieses Integral analytisch lösbar. Die Formel liefert ein exaktes Ergebnis. In der realen Welt bauen wir jedoch oft komplexe Modelle mit zahlreichen Parametern. Hier versagt die reine Mathematik. Das Integral ist schlicht unlösbar.
@@ -14,7 +16,7 @@ Die Lösung für dieses Problem lautet Markov Chain Monte Carlo (kurz MCMC). MCM
 
 Der Algorithmus wandert schrittweise durch den Parameterraum. Er verbringt automatisch viel Zeit an Orten mit hoher Wahrscheinlichkeit und wenig Zeit an Orten mit niedriger Wahrscheinlichkeit. Sammelt man all diese besuchten Orte am Ende auf, erhält man ein perfektes Abbild der gesuchten Posterior Verteilung $P(\theta|D)$.
 
-### Beispiel SmartRail: Der blinde Optimierer
+## Beispiel SmartRail: Der blinde Optimierer
 Du willst SmartRails wahre durchschnittliche Verspätungsreduktion $\theta$ schätzen, basierend auf den gesammelten Testdaten $D$. Dein Modell berücksichtigt jedoch zahlreiche Faktoren wie Tageszeit, Streckenauslastung und Wetter. Die Formel für den Posterior $P(\theta|D)$ ist für deinen Computer zu komplex zum direkten Ausrechnen.
 
 Stelle dir den MCMC Algorithmus wie einen blinden SmartRail-Analysten vor, der auf einem Zahlenstrahl möglicher Verspätungsreduktionen wandert. Je besser ein Wert auf dem Zahlenstrahl zu den echten Testdaten $D$ passt, desto höher ist die Wahrscheinlichkeit. Der Analyst will den wahrscheinlichsten Bereich kartografieren.
@@ -23,7 +25,7 @@ Er startet blind bei einem Startwert, etwa $\theta = 0$ Minuten Reduktion. Er ma
 
 Manchmal geht er bewusst in einen Bereich geringerer Wahrscheinlichkeit. Das verhindert, dass er sich in einem lokalen Maximum verrennt und das wahre globale Zentrum verfehlt. Lässt du diesen blinden Analysten zehntausend Schritte machen, zeigt dir die Dichte seiner gesammelten Fußspuren exakt, wo SmartRails wahre durchschnittliche Verspätungsreduktion $\theta$ am wahrscheinlichsten liegt.
 
-### Deine Aufgabe
+## Deine Aufgabe
 Die Applikation simuliert diesen blinden SmartRail-Analysten. Die rote Zielkurve repräsentiert den wahren, mathematisch unlösbaren Posterior $P(\theta|D)$ für die Verspätungsreduktion $\theta$.
 
 1. **Beobachten:** Klicke bei wenigen Schritten auf den Button. Der Analyst irrt kurz umher. Das untere Diagramm (seine gesammelten Fußspuren) sieht der roten Kurve noch nicht ähnlich.

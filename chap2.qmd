@@ -1,11 +1,13 @@
 ---
-title: "Das Bayes Theorem"
+title: "Das Bayes-Theorem"
 format: html
 ---
 
-## Zeit: 10 min
+::: {.ws-meta}
+[Dauer: 10 min]{.ws-pill}
+:::
 
-### Theorie: Die Aktualisierung von Wissen
+## Theorie: Die Aktualisierung von Wissen
 Menschen sind laufende Informationsverarbeiter. Jeden Tag begegnen uns neue Hinweise, Beobachtungen und Daten. Wenn wir etwas Neues lernen, sollten wir unsere bisherigen Annahmen nicht einfach verwerfen, sondern systematisch aktualisieren.
 Genau diesen Prozess formalisiert das Bayes-Theorem: Es beschreibt, wie sich bestehende Überzeugungen durch neue Evidenz verändern. Aus einer Vorannahme wird durch beobachtete Daten eine aktualisierte Einschätzung.
 Auch in der Statistik, im maschinellen Lernen und in der künstlichen Intelligenz spielt diese Idee eine zentrale Rolle. Überall dort, wo Systeme unter Unsicherheit entscheiden, hilft bayesianisches Denken dabei, neues Wissen logisch mit bisherigem Wissen zu verbinden.
@@ -20,14 +22,14 @@ Die Variablen:
 * Evidenz $P(D)$: Die totale Wahrscheinlichkeit, diese Daten zu beobachten, völlig unabhängig von der Hypothese.
 * Posterior $P(\theta|D)$: Deine aktualisierte Überzeugung über die Hypothese, nachdem du die Evidenz integriert hast.
 
-### Beispiel SmartRail: Das Diagnosemodul
+## Beispiel SmartRail: Das Diagnosemodul
 SmartRail verfügt über ein Diagnosemodul, das Weichenstörungen auf der Strecke automatisch erkennen soll. Auf der Leitstelle geht ein Alarm ein. Du fragst dich, mit welcher Wahrscheinlichkeit tatsächlich eine Weichenstörung vorliegt.
 
 Dein Vorwissen $P(\theta)$ (Prior) besagt, dass Weichenstörungen selten sind. Lediglich an 3 % aller Betriebstage tritt eine tatsächliche Störung auf. Die Likelihood $P(D|\theta)$ besagt: Wenn eine echte Weichenstörung vorliegt, erkennt SmartRail sie mit einer Wahrscheinlichkeit von 95 %.
 
 Allerdings produziert das System auch Fehlalarme. An störungsfreien Tagen schlägt SmartRail trotzdem in 8 % der Fälle falschen Alarm. Diese Fehlalarmrate bildet zusammen mit der echten Erkennungsrate die Evidenz $P(D)$. Das Bayes Theorem berechnet den Posterior $P(\theta|D)$: die exakte Wahrscheinlichkeit für eine tatsächliche Weichenstörung, nachdem der Alarm bereits eingegangen ist.
 
-### Deine Aufgabe
+## Deine Aufgabe
 Spiele mit den Reglern in der interaktiven Applikation.
 
 1. **Beobachten:** Stelle den Prior auf 3 % und die Likelihood auf 95 %. Setze die Fehlalarmrate auf 8 %.

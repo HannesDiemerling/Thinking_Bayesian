@@ -3,9 +3,11 @@ title: "Der Prior"
 format: html
 ---
 
-## Zeit: 10 min
+::: {.ws-meta}
+[Dauer: 10 min]{.ws-pill}
+:::
 
-### Theorie: Die Quantifizierung von Vorwissen
+## Theorie: Die Quantifizierung von Vorwissen
 Ob Studentin, Wissenschaftler, Dozentin oder KI-System: Wir alle arbeiten mit Annahmen darüber, wie die Welt funktioniert. Dieses Vorwissen kann auf Erfahrung, Theorie, Intuition oder früheren Daten beruhen. Manchmal ist es gut begründet, manchmal eher vage, und in manchen Kontexten kann es auch die Form von Vorurteilen annehmen.
 In der bayesianischen Statistik wird dieses Vorwissen nicht ignoriert, sondern explizit gemacht und in eine mathematische Form gebracht. Diese formalisierte Vorannahme nennen wir den Prior.
 Der Prior beschreibt, welche Werte eines unbekannten Parameters wir vor Beobachtung der neuen Daten für plausibel halten. Mathematisch wird er meist geschrieben als:
@@ -20,12 +22,12 @@ Der Prior zwingt uns, unsere Annahmen transparent zu machen. Es gibt zwei Haupta
 
 Kritiker werfen der bayesianischen Statistik oft vor, durch Priors Subjektivität in die Wissenschaft zu bringen. Die moderne statistische Literatur entgegnet, dass exakt das Gegenteil der Fall ist. Der Prior macht inhärente und ohnehin vorhandene subjektive Annahmen mathematisch angreifbar und transparent. Er zwingt uns, unsere Vorurteile offen zu legen und zu reflektieren, anstatt sie im Dunkeln zu belassen. In der Praxis können informative Priors die Stabilität von Modellen erheblich verbessern, insbesondere bei kleinen Stichproben oder komplexen Modellen, und so zu robusteren und realistischeren Ergebnissen führen.
 
-### Beispiel SmartRail: Die erwartete Verspätungsreduktion
+## Beispiel SmartRail: Die erwartete Verspätungsreduktion
 Du möchtest abschätzen, um wie viele Minuten SmartRail die durchschnittliche Verspätung auf der Pilotstrecke München–Stuttgart reduziert. Bevor die ersten Testdaten eintreffen, formalisierst du dein Vorwissen.
 
 Ein uninformativer Prior würde annehmen, dass jede Reduktion gleich wahrscheinlich ist, von einer massiven Verschlechterung bis hin zu einer unrealistischen Verbesserung um 30 Minuten. Das ist unlogisch. Ein informativer Prior konzentriert die Wahrscheinlichkeitsmasse auf realistische Werte. Basierend auf Simulationen und vergleichbaren Systemen im europäischen Ausland erwartest du eine moderate Verbesserung im Bereich von wenigen Minuten.
 
-### Deine Aufgabe
+## Deine Aufgabe
 Die Applikation erlaubt es dir, deine Erwartung an SmartRail mathematisch exakt als Prior zu modellieren.
 
 1. **Beobachten:** Belasse die Startwerte. Der Graph zeigt noch relative Ahnungslosigkeit. Eine Verschlechterung durch SmartRail (links im roten Bereich) wird als genauso wahrscheinlich erachtet wie eine Verbesserung.

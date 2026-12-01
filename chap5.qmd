@@ -3,9 +3,11 @@ title: "Der Posterior"
 format: html
 ---
 
-## Zeit: 10 min
+::: {.ws-meta}
+[Dauer: 10 min]{.ws-pill}
+:::
 
-### Theorie: Die Synthese von Vorwissen und Fakten
+## Theorie: Die Synthese von Vorwissen und Fakten
 In der bayesianischen Statistik ist die Berechnung des Posteriors $P(\theta|D)$ das entscheidende Ziel. Der Posterior repräsentiert deine aktualisierte Überzeugung, basierend auf den neuen Daten aktualisierten Vorurteile. Er ist das logische Resultat, wenn du dein theoretisches Vorwissen (den Prior $P(\theta)$) mit den empirischen Fakten (der Likelihood $P(D|\theta)$) kombinierst.
 
 Das Bayes-Theorem fungiert hierbei als mathematischer Aktualisierungsmechanismus. Es zeigt, wie vorhandenes Vorwissen mit neuen Daten kombiniert wird, um zu einer rational aktualisierten Einschätzung zu gelangen.
@@ -15,7 +17,7 @@ Bayesianische Inferenz liefert damit nicht einfach eine isolierte Punktschätzun
 
 Ein massiver Vorteil von Posterior-Verteilungen ist die direkte Berechnung von Glaubwürdigkeitsintervallen (Credible Intervals). Klassische Konfidenzintervalle sind konzeptionell schwer zu verstehen und werden in der Praxis häufig falsch interpretiert. Das bayesianische Glaubwürdigkeitsintervall liefert dagegen exakt die Aussage, die Menschen intuitiv suchen: "Mit 95 % Wahrscheinlichkeit liegt der wahre Wert $\theta$ in genau diesem Bereich".
 
-### Beispiel SmartRail: Die aktualisierte Überzeugung
+## Beispiel SmartRail: Die aktualisierte Überzeugung
 Du möchtest die wahre durchschnittliche Verspätungsreduktion $\theta$ durch SmartRail auf der Pilotstrecke bestimmen.
 
 Dein Prior $P(\theta)$ basiert auf Simulationen und Herstellerangaben. Du gehst von 8 Minuten durchschnittlicher Reduktion aus (wir sind hier ja Optimisten).
@@ -23,7 +25,7 @@ Die Daten $D$ sind die echten Messungen aus den Testfahrten. Du hast fünf Fahrt
 
 Der Posterior $P(\theta|D)$ ist nun deine neue, datenbasierte Realität. Er liegt als Kompromiss irgendwo zwischen deinem Prior (8 Minuten) und den gesammelten Daten (6 Minuten). Wie stark sich der Posterior den Daten anpasst, hängt davon ab, wie sicher dein Prior formuliert war und wie umfangreich die Menge der neuen Daten ist.
 
-### Deine Aufgabe
+## Deine Aufgabe
 Die interaktive Abbildung zeigt dir drei Kurven. Den Prior $P(\theta)$ in Grau, die aus den Testdaten abgeleitete Likelihood $P(D|\theta)$ in Rot und den resultierenden Posterior $P(\theta|D)$ in Violett. Der schattierte Bereich unter der violetten Kurve markiert das 95 % Glaubwürdigkeitsintervall.
 
 1. **Beobachten:** Bei einem unsicheren Prior (großer SD Wert) dominieren die roten Testdaten $D$. Der violette Posterior $P(\theta|D)$ verschmilzt fast mit der roten Kurve.
