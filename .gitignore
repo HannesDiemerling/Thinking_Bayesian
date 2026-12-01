@@ -211,3 +211,5 @@ __marimo__/
 claudenavbar.md
 /_site/
 .DS_Store
+# Locally installed Quarto extensions (quarto add)
+/_extensions/
