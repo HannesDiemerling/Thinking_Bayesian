@@ -1,8 +1,12 @@
 ---
 title: "Begriffe und Formeln"
+# Die Seite erklärt die Begriffe selbst: keine Glossar-Tooltips (assets/glossar.js)
+body-classes: bp-ohne-tips
 ---
 
 Hier findest du alle Formeln, Zeichen und Fachbegriffe dieses Workshops zum Nachschlagen. Die Seite erreichst du von jedem Kapitel aus über den letzten Eintrag der Kapitelliste, „Begriffe und Formeln“.
+
+**Alle Begriffe der drei Workshops** stehen im [Glossar von [Beyond p-values]{.text-nowrap} ↗](https://hannesdiemerling.github.io/Frequent-Reformation/glossar/){target="_blank" rel="noopener"} (öffnet in neuem Tab). Dieselben Erklärungen erscheinen in den Kapiteln, wenn du auf einen gepunktet unterstrichenen Begriff zeigst oder tippst. Jeder Kasten unten verweist auf seinen Eintrag dort.
 
 ## Die Formel auf einen Blick
 
@@ -56,78 +60,116 @@ In diesen Zahlen steckt eine Vereinfachung: Die SD der Fahrten ist aus nur fünf
 
 ::: {.callout-note title="Begriff: Bayes-Theorem"}
 Die Regel, nach der aus Vorwissen und Daten neues Wissen wird: Posterior = Likelihood mal Prior, geteilt durch die Evidenz. Kapitel&nbsp;2.
+
+Im Glossar: [Bayes-Theorem ↗](https://hannesdiemerling.github.io/Frequent-Reformation/glossar/#bayes-theorem){target="_blank" rel="noopener"}.
 :::
 
 ::: {.callout-note title="Begriff: Bedingte Wahrscheinlichkeit"}
 Die Wahrscheinlichkeit von $A$, wenn du schon weißt, dass $B$ gilt, geschrieben $P(A \mid B)$. Der senkrechte Strich bedeutet „gegeben“. Die Reihenfolge zählt: $P(\text{nass} \mid \text{Regen})$ ist fast 100&nbsp;%, $P(\text{Regen} \mid \text{nass})$ ist viel kleiner. Kapitel&nbsp;2.
+
+Im Glossar: [bedingte Wahrscheinlichkeit ↗](https://hannesdiemerling.github.io/Frequent-Reformation/glossar/#bedingte-wahrscheinlichkeit){target="_blank" rel="noopener"}.
 :::
 
 ::: {.callout-note title="Begriff: Evidenz"}
 $P(D)$: wie wahrscheinlich die Daten insgesamt sind, egal welcher Wert von $\theta$ stimmt. Im Diagnose-Beispiel ist das die Wahrscheinlichkeit, dass überhaupt ein Alarm kommt. Sie steht im Nenner des Bayes-Theorems. Kapitel&nbsp;2 und 7.
+
+Im Glossar: [Evidenz ↗](https://hannesdiemerling.github.io/Frequent-Reformation/glossar/#evidenz){target="_blank" rel="noopener"}.
 :::
 
 ::: {.callout-note title="Begriff: Glaubwürdigkeitsintervall (95 %)"}
 Der Bereich, in dem $\theta$ mit 95 % Wahrscheinlichkeit liegt, wenn Modell und Prior stimmen. Unter der Posterior-Kurve liegen dort 95 % der Fläche. Englisch „credible interval“. Die App schneidet dafür an beiden Rändern je 2,5 % der Fläche ab. Eine Variante ist das HDI (Highest Density Interval): der schmalste Bereich, der 95 % der Fläche enthält. Bei einer symmetrischen Kurve mit einem Gipfel ist beides derselbe Bereich. Kapitel&nbsp;5.
+
+Im Glossar: [Glaubwürdigkeitsintervall ↗](https://hannesdiemerling.github.io/Frequent-Reformation/glossar/#glaubwuerdigkeitsintervall){target="_blank" rel="noopener"}.
 :::
 
 ::: {.callout-note title="Begriff: Konfidenzintervall (95 %)"}
 Ein frequentistisches Intervall. Es heißt nicht: „Der wahre Wert liegt mit 95&nbsp;% Wahrscheinlichkeit in diesem Bereich.“ Es heißt: „Das Verfahren liefert in 95 von 100 Wiederholungen einen Bereich, der den wahren Wert enthält.“ Kapitel&nbsp;1.
+
+Im Glossar: [Konfidenzintervall ↗](https://hannesdiemerling.github.io/Frequent-Reformation/glossar/#konfidenzintervall){target="_blank" rel="noopener"}.
 :::
 
 ::: {.callout-note title="Begriff: Likelihood"}
 $P(D \mid \theta)$: wie gut die beobachteten Daten zu einem angenommenen Wert von $\theta$ passen. Du hältst die Daten fest und probierst verschiedene Annahmen durch. Sie ist keine Wahrscheinlichkeit dafür, dass die Annahme stimmt. Kapitel&nbsp;4.
+
+Im Glossar: [Likelihood ↗](https://hannesdiemerling.github.io/Frequent-Reformation/glossar/#likelihood){target="_blank" rel="noopener"}.
 :::
 
 ::: {.callout-note title="Begriff: Maximum-Likelihood-Schätzer"}
 Der Wert von $\theta$, zu dem die Daten am besten passen. Bei den fünf Testfahrten ist das ihr Mittelwert, 6&nbsp;Minuten. Kapitel&nbsp;4.
+
+Im Glossar: [Maximum-Likelihood-Schätzer ↗](https://hannesdiemerling.github.io/Frequent-Reformation/glossar/#maximum-likelihood-schaetzer){target="_blank" rel="noopener"}.
 :::
 
 ::: {.callout-note title="Begriff: MCMC"}
 „Markov Chain Monte Carlo“. Monte Carlo heißt: mit Zufallszahlen rechnen. Markov-Kette heißt: eine Folge von Schritten, bei der jeder Schritt nur vom aktuellen Ort abhängt. Zusammen: ein Zufallsspaziergang, dessen besuchte Orte eine Stichprobe aus dem Posterior bilden. Die einfache Variante im Workshop heißt Metropolis-Algorithmus. Kapitel&nbsp;7.
+
+Im Glossar: [MCMC ↗](https://hannesdiemerling.github.io/Frequent-Reformation/glossar/#mcmc){target="_blank" rel="noopener"}.
 :::
 
 ::: {.callout-note title="Begriff: Normalverteilung (Glockenkurve)"}
 Eine symmetrische Kurve mit einem Buckel in der Mitte. Zwei Zahlen legen sie fest: die Mitte und die Standardabweichung. Im Workshop sind Prior, Likelihood, Posterior und Vorhersage ab Kapitel&nbsp;3 Glockenkurven. Kapitel&nbsp;3.
+
+Im Glossar: [Normalverteilung ↗](https://hannesdiemerling.github.io/Frequent-Reformation/glossar/#normalverteilung){target="_blank" rel="noopener"}.
 :::
 
 ::: {.callout-note title="Begriff: Parameter"}
 Eine feste, aber unbekannte Zahl, die du schätzen willst. Bei uns: Wie viele Minuten spart SmartRail im Durchschnitt über alle Fahrten? Das Zeichen dafür ist $\theta$. Kapitel&nbsp;3.
+
+Im Glossar: [Parameter ↗](https://hannesdiemerling.github.io/Frequent-Reformation/glossar/#parameter){target="_blank" rel="noopener"}.
 :::
 
 ::: {.callout-note title="Begriff: Posterior"}
 $P(\theta \mid D)$: wie plausibel jeder Wert von $\theta$ ist, nachdem du die Daten kennst. Er ist der Kompromiss aus Prior und Daten. Kapitel&nbsp;5.
+
+Im Glossar: [Posterior ↗](https://hannesdiemerling.github.io/Frequent-Reformation/glossar/#posterior){target="_blank" rel="noopener"}.
 :::
 
 ::: {.callout-note title="Begriff: Posterior-prädiktive Verteilung"}
 $P(\tilde{y} \mid D)$: welche Werte du für eine neue Messung $\tilde{y}$ erwartest, nachdem du die Daten kennst. Kurz: die Vorhersage-Kurve. Kapitel&nbsp;6.
+
+Im Glossar: [Posterior-Predictive ↗](https://hannesdiemerling.github.io/Frequent-Reformation/glossar/#posterior-predictive){target="_blank" rel="noopener"}.
 :::
 
 ::: {.callout-note title="Begriff: Prior"}
 $P(\theta)$: dein Wissen über $\theta$, bevor du die neuen Daten kennst. Ein flacher Prior hält alle Werte für gleich plausibel, ein schwach informativer schließt nur unsinnige Werte aus, ein informativer legt sich auf einen engeren Bereich fest. Kapitel&nbsp;3.
+
+Im Glossar: [Prior ↗](https://hannesdiemerling.github.io/Frequent-Reformation/glossar/#prior){target="_blank" rel="noopener"}.
 :::
 
 ::: {.callout-note title="Begriff: SmartRail"}
 Ein fiktives Pilot-System der Deutschen Bahn, das in den Workshops als durchgängiges Beispiel dient. Es soll Verspätungen von ICE-Zügen verringern. In diesem Workshop wird es auf der Strecke zwischen München und Stuttgart erprobt. Kapitel&nbsp;1.
+
+Im Glossar: [SmartRail ↗](https://hannesdiemerling.github.io/Frequent-Reformation/glossar/#smartrail){target="_blank" rel="noopener"}.
 :::
 
 ::: {.callout-note title="Begriff: Standardabweichung (SD)"}
 Sie sagt, wie breit eine Glockenkurve ist. Rund 95&nbsp;% der Fläche liegen zwischen Mitte minus 2 SD und Mitte plus 2 SD. Kapitel&nbsp;3.
+
+Im Glossar: [Standardabweichung ↗](https://hannesdiemerling.github.io/Frequent-Reformation/glossar/#standardabweichung){target="_blank" rel="noopener"}.
 :::
 
 ::: {.callout-note title="Begriff: Wahrscheinlichkeit, zwei Lesarten"}
 Frequentistisch: Anteil, der sich bei sehr vielen Wiederholungen einpendelt. Bayesianisch: wie sicher du dir bist, mit allem, was du gerade weißt. Kapitel&nbsp;1.
+
+Im Glossar: [Wahrscheinlichkeit ↗](https://hannesdiemerling.github.io/Frequent-Reformation/glossar/#wahrscheinlichkeit){target="_blank" rel="noopener"}.
 :::
 
 ::: {.callout-note title="Begriff: Wahrscheinlichkeitsdichte"}
 Die Höhe einer Kurve über einer Größe mit unendlich vielen möglichen Werten, kurz Dichte. Wahrscheinlichkeiten sind Flächen unter der Kurve, die ganze Fläche ist 100&nbsp;%. Wo die Kurve hoch ist, liegen die plausiblen Werte. Bei einer Kurve meint $P(\theta)$ diese Höhe. Kapitel&nbsp;3.
+
+Im Glossar: [Wahrscheinlichkeitsdichte ↗](https://hannesdiemerling.github.io/Frequent-Reformation/glossar/#wahrscheinlichkeitsdichte){target="_blank" rel="noopener"}.
 :::
 
 ::: {.callout-note title="Begriff: Wahrscheinlichkeitsverteilung"}
 Eine Verteilung sagt für jeden möglichen Wert, wie plausibel er ist. Als Kurve gezeichnet: Wo die Kurve hoch ist, liegen plausible Werte. Wo sie flach am Boden liegt, liegen unplausible. Kapitel&nbsp;1.
+
+Im Glossar: [Wahrscheinlichkeitsverteilung ↗](https://hannesdiemerling.github.io/Frequent-Reformation/glossar/#wahrscheinlichkeitsverteilung){target="_blank" rel="noopener"}.
 :::
 
 ::: {.callout-note title="Begriff: Wissens-Unsicherheit und Zufalls-Schwankung"}
 Wissens-Unsicherheit (epistemisch): Du kennst den Durchschnitt nicht genau. Mehr Daten machen sie kleiner. Zufalls-Schwankung (aleatorisch): Einzelne Fälle weichen vom Durchschnitt ab. Sie bleibt, egal wie viele Daten du sammelst. Kapitel&nbsp;6.
+
+Im Glossar: [Wissens-Unsicherheit ↗](https://hannesdiemerling.github.io/Frequent-Reformation/glossar/#wissens-unsicherheit){target="_blank" rel="noopener"}, [Zufalls-Schwankung ↗](https://hannesdiemerling.github.io/Frequent-Reformation/glossar/#zufalls-schwankung){target="_blank" rel="noopener"}.
 :::
 
 ## Mehr Begriffe
