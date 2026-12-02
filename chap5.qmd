@@ -27,16 +27,15 @@ Der Posterior $P(\theta \mid D)$ sagt, wie plausibel jeder Wert von $\theta$ ist
 
 Für jeden Wert von $\theta$ werden zwei Zahlen multipliziert: **Wie plausibel war der Wert vorher** (Prior)? **Wie gut passen die Daten zu ihm** (Likelihood)? Nur Werte, die bei beidem gut abschneiden, sind nachher plausibel.
 
-Vier Werte zum Nachrechnen, mit dem Prior aus Kapitel 3 und der relativen Likelihood aus Kapitel 4:
+Drei Werte zum Nachrechnen, mit dem Prior aus Kapitel 3 und der relativen Likelihood aus Kapitel 4:
 
 | Wert von $\theta$ | Höhe des Priors | Relative Likelihood | Produkt |
 |---|---|---|---|
 | 4 Minuten | 0,027 | 0,135 | 0,004 |
 | 6 Minuten | 0,121 | 1,000 | 0,121 |
-| 6,4 Minuten | 0,145 | 0,923 | 0,134 |
 | 8 Minuten | 0,199 | 0,135 | 0,027 |
 
-Die 8 hat den höchsten Prior, passt aber schlecht zu den Daten. Die 6 passt am besten zu den Daten, war vorher aber weniger plausibel. **Das größte Produkt liegt dazwischen.**
+Die 8 hat den höchsten Prior, passt aber schlecht zu den Daten. Die 6 passt am besten zu den Daten, war vorher aber weniger plausibel. **Nachher zählt beides zusammen.** Wo das größte Produkt genau liegt, findest du in der Aufgabe heraus.
 
 Die Evidenz $P(D)$ im Nenner ändert an der Form nichts. Sie teilt alle Produkte durch dieselbe Zahl, damit die Fläche unter der Kurve wieder 100 % ergibt.
 
@@ -47,7 +46,7 @@ Aus dem Posterior kannst du direkt ablesen, in welchem Bereich $\theta$ wahrsche
 ::: {.callout-note title="Begriff: 95-%-Glaubwürdigkeitsintervall"}
 Der Bereich, in dem $\theta$ **mit 95 % Wahrscheinlichkeit liegt**, wenn Modell und Prior stimmen. Unter der Posterior-Kurve liegen dort 95 % der Fläche. Das ist die Aussage, die viele fälschlich dem Konfidenzintervall zuschreiben (Kapitel 1).
 
-Auf Englisch heißt es „credible interval“. Die App schneidet dafür an beiden Rändern je 2,5 % der Fläche ab. Im Hub und in vielen Programmen begegnet dir auch das HDI (Highest Density Interval): der schmalste Bereich, der 95 % der Fläche enthält. Bei einer symmetrischen Kurve mit einem Gipfel wie hier ist das derselbe Bereich.
+Auf Englisch heißt es „credible interval“. Die App schneidet dafür an beiden Rändern je 2,5 % der Fläche ab. Auf den Methodenseiten von Beyond p-values und in vielen Statistikprogrammen begegnet dir auch das HDI (Highest Density Interval): der schmalste Bereich, der 95 % der Fläche enthält. Bei einer symmetrischen Kurve mit einem Gipfel wie hier ist das derselbe Bereich.
 :::
 
 ## Beispiel SmartRail: Versprechen trifft Messung
@@ -57,7 +56,7 @@ Du bringst mit, was du in den letzten beiden Kapiteln gebaut hast:
 - **Prior** aus Kapitel 3: Mitte 8 Minuten, SD 2. Das ist das Versprechen des Herstellers, mit deiner Skepsis.
 - **Daten** aus Kapitel 4: fünf Fahrten mit 3, 7, 5, 9 und 6 Minuten. Die Likelihood hat ihre Spitze beim Mittelwert 6.
 
-Fünf Fahrten legen den Durchschnitt nicht genau fest. Einzelne Fahrten streuen mit einer SD von 2,2 Minuten. Der Mittelwert aus fünf Fahrten ist genauer: 2,2 geteilt durch die Wurzel aus 5 ergibt 1 Minute.
+Fünf Fahrten legen den Durchschnitt nicht genau fest. Einzelne Fahrten streuen mit einer SD von 2,2 Minuten. Der Mittelwert aus fünf Fahrten ist genauer: 2,2 geteilt durch die Wurzel aus 5 ergibt rund 1 Minute.
 
 Diese 1 Minute ist die SD der Likelihood, wenn man sie als Kurve über $\theta$ zeichnet. **Die Daten sind also doppelt so genau wie dein Prior** (SD 1 statt SD 2).
 
@@ -303,6 +302,8 @@ app = App(app_ui, server)
 Der Posterior ist außerdem **schmaler als beide Zutaten** (SD 0,9 statt 2 und 1). Zwei Quellen zusammen wissen mehr als jede allein.
 
 **Unsicherer Prior:** Bei SD 10 liegt der Posterior fast genau auf der Likelihood. Ein Prior, der sich auf nichts festlegt, überlässt den Daten das Wort.
+Zum Nachrechnen mit der Tabelle aus der Theorie: Bei 6,4 ist der Prior 0,145 hoch, die relative Likelihood 0,923. Das Produkt 0,134 ist größer als bei 6 (0,121) und bei 8 (0,027).
+
 
 **Sicherer Prior:** Bei SD 1 sind Prior und Daten gleich genau. Der Posterior landet genau in der Mitte, bei 7,0.
 
