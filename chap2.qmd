@@ -9,7 +9,7 @@ format: html
 
 ## Worum es geht
 
-In Kapitel 1 wurde die Kurve mit jeder beobachteten Fahrt schmaler. Dein Wissen hat sich also mit den Daten verändert. Die Regel dahinter heißt **Bayes-Theorem**.
+In Kapitel 1 wurde die Kurve mit mehr beobachteten Fahrten schmaler. Dein Wissen hat sich also mit den Daten verändert. Die Regel dahinter heißt **Bayes-Theorem**.
 
 Um sie zu üben, wechseln wir kurz die Frage. Statt um die Pünktlichkeitsquote geht es um eine einfache Ja-Nein-Frage: **Ein Alarm geht los. Ist wirklich etwas kaputt?** Danach kannst du die vier Bausteine des Bayes-Theorems benennen und erklären, was ein Alarm wirklich aussagt.
 
@@ -60,7 +60,7 @@ Die App rechnet das Bayes-Theorem für dich. Der Balken „Vor dem Alarm“ zeig
 2. **Vergleichen.** Die Regler stehen auf 3 %, 95 % und 8 %. Was zeigt der Balken „Nach dem Alarm“? Wie weit lagst du daneben?
 3. **Fehlalarme senken.** Verkleinere die Fehlalarmrate Schritt für Schritt. Ab welchem Wert ist bei einem Alarm in mehr als der Hälfte der Fälle wirklich etwas kaputt?
 4. **Häufige Störungen.** Stelle die Fehlalarmrate zurück auf 8 % und die Tage mit Störung auf 50 %. Wie wahrscheinlich ist die Störung jetzt?
-5. **Erklären.** Das Modul erkennt 95 % aller Störungen. Warum ist ein Alarm trotzdem meistens falsch?
+5. **Erklären.** Das Modul erkennt 95 % aller Störungen. Erkläre, warum dein Ergebnis aus Schritt 2 trotzdem so ausfällt.
 
 ::: {.ws-loading}
 Die App wird geladen. Beim ersten Aufruf kann das bis zu einer Minute dauern.
@@ -270,12 +270,12 @@ $\theta$ ist der griechische Buchstabe **Theta**. Er steht für das, was du nich
 Im Diagnose-Beispiel ist $\theta$ die Frage „Störung, ja oder nein?“, und $D$ ist der Alarm.
 :::
 
-| Baustein | Mit Buchstaben | Im Diagnose-Beispiel |
-|---|---|---|
-| Prior | $P(\theta)$ | $P(\text{Störung})$ = 3 % |
-| Likelihood | $P(D \mid \theta)$ | $P(\text{Alarm} \mid \text{Störung})$ = 95 % |
-| Evidenz | $P(D)$ | $P(\text{Alarm})$ = 10,6 % |
-| Posterior | $P(\theta \mid D)$ | $P(\text{Störung} \mid \text{Alarm})$ = 26,9 % |
+| Baustein | Mit Buchstaben | Im Diagnose-Beispiel | Wert |
+|---|---|---|---|
+| Prior | $P(\theta)$ | $P(\text{Störung})$ | 3 % |
+| Likelihood | $P(D \mid \theta)$ | $P(\text{Alarm} \mid \text{Störung})$ | 95 % |
+| Evidenz | $P(D)$ | $P(\text{Alarm})$ | 10,6 % |
+| Posterior | $P(\theta \mid D)$ | $P(\text{Störung} \mid \text{Alarm})$ | 26,9 % |
 
 In diesem Kapitel hatte $\theta$ nur **zwei mögliche Werte**: Störung oder keine Störung. Deshalb reichten zwei Balken. Ab Kapitel 3 ist $\theta$ eine Zahl mit vielen möglichen Werten. Aus den Balken wird dann eine Kurve. Die Formel bleibt dieselbe.
 
@@ -297,7 +297,7 @@ $P(\text{Alarm} \mid \text{Störung})$ = 95 %: Wenn eine Störung da ist, kommt 
 **Frage 3.** Rechne mit 10.000 Tagen: Störungen gibt es an 10 % der Tage, die Erkennungsrate ist 90 %, die Fehlalarmrate 10 %. Wie wahrscheinlich ist eine Störung bei Alarm? Prüfe dein Ergebnis mit der App.
 
 ::: {.callout-note collapse="true" title="Lösung"}
-1.000 Tage mit Störung, davon 900 erkannt. 9.000 Tage ohne Störung, davon 900 mit Fehlalarm. Zusammen 1.800 Alarme, 900 davon echt: **50 %**. Die App zeigt mit den Reglern 10, 90 und 10 dasselbe.
+1.000 Tage mit Störung, davon 900 erkannt. 9.000 Tage ohne Störung, davon 900 mit Fehlalarm. Zusammen 1.800 Alarme, 900 davon echt: **50 %**. Die App zeigt mit den Reglern 10, 90 und 10 dasselbe.
 :::
 
 **Sag es weiter.** Erkläre jemandem in zwei Sätzen, was das Bayes-Theorem tut und warum ein Alarm allein wenig sagen kann. Vergleiche danach mit dem Merksatz.
