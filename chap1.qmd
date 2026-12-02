@@ -259,7 +259,11 @@ def server(input, output, session):
 
         ax.set_xlim(-1, 1)
         ax.set_ylim(0, 100)
-        ax.set_xticks([])
+        # Die Zahl der Fahrten steht unter dem Balken. Diese Zeile gibt dem Plot
+        # dieselbe Höhe unter der Achse wie dem Kurven-Plot daneben (Ticks plus
+        # Achsentitel), so liegen beide x-Achsen auf einer Linie.
+        ax.set_xticks([0])
+        ax.set_xticklabels([f"{de_ganz(n)} Fahrt" if n == 1 else f"{de_ganz(n)} Fahrten"])
         ax.set_yticks([0, 25, 50, 75, 100])
         ax.set_xlabel("Alle bisherigen Fahrten")
         ax.set_ylabel("Pünktliche Fahrten (%)")
