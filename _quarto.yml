@@ -26,29 +26,35 @@ website:
         href: https://hannesdiemerling.github.io/Frequent-Reformation/workshops/
   sidebar:
     style: "docked"
+    # Zwischen Nummer, Punkt und Titel stehen geschützte Leerzeichen (U+00A0),
+    # damit die Nummer nie allein am Zeilenende steht. In „Wahrscheinlichkeitsbegriffe“
+    # steht ein weiches Trennzeichen (U+00AD), sonst ragt der fette Eintrag über die Leiste.
     contents:
       - text: "Start"
         href: index.qmd
-      - text: "1 · Wahrscheinlichkeitsbegriffe"
+      - text: "1 · Wahrscheinlichkeits­begriffe"
         href: chap1.qmd
-      - text: "2 · Das Bayes-Theorem"
+      - text: "2 · Das Bayes-Theorem"
         href: chap2.qmd
-      - text: "3 · Der Prior"
+      - text: "3 · Der Prior"
         href: chap3.qmd
-      - text: "4 · Die Likelihood"
+      - text: "4 · Die Likelihood"
         href: chap4.qmd
-      - text: "5 · Der Posterior"
+      - text: "5 · Der Posterior"
         href: chap5.qmd
-      - text: "6 · Vorhersagen"
+      - text: "6 · Vorhersagen"
         href: chap6.qmd
-      - text: "7 · Numerische Berechnung (MCMC)"
+      - text: "7 · Numerische Berechnung (MCMC)"
         href: chap7.qmd
       - text: "Begriffe und Formeln"
         href: begriffe.qmd
   page-footer:
+    # Drei feste Zeilen. Jeder Trennpunkt ist mit &nbsp; an beide Nachbarn gebunden,
+    # so hängt er in keiner Breite allein am Zeilenende oder -anfang.
     center: |
-      Beyond p-values · in Trägerschaft der HMU Health and Medical University Erfurt · gefördert durch die VolkswagenStiftung<br>
-      [Impressum](https://hannesdiemerling.github.io/Frequent-Reformation/rechtliches/impressum/) · [Datenschutz](https://hannesdiemerling.github.io/Frequent-Reformation/rechtliches/datenschutz/) · Texte [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/deed.de), Code MIT
+      [Beyond p-values]{.ws-nobr}&nbsp;·&nbsp;in Trägerschaft der HMU Health and Medical University Erfurt<br>
+      gefördert durch die VolkswagenStiftung<br>
+      [Impressum](https://hannesdiemerling.github.io/Frequent-Reformation/rechtliches/impressum/)&nbsp;·&nbsp;[Datenschutz](https://hannesdiemerling.github.io/Frequent-Reformation/rechtliches/datenschutz/)&nbsp;·&nbsp;Texte [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/deed.de), Code MIT
 
 execute:
   enabled: false
