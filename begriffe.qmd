@@ -132,7 +132,7 @@ Wissens-Unsicherheit (epistemisch): Du kennst den Durchschnitt nicht genau. Mehr
 
 ## Mehr Begriffe
 
-Begriffe aus den anderen Workshops, etwa p-Wert, Effektgröße oder Bayes-Faktor, erklärt das [Glossar von [Beyond p-values]{.text-nowrap}](https://hannesdiemerling.github.io/Frequent-Reformation/glossar/).
+Weitere Begriffe, etwa p-Wert und Effektgröße aus den anderen Workshops, erklärt das [Glossar von [Beyond p-values]{.text-nowrap}](https://hannesdiemerling.github.io/Frequent-Reformation/glossar/). Dort steht auch der [Bayes-Faktor](https://hannesdiemerling.github.io/Frequent-Reformation/glossar/#bayes-faktor), der in keinem der drei Workshops vorkommt. Wie er in einer bayesianischen Auswertung genutzt wird, zeigt die Seite [Bayesianische Datenanalyse](https://hannesdiemerling.github.io/Frequent-Reformation/methoden/bayesian/).
 
 <nav class="workshop-nav" aria-label="Kapitelnavigation">
   <a class="wnav-prev" href="index.html"><span class="wnav-dir">Zurück</span><span class="wnav-sub">Start</span></a>
