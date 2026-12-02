@@ -82,7 +82,7 @@ Deine Rückmeldung hilft, diesen Workshop zu verbessern. Bei Fragen oder Anregun
 
 ::: {.ws-more}
 - [Workshop&nbsp;01&nbsp;·&nbsp;Beyond Significance](https://hannesdiemerling.github.io/Beyond_Significance/) Effekte verstehen statt p-Werte ablesen
-- [Workshop&nbsp;02&nbsp;·&nbsp;Repräsentativität & Stichprobengröße](https://hannesdiemerling.github.io/True_Reliability/) Wie verlässlich verallgemeinert deine Studie?
+- [Workshop&nbsp;02&nbsp;·&nbsp;Reprä&shy;sen&shy;ta&shy;ti&shy;vi&shy;tät & Stichprobengröße](https://hannesdiemerling.github.io/True_Reliability/) Wie verlässlich verallgemeinert deine Studie?
 - [[Beyond p-values]{.text-nowrap}](https://hannesdiemerling.github.io/Frequent-Reformation/) Alle Workshops, Methoden und Ressourcen im Überblick.
 :::
 
