@@ -69,7 +69,7 @@ In der App stellst du die Mitte und die SD des Priors ein. Die eingefärbte Flä
 2. **Das Versprechen eintragen.** Stelle die Mitte auf 8 Minuten, die SD bleibt bei 10. Wie viel Fläche liegt jetzt links von 0? Passt das zu deiner Einschätzung „so gut wie ausgeschlossen“?
 3. **Festlegen.** Verkleinere die SD Schritt für Schritt. Ab welcher SD liegt weniger als 1 % der Fläche links von 0?
 4. **Der Prior des Workshops.** Stelle die SD auf 2. Zwischen welchen Werten liegen 95 % der Fläche?
-5. **Zu sicher?** Stelle die SD auf 1. Was würdest du mit diesem Prior behaupten, bevor es eine einzige Messung gibt?
+5. **Zu sicher?** Die App geht nur bis SD 2 hinunter. Stell dir einen Prior mit Mitte 8 und SD 1 vor. Zwischen welchen Werten lägen 95 % der Fläche? Nimm dein Ergebnis aus Schritt 4 zu Hilfe. Was würdest du mit diesem Prior behaupten, bevor es eine einzige Messung gibt?
 
 ::: {.ws-loading}
 Die App wird geladen. Beim ersten Aufruf kann das bis zu einer Minute dauern.
@@ -194,7 +194,11 @@ def legende_breit(fig, ax, breite_px):
     return fig.legend(griffe, namen, loc="outside lower center", ncols=spalten)
 
 X = np.linspace(-30, 35, 651)
-Y_MAX = 0.42     # höchste Kurve des Reglerbereichs: SD 1 ergibt Dichte 0,40
+# Feste Achse für den ganzen Reglerbereich. Der Regler beginnt bei SD 2 (dem Prior
+# des Workshops): Die schmalste Kurve hat dann die Dichte 0,20, die breiteste (SD 10)
+# 0,04, also ein Fünftel davon. Mit SD 1 wären es 0,40 und die Kurve bei SD 10 nur
+# ein Zehntel so hoch, im Plot rund 12 Pixel.
+Y_MAX = 0.21     # höchste Kurve des Reglerbereichs: SD 2 ergibt Dichte 0,20
 
 app_ui = ui.page_fluid(
     ui.tags.style(APP_CSS + HANDY_CSS),
@@ -206,7 +210,7 @@ app_ui = ui.page_fluid(
                 ui.h5("Prior einstellen"),
                 ui.layout_columns(
                     ui.input_slider("mean", "Mitte (Minuten)", -10, 20, 0, step=1),
-                    ui.input_slider("sd", "Unsicherheit (SD)", 1, 10, 10, step=0.5),
+                    ui.input_slider("sd", "Unsicherheit (SD)", 2, 10, 10, step=0.5),
                     col_widths={"sm": (6, 6)},
                 ),
             ),
@@ -237,13 +241,15 @@ def server(input, output, session):
         ax.set_xlim(-30, 35)
         ax.set_ylim(0, Y_MAX)
         ax.set_xticks([-30, -20, -10, 0, 10, 20, 30])
-        ax.set_yticks([0, 0.1, 0.2, 0.3, 0.4])
+        ax.set_yticks([0, 0.1, 0.2])
         ax.xaxis.set_major_formatter(FuncFormatter(lambda v, _: f"{v:.0f}".replace("-", "−")))
         ax.yaxis.set_major_formatter(FuncFormatter(lambda v, _: de(v, 1)))
         ax.set_xlabel("Einsparung θ (Minuten)")
         ax.set_ylabel("Dichte")
-        titel(fig, "Dein Prior: Was glaubst du vor den Daten?")
-        legende_breit(fig, ax, session.clientdata.output_width("prior_plot"))
+        # Bei breitem Plot passt der Titel in eine Zeile. Das gibt der Achse mehr Höhe.
+        breite_px = session.clientdata.output_width("prior_plot") or 0
+        titel(fig, "Dein Prior: Was glaubst du vor den Daten?", breite=60 if breite_px >= 500 else 26)
+        legende_breit(fig, ax, breite_px)
         return fig
 
     @render.ui
@@ -275,7 +281,7 @@ app = App(app_ui, server)
 | 8 | 10 | 21,2 % | −11,6 bis 27,6 Minuten |
 | 8 | 3 | 0,4 % | 2,1 bis 13,9 Minuten |
 | 8 | 2 | 0,0 % | 4,1 bis 11,9 Minuten |
-| 8 | 1 | 0,0 % | 6,0 bis 10,0 Minuten |
+| 8 | 1 (nur gerechnet) | 0,0 % | 6,0 bis 10,0 Minuten |
 
 **Startwerte:** Die Kurve liegt genau mittig über der Null. Verschlechterung und Verbesserung sind gleich plausibel, je 50 %. Die Kurve ist außerdem sehr flach: Du legst dich auf nichts fest.
 
@@ -285,7 +291,7 @@ app = App(app_ui, server)
 
 **SD 2** ist der Prior aus dem Beispiel: 95 % der Fläche liegen zwischen 4,1 und 11,9 Minuten.
 
-**SD 1** wäre sehr selbstsicher. Du würdest behaupten, die Einsparung liege fast sicher zwischen 6 und 10 Minuten, obwohl noch kein Zug gefahren ist. Was ein so enger Prior anrichtet, siehst du in Kapitel 5.
+**SD 1** wäre sehr selbstsicher. Bei halber SD ist auch der Bereich halb so breit: Statt 3,9 Minuten nach jeder Seite sind es nur noch knapp 2, also 6,0 bis 10,0 Minuten. Du würdest behaupten, die Einsparung liege fast sicher zwischen 6 und 10 Minuten, obwohl noch kein Zug gefahren ist. Was ein so enger Prior anrichtet, siehst du in Kapitel 5.
 :::
 
 ## Prüfe dich
