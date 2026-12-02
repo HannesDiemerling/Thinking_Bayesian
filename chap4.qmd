@@ -310,25 +310,48 @@ Würdest du die Balkenhöhe für jedes $\theta$ nebeneinander auftragen, bekäms
 ## Prüfe dich
 
 ::: {.ws-pruefe}
-**Frage 1.** Ist die Likelihood die Wahrscheinlichkeit, dass eine Annahme stimmt?
+::: {.ws-frage}
+**Frage 1.** Bei der Annahme $\theta = 8$ zeigt die App die relative Likelihood 0,135. Was sagt diese Zahl?
 
-::: {.callout-note collapse="true" title="Lösung"}
-Nein. Sie sagt, wie gut die Daten zu der Annahme passen, also $P(D \mid \theta)$. Die Wahrscheinlichkeit der Annahme nach den Daten ist $P(\theta \mid D)$, der Posterior. Dafür brauchst du zusätzlich den Prior.
+- [ ] Die durchschnittliche Einsparung beträgt mit 13,5&nbsp;% Wahrscheinlichkeit 8&nbsp;Minuten.
+  - Das denken viele. Der Haken: Die Likelihood ist keine Wahrscheinlichkeit für $\theta$. Sie sagt, wie gut die festen Daten zu einem angenommenen Wert passen. Wie wahrscheinlich der Wert ist, sagt erst der Posterior.
+- [x] Die fünf Messwerte passen zur Annahme 8 nur 0,135-mal so gut wie zur besten Annahme 6.
+  - Genau. Die Likelihood $P(D \mid \theta)$ misst die Passung, und die App zeigt sie relativ zum besten Wert. Ob 8 als Einsparung plausibel ist, hängt zusätzlich vom Prior ab.
+- [ ] Rund 13,5&nbsp;% der einzelnen Fahrten sparen ungefähr 8&nbsp;Minuten Verspätung ein.
+  - Naheliegend, weil die erste Grafik einzelne Fahrten zeigt. Die Zahl beschreibt aber keine Fahrten. Sie sagt, wie gut alle fünf Messwerte zusammen zur Annahme 8 passen.
+- [ ] Die Annahme 8 ist damit widerlegt, weil die Likelihood unter der Hälfte liegt.
+  - Fast. Die 8 passt deutlich schlechter als die 6, aber eine feste Grenze, ab der eine Annahme ausscheidet, gibt es nicht. Zusammen mit dem Prior kann die 8 noch plausibel sein.
 :::
 
+::: {.ws-frage}
 **Frage 2.** Bei der Likelihood probierst du viele Werte durch. Was bleibt dabei fest, und was änderst du?
 
-::: {.callout-note collapse="true" title="Lösung"}
-Fest bleiben die Daten: die fünf Messwerte. Du änderst die Annahme über $\theta$ und fragst jedes Mal, wie gut die festen Daten dazu passen.
+- [x] Die fünf Messwerte bleiben fest. Du änderst die Annahme über die Einsparung.
+  - Genau. Fest bleiben die Daten: 3, 7, 5, 9 und 6&nbsp;Minuten. Du änderst die Annahme über $\theta$ und fragst jedes Mal, wie gut die festen Daten dazu passen. In der App wandert deshalb die Kurve, die Punkte bleiben stehen.
+- [ ] Die Annahme über die Einsparung bleibt fest. Du änderst die Messwerte.
+  - Das ist die umgekehrte Richtung. So fragt man, welche Daten zu erwarten wären. Bei der Likelihood stehen die Daten aber fest, sie sind ja schon gemessen.
+- [ ] Messwerte und Annahme bleiben fest. Du änderst die Streuung der Fahrten.
+  - Naheliegend, weil die Kurve eine Breite hat. Die Streuung ist in diesem Kapitel aber fest (rund 2,2&nbsp;Minuten). Verschoben wird die Annahme $\theta$.
 :::
 
-**Frage 3.** Stell dir vor, du hättest 50 statt 5 Testfahrten, wieder mit Mittelwert 6. Wäre die Annahme $\theta = 8$ dann besser oder schlechter mit den Daten vereinbar als jetzt?
+::: {.ws-frage}
+**Frage 3.** Stell dir vor, du hättest 50 statt 5 Testfahrten, wieder mit Mittelwert 6 und derselben Streuung. Wie gut passt die Annahme $\theta = 8$ dann zu den Daten?
 
-::: {.callout-note collapse="true" title="Lösung"}
-Deutlich schlechter. Jede weitere Fahrt liefert einen weiteren Faktor im Produkt. Bei 50&nbsp;Fahrten, die um 6 streuen, passt die 8 fast gar nicht mehr. Mehr Daten machen die Likelihood wählerischer: Nur noch Werte nah am Mittelwert passen gut.
+- [ ] Genauso gut wie jetzt, denn der Mittelwert der Daten ist ja gleich geblieben.
+  - Naheliegend, denn die Spitze bleibt bei 6. Jede weitere Fahrt liefert aber einen weiteren Faktor im Produkt, und das verändert, wie schnell die Likelihood neben der Spitze fällt.
+- [x] Schlechter als jetzt, denn nur noch Werte nah am Mittelwert passen gut.
+  - Genau. Jede weitere Fahrt liefert einen weiteren Faktor im Produkt. Bei 50&nbsp;Fahrten, die um 6 streuen, passt die 8 fast gar nicht mehr: Statt 0,135 wäre ihre relative Likelihood kleiner als 0,000001. Mehr Daten machen die Likelihood wählerischer.
+- [ ] Besser als jetzt, denn mit mehr Daten wird die Likelihood breiter.
+  - Das denken viele, weil mehr Daten nach „mehr möglich“ klingen. Es ist umgekehrt: Mit mehr Daten wird die Likelihood schmaler, und Werte neben dem Mittelwert passen schlechter.
 :::
 
-**Sag es weiter.** Erkläre jemandem in zwei Sätzen, was die Likelihood misst und was sie nicht misst. Vergleiche danach mit dem Merksatz.
+::: {.ws-offen}
+**Sag es weiter.** Erkläre jemandem in zwei Sätzen, was die Likelihood misst und was sie nicht misst. Vergleiche danach mit der Musterantwort.
+
+::: {.callout-note collapse="true" title="Musterantwort"}
+Die Likelihood hält die gemessenen Daten fest und prüft für jeden denkbaren Wert, wie gut die Daten dazu passen, bei SmartRail am besten zum Mittelwert 6. Wie wahrscheinlich ein Wert wirklich ist, sagt sie nicht, denn dafür muss noch das Vorwissen dazukommen.
+:::
+:::
 :::
 
 ::: {.callout-tip title="Merksatz"}

@@ -348,25 +348,48 @@ Ehrlicherweise: Auch frequentistisch lässt sich Unsicherheit angeben, mit einem
 ## Prüfe dich
 
 ::: {.ws-pruefe}
-**Frage 1.** Die Wetter-App meldet: „Regenwahrscheinlichkeit morgen 30&nbsp;%.“ Erkläre den Satz einmal frequentistisch und einmal bayesianisch.
+::: {.ws-frage}
+**Frage 1.** Die Wetter-App meldet: „Regenwahrscheinlichkeit morgen 30&nbsp;%.“ Welcher Satz liest diese Angabe bayesianisch?
 
-::: {.callout-note collapse="true" title="Lösung"}
-Frequentistisch: An 30 von 100 Tagen mit genau dieser Wetterlage regnet es. Bayesianisch: Mit allem, was man heute weiß, ist man sich zu 30&nbsp;% sicher, dass es morgen regnet. Die zweite Aussage gilt für den einen Tag morgen.
+- [ ] „An 30 von 100 Tagen mit genau dieser Wetterlage regnet es.“
+  - Naheliegend, aber das ist die frequentistische Lesart: ein Anteil bei sehr vielen gleichen Tagen. Über den einen Tag morgen sagt sie streng genommen nichts.
+- [ ] „Morgen regnet es 30&nbsp;% der Zeit, also gut 7&nbsp;Stunden lang.“
+  - Das denken viele bei Wetterberichten. Die 30&nbsp;% sagen aber nicht, wie lange es regnet. Sie sagen, wie wahrscheinlich Regen überhaupt ist.
+- [x] „Mit dem heutigen Wissen ist man sich zu 30&nbsp;% sicher, dass es morgen regnet.“
+  - Genau. Bayesianisch ist Wahrscheinlichkeit ein Maß dafür, wie sicher man sich mit dem heutigen Wissen ist. Diese Aussage gilt für den einen Tag morgen. Frequentistisch hieße es: An 30 von 100 Tagen mit dieser Wetterlage regnet es.
 :::
 
+::: {.ws-frage}
 **Frage 2.** Zwei Teams melden beide „80&nbsp;% pünktlich“. Team A hat 5&nbsp;Fahrten beobachtet, Team B 500. Worin unterscheidet sich ihr Wissen?
 
-::: {.callout-note collapse="true" title="Lösung"}
-Der Balken wäre bei beiden gleich hoch. Die Kurve von Team A wäre sehr breit, die von Team B schmal. Team B weiß viel genauer, wo die wahre Quote liegt. Diese Information steckt in der Breite der Kurve, nicht in der einen Zahl.
+- [ ] Gar nicht. Beide haben 80&nbsp;% gemessen, also wissen beide gleich viel.
+  - Naheliegend, denn der Balken wäre bei beiden gleich hoch. Die eine Zahl verschweigt aber, wie viele Fahrten dahinterstehen.
+- [x] Team B hat die schmalere Kurve und weiß genauer, wo die Quote liegt.
+  - Genau. Bei Team A reicht der plausible Bereich etwa von 36&nbsp;% bis 96&nbsp;%, bei Team B nur von 76&nbsp;% bis 83&nbsp;%. Diese Information steckt in der Breite der Kurve, nicht in der einen Zahl.
+- [ ] Team B kennt die wahre Quote jetzt genau. Sie liegt sicher bei 80&nbsp;%.
+  - Fast. Team B weiß viel mehr als Team A, aber nicht alles. Auch nach 500&nbsp;Fahrten bleibt die Kurve ein Stück breit, und mehrere Quoten um 80&nbsp;% sind noch plausibel.
+- [ ] Die Spitze der Kurve liegt bei Team B näher an der wahren Quote.
+  - Das klingt plausibel. Ohne Vorwissen liegt die Spitze aber genau auf der beobachteten Quote, bei beiden Teams also bei 80&nbsp;%. Verschieden ist die Breite.
 :::
 
-**Frage 3.** Jemand sagt: „Mein 95-%-Konfidenzintervall reicht von 70&nbsp;% bis 90&nbsp;%. Also liegt die wahre Quote mit 95&nbsp;% Wahrscheinlichkeit dazwischen.“ Was stimmt daran nicht?
+::: {.ws-frage}
+**Frage 3.** Jemand sagt: „Mein 95-%-Konfidenzintervall reicht von 70&nbsp;% bis 90&nbsp;%. Also liegt die wahre Quote mit 95&nbsp;% Wahrscheinlichkeit dazwischen.“ Was antwortest du?
 
-::: {.callout-note collapse="true" title="Lösung"}
-Das Konfidenzintervall ist frequentistisch gemeint. Die 95&nbsp;% beschreiben das Verfahren: In 95 von 100 Wiederholungen enthält ein so berechnetes Intervall den wahren Wert. Eine Wahrscheinlichkeit für dieses eine Intervall ist eine bayesianische Aussage. Wie du sie bekommst, zeigt Kapitel&nbsp;5.
+- [ ] „Das passt. Genau so ist ein 95-%-Konfidenzintervall gemeint.“
+  - Das denken viele, und so wird es oft gelesen. Das Konfidenzintervall ist aber frequentistisch gemeint. Eine Wahrscheinlichkeit für das eine Intervall gibt es dort nicht.
+- [ ] „Das passt erst bei sehr vielen Fahrten. Bei wenigen ist es zu ungenau.“
+  - Naheliegend, aber auch mit sehr vielen Fahrten bleibt die Lesart dieselbe. Die 95&nbsp;% beschreiben dann immer noch das Verfahren, nicht das eine Intervall.
+- [x] „Die 95&nbsp;% beschreiben das Verfahren, nicht dieses eine Intervall.“
+  - Genau. In 95 von 100 Wiederholungen enthält ein so berechnetes Intervall den wahren Wert. Eine Wahrscheinlichkeit für dieses eine Intervall ist eine bayesianische Aussage. Wie du sie bekommst, zeigt Kapitel&nbsp;5.
 :::
 
-**Sag es weiter.** Erkläre jemandem in zwei Sätzen den Unterschied zwischen den beiden Lesarten von Wahrscheinlichkeit. Vergleiche danach mit dem Merksatz.
+::: {.ws-offen}
+**Sag es weiter.** Erkläre jemandem in zwei Sätzen den Unterschied zwischen den beiden Lesarten von Wahrscheinlichkeit. Vergleiche danach mit der Musterantwort.
+
+::: {.callout-note collapse="true" title="Musterantwort"}
+Frequentistisch ist Wahrscheinlichkeit ein Anteil: Wie oft passiert etwas, wenn man es sehr oft wiederholt? Bayesianisch beschreibt sie, wie sicher ich mir mit meinem Wissen bin, und damit kann ich auch über einen einzelnen Fall reden, etwa über meinen Zug heute.
+:::
+:::
 :::
 
 ::: {.callout-tip title="Merksatz"}

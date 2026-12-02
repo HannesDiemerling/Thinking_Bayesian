@@ -310,25 +310,50 @@ app = App(app_ui, server)
 ## Prüfe dich
 
 ::: {.ws-pruefe}
+::: {.ws-frage}
 **Frage 1.** In Kapitel&nbsp;5 ließ sich der Posterior exakt ausrechnen. Wozu braucht man dann MCMC?
 
-::: {.callout-note collapse="true" title="Lösung"}
-Für Modelle, bei denen es keine Formel gibt. Das ist bei den meisten echten Modellen mit mehreren Parametern so. Die Evidenz im Nenner lässt sich dort nicht ausrechnen. MCMC kommt ohne sie aus, weil es nur Höhen miteinander vergleicht.
+- [ ] Um den Posterior aus Kapitel&nbsp;5 noch genauer zu bestimmen, als die Formel es kann.
+  - Naheliegend, aber die Formel ist exakt. Genauer geht es nicht. Bei SmartRail dient der exakte Posterior nur als Prüfstein: Findet der Spaziergang die richtige Kurve?
+- [ ] Um zusätzliche Fahrten zu erzeugen, wenn es zu wenige echte Messungen gibt.
+  - Das denken viele, weil MCMC „Stichproben“ zieht. Gezogen werden aber Werte von $\theta$ aus dem Posterior, keine neuen Fahrten. Die Daten bleiben die fünf echten Messungen.
+- [x] Für Modelle, bei denen es keine Formel gibt: Dort lässt sich die Evidenz nicht ausrechnen.
+  - Genau. Das ist bei den meisten echten Modellen mit mehreren Parametern so. MCMC kommt ohne die Evidenz im Nenner aus, weil es nur Höhen miteinander vergleicht.
+- [ ] Um ohne Prior auszukommen: Mit MCMC braucht man kein Vorwissen mehr.
+  - Fast. MCMC kommt ohne die Evidenz aus, nicht ohne den Prior. Die Höhe des Hügels ist Prior mal Likelihood, das Vorwissen geht also weiter ein.
 :::
 
-**Frage 2.** Jemand sagt: „MCMC sucht den wahrscheinlichsten Wert von $\theta$.“ Was ist daran schief?
+::: {.ws-frage}
+**Frage 2.** Jemand sagt: „MCMC sucht den wahrscheinlichsten Wert von $\theta$.“ Was antwortest du?
 
-::: {.callout-note collapse="true" title="Lösung"}
-MCMC sucht keinen einzelnen Wert. Es sammelt eine Stichprobe aus dem ganzen Posterior. Der Spaziergang geht absichtlich auch bergab, damit weniger plausible Werte im richtigen Verhältnis vorkommen. Nur so erfährst du, wie breit der Posterior ist, also wie unsicher du bist.
+- [ ] „Ja. Der Spaziergang läuft bergauf, bis er den Gipfel bei 6,4 erreicht hat.“
+  - Naheliegend, weil der Spaziergang zu Beginn bergauf läuft. Danach geht er aber absichtlich auch bergab. Würde er nur bergauf gehen, bliebe er am Gipfel stehen und du wüsstest nichts über die Unsicherheit.
+- [ ] „Ja, aber wegen des Zufalls findet es diesen Wert nur ungefähr.“
+  - Fast. Der Zufall ist kein Mangel, er ist gewollt. MCMC sucht gar keinen einzelnen Wert, sondern sammelt Werte aus dem ganzen Posterior.
+- [x] „Nein. Es zieht Stichproben aus dem ganzen Posterior, auch von den Hängen.“
+  - Genau. MCMC sucht keinen einzelnen Wert. Der Spaziergang geht absichtlich auch bergab, damit weniger plausible Werte im richtigen Verhältnis vorkommen. Nur so erfährst du, wie breit der Posterior ist, also wie unsicher du bist.
+- [ ] „Nein. Es sucht nicht den Gipfel, sondern den Mittelwert aller Werte.“
+  - Fast. Den Mittelwert kannst du aus der Stichprobe ausrechnen, aber gesucht wird auch er nicht. MCMC sammelt Werte aus dem ganzen Posterior, und daraus liest du Mitte und Breite ab.
 :::
 
-**Frage 3.** Dein Spaziergang hat 50&nbsp;Schritte gemacht und liefert als Mitte&nbsp;5,2. Was sagst du zu diesem Ergebnis?
+::: {.ws-frage}
+**Frage 3.** Dein Spaziergang hat 50&nbsp;Schritte gemacht und liefert als Mitte&nbsp;5,2. Was machst du mit diesem Ergebnis?
 
-::: {.callout-note collapse="true" title="Lösung"}
-50&nbsp;Schritte sind zu wenig. Das Histogramm ist dann noch stark vom Zufall und vom Startpunkt geprägt. Du lässt den Spaziergang länger laufen und prüfst, ob sich Mitte und Breite beruhigen.
+- [ ] Du übernimmst 5,2 als Ergebnis. Der Spaziergang zieht ja Stichproben aus dem Posterior.
+  - Naheliegend, aber eine kurze Kette ist unzuverlässig. In 50&nbsp;Schritten steckt noch viel vom Anlauf ab 0, und wenige Werte schwanken stark.
+- [ ] Du startest neu, bis ein Lauf eine Mitte nahe bei 6,4 liefert, und nimmst diesen.
+  - Das klingt pragmatisch. In echten Modellen kennst du die richtige Mitte aber nicht. Wer so lange neu startet, bis es passt, bekommt nur das heraus, was er erwartet hat.
+- [x] Du lässt den Spaziergang länger laufen und prüfst, ob sich Mitte und Breite beruhigen.
+  - Genau. 50&nbsp;Schritte sind zu wenig. Das Histogramm ist dann noch stark vom Zufall und vom Startpunkt geprägt. Mit 5.000&nbsp;Schritten lag es in der App eng an der exakten Kurve.
 :::
 
-**Sag es weiter.** Erkläre jemandem in zwei Sätzen, wozu MCMC dient und wie es im Groben arbeitet. Vergleiche danach mit dem Merksatz.
+::: {.ws-offen}
+**Sag es weiter.** Erkläre jemandem in zwei Sätzen, wozu MCMC dient und wie es im Groben arbeitet. Vergleiche danach mit der Musterantwort.
+
+::: {.callout-note collapse="true" title="Musterantwort"}
+MCMC braucht man, wenn sich der Posterior nicht mehr mit einer Formel ausrechnen lässt, wie bei den meisten Modellen mit vielen Parametern. Es macht einen Zufallsspaziergang, der sich dort lange aufhält, wo Prior mal Likelihood hoch ist, und die besuchten Orte ergeben zusammen ein Bild des Posteriors.
+:::
+:::
 :::
 
 ::: {.callout-tip title="Merksatz"}

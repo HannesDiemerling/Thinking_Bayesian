@@ -320,25 +320,48 @@ Der Posterior ist außerdem **schmaler als beide Zutaten** (SD&nbsp;0,9 statt 2 
 ## Prüfe dich
 
 ::: {.ws-pruefe}
-**Frage 1.** Du hast 500 statt 5 Testfahrten, wieder mit Mittelwert 6. Wie wichtig ist der Prior dann noch?
+::: {.ws-frage}
+**Frage 1.** Du hast 500 statt 5 Testfahrten, wieder mit Mittelwert 6 und derselben Streuung. Der Prior bleibt bei Mitte&nbsp;8, SD&nbsp;2. Wo liegt die Mitte des Posteriors dann ungefähr?
 
-::: {.callout-note collapse="true" title="Lösung"}
-Kaum noch. Mit 500&nbsp;Fahrten ist die Likelihood sehr schmal, die Daten sind viel genauer als der Prior. Der Posterior liegt dann praktisch bei 6. Mit vielen Daten kommen Menschen mit verschiedenen Priors fast zum selben Ergebnis.
+- [ ] Bei 6,4 wie bisher. Der Prior behält sein Fünftel des Gewichts, egal wie viele Fahrten es sind.
+  - Naheliegend, weil 6,4 aus diesem Kapitel bekannt ist. Das Gewicht hängt aber an der Genauigkeit, und mit mehr Fahrten werden die Daten genauer. Der Prior verliert dadurch an Gewicht.
+- [ ] Bei 7. Der Posterior liegt immer genau in der Mitte zwischen der Prior-Mitte 8 und den Daten bei 6.
+  - Das denken viele. In der Mitte landet der Posterior aber nur, wenn Prior und Daten gleich genau sind, wie in der App bei Prior-SD&nbsp;1. Mit 500&nbsp;Fahrten sind die Daten weit genauer.
+- [x] Bei etwa 6. Die Daten sind dann viel genauer als der Prior und bekommen fast das ganze Gewicht.
+  - Genau. Mit 500&nbsp;Fahrten ist die Likelihood sehr schmal (SD&nbsp;0,1 statt 1). Der Posterior liegt dann praktisch bei 6, der Prior zählt kaum noch. Mit vielen Daten kommen Menschen mit verschiedenen Priors fast zum selben Ergebnis.
 :::
 
-**Frage 2.** Ein Posterior hat das 95-%-Glaubwürdigkeitsintervall 4,6 bis 8,2&nbsp;Minuten. Welcher Satz ist richtig? (a) „95&nbsp;% aller Fahrten sparen zwischen 4,6 und 8,2&nbsp;Minuten.“ (b) „Die durchschnittliche Einsparung liegt mit 95&nbsp;% Wahrscheinlichkeit zwischen 4,6 und 8,2&nbsp;Minuten.“
+::: {.ws-frage}
+**Frage 2.** Mit dem Prior Mitte&nbsp;8, SD&nbsp;2 hat der Posterior das [95-%-Glaubwürdigkeitsintervall]{.text-nowrap} 4,6 bis 8,2&nbsp;Minuten. Welcher Satz deutet es richtig?
 
-::: {.callout-note collapse="true" title="Lösung"}
-Richtig ist (b). Der Posterior beschreibt dein Wissen über den Durchschnitt $\theta$, nicht über einzelne Fahrten. Einzelne Fahrten streuen viel stärker. Darum geht es im nächsten Kapitel.
+- [ ] „Eine einzelne Fahrt spart mit 95&nbsp;% Wahrscheinlichkeit zwischen 4,6 und 8,2&nbsp;Minuten Verspätung ein.“
+  - Naheliegend, aber der Posterior beschreibt dein Wissen über den Durchschnitt $\theta$, nicht über einzelne Fahrten. Einzelne Fahrten streuen viel stärker. Darum geht es im nächsten Kapitel.
+- [x] „Wenn Modell und Prior stimmen, liegt die durchschnittliche Einsparung mit 95&nbsp;% Wahrscheinlichkeit zwischen 4,6 und 8,2&nbsp;Minuten.“
+  - Genau. Das Glaubwürdigkeitsintervall ist eine Wahrscheinlichkeitsaussage über den Durchschnitt $\theta$, wenn Modell und Prior stimmen. Genau diese Aussage schreiben viele fälschlich dem Konfidenzintervall zu.
+- [ ] „Ganz gleich, welcher Prior: Die durchschnittliche Einsparung liegt mit 95&nbsp;% Wahrscheinlichkeit zwischen 4,6 und 8,2&nbsp;Minuten.“
+  - Fast. Die Aussage über den Durchschnitt passt, aber sie hängt am Prior. Mit dem engen Prior bei 20&nbsp;Minuten hat die App ein ganz anderes Intervall gezeigt, 11,6 bis 14,4&nbsp;Minuten.
+- [ ] „In 95 von 100 Wiederholungen der Studie enthält ein so berechnetes Intervall die wahre Einsparung.“
+  - Das ist die Lesart des Konfidenzintervalls aus Kapitel&nbsp;1. Sie spricht über das Verfahren. Das Glaubwürdigkeitsintervall spricht direkt über $\theta$.
 :::
 
-**Frage 3.** Erkläre einer Mitstudentin in zwei Sätzen, warum der Posterior bei 6,4 liegt und nicht bei 7.
+::: {.ws-frage}
+**Frage 3.** Prior bei 8, Daten bei 6. Warum liegt der Posterior bei 6,4 und nicht bei 7?
 
-::: {.callout-note collapse="true" title="Lösung"}
-Der Posterior ist ein Kompromiss zwischen Prior (8) und Daten (6). Er liegt näher an den Daten, weil die Daten genauer sind als der Prior: Wer sicherer ist, zieht stärker.
+- [ ] Es gibt fünf Messwerte, aber nur einen Prior. Deshalb zählen die Daten fünfmal so viel.
+  - Naheliegend, aber gezählt wird nicht die Zahl der Werte, sondern die Genauigkeit. Mit fünffachem Gewicht läge der Posterior bei etwa 6,3, nicht bei 6,4.
+- [x] Die Daten sind genauer als der Prior (SD&nbsp;1 statt 2). Deshalb ziehen sie stärker.
+  - Genau. Der Posterior ist ein Kompromiss zwischen Prior und Daten. Genauigkeit zählt im Quadrat: Die Daten bekommen vier Fünftel des Gewichts, der Prior ein Fünftel. Von 6 aus ist das ein Fünftel des Wegs zur 8: 6&nbsp;+&nbsp;0,4&nbsp;=&nbsp;6,4.
+- [ ] Daten zählen immer mehr als Vorwissen, egal wie sicher der Prior ist.
+  - Das denken viele. Die App zeigt aber: Mit Prior-SD&nbsp;1 landet der Posterior genau bei 7, und ein enger Prior bei 20 zieht ihn sogar auf 13. Es zählt, wer genauer ist.
 :::
 
-**Sag es weiter.** Erkläre jemandem in zwei Sätzen, wie der Posterior aus Prior und Daten entsteht. Vergleiche danach mit dem Merksatz.
+::: {.ws-offen}
+**Sag es weiter.** Erkläre jemandem in zwei Sätzen, wie der Posterior aus Prior und Daten entsteht. Vergleiche danach mit der Musterantwort.
+
+::: {.callout-note collapse="true" title="Musterantwort"}
+Für jeden möglichen Wert nimmt man, wie plausibel er vorher war, mal wie gut die Daten zu ihm passen, und das Ergebnis ist der Posterior. Er liegt zwischen Vorwissen und Daten, näher an der genaueren Seite: bei SmartRail also bei 6,4 statt in der Mitte bei 7.
+:::
+:::
 :::
 
 ::: {.callout-tip title="Merksatz"}

@@ -285,25 +285,52 @@ In diesem Kapitel hatte $\theta$ nur **zwei mögliche Werte**: Störung oder kei
 ## Prüfe dich
 
 ::: {.ws-pruefe}
-**Frage 1.** Ein Schnelltest erkennt 95&nbsp;% aller Erkrankten. Er schlägt bei dir an. Warum weißt du damit noch nicht, wie wahrscheinlich du krank bist?
+::: {.ws-frage}
+**Frage 1.** Ein Schnelltest erkennt 95&nbsp;% aller Erkrankten. Er schlägt bei dir an. Was brauchst du noch, um zu sagen, wie wahrscheinlich du krank bist?
 
-::: {.callout-note collapse="true" title="Lösung"}
-Die 95&nbsp;% sind die Likelihood: $P(\text{Test schlägt an} \mid \text{krank})$. Dich interessiert der Posterior: $P(\text{krank} \mid \text{Test schlägt an})$. Dafür fehlen zwei Angaben: wie häufig die Krankheit ist (Prior) und wie oft der Test bei Gesunden anschlägt (Fehlalarmrate).
+- [ ] Nichts mehr. Die 95&nbsp;% sind schon die Antwort auf deine Frage.
+  - Das denken viele. Der Haken: Die 95&nbsp;% gelten für Erkrankte, also $P(\text{Test schlägt an} \mid \text{krank})$. Du willst es umgekehrt wissen, und das ist eine andere Zahl.
+- [x] Wie häufig die Krankheit ist und wie oft der Test bei Gesunden anschlägt.
+  - Genau. Die 95&nbsp;% sind die Likelihood $P(\text{Test schlägt an} \mid \text{krank})$. Für den Posterior $P(\text{krank} \mid \text{Test schlägt an})$ fehlen der Prior (wie häufig die Krankheit ist) und die Fehlalarmrate (wie oft der Test bei Gesunden anschlägt).
+- [ ] Nur noch, wie oft der Test bei Gesunden anschlägt, sonst nichts.
+  - Fast. Die Fehlalarmrate brauchst du. Es fehlt aber noch der Prior: Ist die Krankheit sehr selten, kommen die meisten positiven Tests trotzdem von Gesunden.
+- [ ] Nur noch, wie häufig die Krankheit überhaupt ist, sonst nichts.
+  - Fast. Den Prior brauchst du. Es fehlt aber noch die Fehlalarmrate: Wie oft der Test bei Gesunden anschlägt, bestimmt, wie viele positive Tests von Gesunden kommen.
 :::
 
-**Frage 2.** Im Diagnose-Beispiel kommen die Zahlen 95&nbsp;% und 26,9&nbsp;% vor. Welche gehört zu $P(\text{Alarm} \mid \text{Störung})$, welche zu $P(\text{Störung} \mid \text{Alarm})$? Sage beide in Worten.
+::: {.ws-frage}
+**Frage 2.** Im Diagnose-Beispiel kommen die Zahlen 95&nbsp;% und 26,9&nbsp;% vor. Welche Zahl gehört zu $P(\text{Störung} \mid \text{Alarm})$, und was bedeutet sie?
 
-::: {.callout-note collapse="true" title="Lösung"}
-$P(\text{Alarm} \mid \text{Störung})$ = 95&nbsp;%: Wenn eine Störung da ist, kommt fast immer ein Alarm. $P(\text{Störung} \mid \text{Alarm})$ = 26,9&nbsp;%: Wenn ein Alarm kommt, ist nur in etwa einem von vier Fällen eine Störung da. Die beiden zu verwechseln ist der häufigste Fehler beim Bayes-Theorem.
+- [ ] 95&nbsp;%: Wenn Alarm kommt, liegt in 95 von 100 Fällen wirklich eine Störung vor.
+  - Das denken viele, es ist die häufigste Verwechslung beim Bayes-Theorem. Die 95&nbsp;% gelten in der anderen Richtung: Wenn eine Störung vorliegt, kommt in 95 von 100 Fällen Alarm.
+- [ ] 26,9&nbsp;%: Wenn eine Störung vorliegt, kommt nur in gut jedem vierten Fall Alarm.
+  - Fast. Die Zahl passt, die Richtung nicht. Was hinter dem Strich steht, weißt du schon. Hier ist das der Alarm, gefragt ist nach der Störung.
+- [x] 26,9&nbsp;%: Wenn Alarm kommt, liegt nur in gut jedem vierten Fall eine Störung vor.
+  - Genau. Der Strich heißt „gegeben“: Du weißt schon, dass Alarm kam. $P(\text{Alarm} \mid \text{Störung})$ ist dagegen 95&nbsp;%: Wenn eine Störung da ist, kommt fast immer ein Alarm. Die beiden zu vertauschen ist die häufigste Verwechslung beim Bayes-Theorem.
+- [ ] 95&nbsp;%: Wenn eine Störung vorliegt, kommt in 95 von 100 Fällen Alarm.
+  - Naheliegend, denn der Satz stimmt. Er gehört aber zu $P(\text{Alarm} \mid \text{Störung})$. Gefragt ist die umgekehrte Richtung: Du weißt schon, dass Alarm kam.
 :::
 
-**Frage 3.** Rechne mit 10.000 Tagen: Störungen gibt es an 10&nbsp;% der Tage, die Erkennungsrate ist 90&nbsp;%, die Fehlalarmrate 10&nbsp;%. Wie wahrscheinlich ist eine Störung bei Alarm? Prüfe dein Ergebnis mit der App.
+::: {.ws-frage}
+**Frage 3.** Rechne mit 10.000 Tagen: Störungen gibt es an 10&nbsp;% der Tage, die Erkennungsrate ist 90&nbsp;%, die Fehlalarmrate 10&nbsp;%. Wie wahrscheinlich ist eine Störung bei Alarm?
 
-::: {.callout-note collapse="true" title="Lösung"}
-1.000 Tage mit Störung, davon 900 erkannt. 9.000 Tage ohne Störung, davon 900 mit Fehlalarm. Zusammen 1.800 Alarme, 900 davon echt: **50 %**. Die App zeigt mit den Reglern 10, 90 und 10 dasselbe.
+- [ ] 900 echte von 1.000 Störungstagen, also 90&nbsp;%
+  - Das denken viele. Das ist aber die Erkennungsrate, also $P(\text{Alarm} \mid \text{Störung})$. Gefragt ist die umgekehrte Richtung: Wie viele der Alarme sind echt?
+- [ ] 900 echte von 10.000 Tagen, also 9&nbsp;%
+  - Naheliegend, aber das ist der Anteil aller Tage, an denen Störung und Alarm zusammenkommen. Wer einen Alarm sieht, schaut aber nur auf die Tage mit Alarm. Geteilt wird deshalb durch die Zahl aller Alarme.
+- [x] 900 echte von 1.800 Alarmen, also 50&nbsp;%
+  - Genau. 1.000&nbsp;Tage mit Störung, davon 900 erkannt. 9.000&nbsp;Tage ohne Störung, davon 900 mit Fehlalarm. Zusammen 1.800&nbsp;Alarme, 900 davon echt. Die App zeigt mit den Reglern 10, 90 und 10 dasselbe.
+- [ ] 900 echte von 1.900 Alarmen, also 47,4&nbsp;%
+  - Fast. Hier wurde die Fehlalarmrate auf alle 10.000&nbsp;Tage angewendet. Fehlalarme gibt es aber nur an den Tagen ohne Störung.
 :::
 
-**Sag es weiter.** Erkläre jemandem in zwei Sätzen, was das Bayes-Theorem tut und warum ein Alarm allein wenig sagen kann. Vergleiche danach mit dem Merksatz.
+::: {.ws-offen}
+**Sag es weiter.** Erkläre jemandem in zwei Sätzen, was das Bayes-Theorem tut und warum ein Alarm allein wenig sagen kann. Vergleiche danach mit der Musterantwort.
+
+::: {.callout-note collapse="true" title="Musterantwort"}
+Das Bayes-Theorem verrechnet, was ich vorher wusste, mit einer neuen Beobachtung und liefert so meine neue Einschätzung. Ist eine Störung selten, kommen die meisten Alarme von störungsfreien Tagen, deshalb ist bei SmartRail nur etwa jeder vierte Alarm echt.
+:::
+:::
 :::
 
 ::: {.callout-tip title="Merksatz"}
