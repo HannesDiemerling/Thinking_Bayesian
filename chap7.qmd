@@ -382,10 +382,10 @@ Ein möglicher Text: „Der Prior ist, was ich vor den Daten glaube: Der Herstel
 
 ## Wie es weitergeht
 
-Alle Begriffe und Zeichen des Workshops stehen unter [Begriffe und Formeln](begriffe.qmd). Wie eine vollständige bayesianische Auswertung in der Forschung aussieht, zeigt die Seite [Bayesianische Datenanalyse](https://hannesdiemerling.github.io/Frequent-Reformation/methoden/bayesian/) im Hub „[Beyond p-values]{.text-nowrap}“. Dort findest du auch die beiden anderen Workshops und weitere Methoden und Ressourcen.
+Alle Begriffe und Zeichen des Workshops stehen unter [Begriffe und Formeln](begriffe.qmd). Wie eine vollständige bayesianische Auswertung in der Forschung aussieht, zeigt die Seite [Bayesianische Datenanalyse](https://hannesdiemerling.github.io/Frequent-Reformation/methoden/bayesian/) im Hub „[Beyond p-values]{.text-nowrap}“. Dort findest du auch die beiden anderen Workshops und weitere Methoden und Ressourcen. Vorher kannst du im [Abschluss](abschluss.qmd) den ganzen Workshop noch einmal durchspielen, mit neuen Beispielen und in etwa fünf Minuten.
 
 <nav class="workshop-nav" aria-label="Kapitelnavigation">
   <a class="wnav-prev" href="chap6.html"><span class="wnav-dir">Zurück</span><span class="wnav-sub">6&nbsp;·&nbsp;Vorhersagen</span></a>
   <a class="wnav-hub" href="index.html#die-kapitel"><span class="wnav-dir">Übersicht</span><span class="wnav-sub">Kapitelübersicht</span></a>
-  <a class="wnav-next" href="https://hannesdiemerling.github.io/Frequent-Reformation/"><span class="wnav-dir">Weiter</span><span class="wnav-sub"><span class="text-nowrap">Beyond p-values</span>&nbsp;·&nbsp;Startseite</span></a>
+  <a class="wnav-next" href="abschluss.html"><span class="wnav-dir">Weiter</span><span class="wnav-sub">Abschluss: Alles zusammen</span></a>
 </nav>
