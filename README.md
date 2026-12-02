@@ -1,12 +1,12 @@
-# Denke Bayesianisch (Thinking Bayesian)
+# Denke Bayesianisch
 
 Interactive, self-paced workshop on Bayesian reasoning, in German.
 Workshop 03 of the [Beyond p-values](https://hannesdiemerling.github.io/Frequent-Reformation/) series.
 
 **Start the workshop:** https://hannesdiemerling.github.io/Thinking_Bayesian/
 
-Seven short chapters follow one running example, SmartRail, a train control
-system on a pilot route. Chapter 1 estimates its punctuality rate from observed
+Seven short chapters follow one running example, SmartRail, a fictional pilot
+system of Deutsche Bahn meant to reduce delays of ICE trains. Chapter 1 estimates its punctuality rate from observed
 trips, chapter 2 evaluates its fault alarms with Bayes' theorem, and chapters 3
 to 7 estimate the delay reduction it achieves from a few test runs. Every
 chapter combines a short explanation with an app that runs in the browser. No
