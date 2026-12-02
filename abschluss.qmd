@@ -82,10 +82,10 @@ Fünf Testfahrten auf einer neuen Strecke sparen 4, 6, 5, 3 und 7&nbsp;Minuten. 
 Fünf Testfahrten sparten im Schnitt 6&nbsp;Minuten. Jetzt sind es 20&nbsp;Fahrten, wieder mit dem Schnitt 6, und sie streuen weiter mit SD&nbsp;2,2. Wie sieht die Likelihood jetzt aus?
 
 - [Schmaler, Spitze weiter bei 6]{.wsa-wahl-q data-ziel="normal 6 0.5" data-passt="ja"}
-- [Breiter, Spitze bei 6]{.wsa-wahl-q data-ziel="normal 6 2"} [Jede weitere Fahrt ist ein weiterer Faktor im Produkt. Wird die Likelihood damit wählerischer oder großzügiger?]{.wsa-hinweis}
+- [Breiter, Spitze bei 6]{.wsa-wahl-q data-ziel="normal 6 2"} [Mit mehr Fahrten müssen mehr Messwerte zu einem Wert passen. Wird die Kurve dadurch breiter oder schmaler?]{.wsa-hinweis}
 - [Gleich breit, Spitze bei 8]{.wsa-wahl-q data-ziel="normal 8 1"} [Wo liegt der Schnitt der Fahrten?]{.wsa-hinweis}
 
-[Passt: schmaler, Spitze weiter bei 6.]{.wsa-einordnung} Mit mehr Fahrten passen nur noch Werte nah am Mittelwert gut. Die SD der Likelihood sinkt von 1 auf 0,5, denn 2,24 geteilt durch die Wurzel aus 20 ergibt rund 0,5. [Kapitel&nbsp;4]{.wsa-kap}
+[Passt: schmaler, Spitze weiter bei 6.]{.wsa-einordnung} Mit mehr Fahrten passen nur noch Werte nah am Mittelwert gut. Die SD der Likelihood sinkt von 1 auf 0,5, denn 2,2 geteilt durch die Wurzel aus 20 ergibt rund 0,5. [Kapitel&nbsp;4]{.wsa-kap}
 :::
 
 ::: {.wsa-szene data-kapitel="5" data-thema="Posterior" data-bild="glocken" data-achse="0 12 2" data-einheit="θ: eingesparte Minuten je Fahrt" data-y="dichte 0.9" data-kurven="prior normal 8 2; daten normal 6 0.5; posterior normal 7 0.49 bewegt unsichtbar"}
@@ -99,7 +99,7 @@ Dein Prior hat die Mitte 8 und die SD&nbsp;2. Zwanzig Testfahrten zeigen im Schn
 :::
 
 ::: {.wsa-szene data-kapitel="5" data-thema="Posterior" data-bild="glocken" data-achse="0 18 2" data-einheit="θ: eingesparte Minuten je Fahrt" data-y="dichte 0.95" data-kurven="prior normal 14 0.5; daten normal 6 1; posterior normal 10 0.447 bewegt unsichtbar"}
-Jemand übernimmt das Versprechen eines anderen Herstellers sehr selbstsicher: Prior mit Mitte 14 und SD&nbsp;0,5. Die fünf Testfahrten liegen im Schnitt bei 6, ihre Likelihood hat die SD&nbsp;1. Wo landet der Posterior?
+Jemand übernimmt das Versprechen eines anderen Herstellers sehr selbstsicher: Prior mit Mitte 14 und SD&nbsp;0,5. Fünf Testfahrten sparen 3, 7, 5, 9 und 6&nbsp;Minuten, im Schnitt 6, ihre Likelihood hat die SD&nbsp;1. Wo landet der Posterior?
 
 - [Bei 6, bei den Daten]{.wsa-wahl-q data-ziel="normal 6 0.447"} [Ein Prior mit SD&nbsp;0,5 ist sehr sicher. Können fünf Fahrten ihn einfach übergehen?]{.wsa-hinweis}
 - [Genau dazwischen, bei 10]{.wsa-wahl-q data-ziel="normal 10 0.447"} [Die Mitte stimmt nur bei gleicher Genauigkeit. Welche Kurve ist hier schmaler?]{.wsa-hinweis}
@@ -109,13 +109,13 @@ Jemand übernimmt das Versprechen eines anderen Herstellers sehr selbstsicher: P
 :::
 
 ::: {.wsa-szene data-kapitel="5" data-thema="Glaubwürdigkeitsintervall" data-bild="intervall" data-achse="3 9 1" data-einheit="θ: eingesparte Minuten je Fahrt" data-y="dichte 0.92" data-kurven="posterior normal 6.12 0.486" data-flaeche="5.17 7.07"}
-Nach 20 Testfahrten hat der Posterior die Mitte 6,1 und das [95-%-Glaubwürdigkeitsintervall]{.text-nowrap} von 5,2 bis 7,1&nbsp;Minuten. Welcher Satz beschreibt das Intervall?
+Nach 20 Testfahrten hat der Posterior die Mitte 6,1 und das [95-%-Glaubwürdigkeitsintervall]{.text-nowrap} von 5,2 bis 7,1&nbsp;Minuten. Welcher Satz passt dazu in die Pressemitteilung?
 
-- [Wenn Modell und Prior stimmen, liegt die durchschnittliche Einsparung mit 95&nbsp;% Wahrscheinlichkeit zwischen 5,2 und 7,1&nbsp;Minuten.]{.wsa-wahl-q data-passt="ja"}
-- [95&nbsp;% aller einzelnen Fahrten sparen zwischen 5,2 und 7,1&nbsp;Minuten.]{.wsa-wahl-q} [Der Posterior beschreibt den Durchschnitt. Einzelne Fahrten streuen viel stärker.]{.wsa-hinweis}
-- [In 95 von 100 Wiederholungen der Studie enthielte ein so berechnetes Intervall den wahren Wert.]{.wsa-wahl-q} [So liest man ein Konfidenzintervall. Was sagt der Posterior direkt über die Einsparung?]{.wsa-hinweis}
+- [Wenn Modell und Prior stimmen, spart SmartRail im Schnitt mit 95&nbsp;% Wahrscheinlichkeit zwischen 5,2 und 7,1&nbsp;Minuten je Fahrt.]{.wsa-wahl-q data-passt="ja"}
+- [Mit SmartRail kommt jede Fahrt 5,2 bis 7,1&nbsp;Minuten früher an.]{.wsa-wahl-q} [Das Intervall gilt für den Durchschnitt. Einzelne Fahrten streuen viel stärker.]{.wsa-hinweis}
+- [Würde man die Testfahrten oft wiederholen, enthielten 95 von 100 so berechneten Bereichen den wahren Wert.]{.wsa-wahl-q} [So liest man ein Konfidenzintervall. Was sagt der Posterior direkt über die Einsparung?]{.wsa-hinweis}
 
-[Passt: der erste Satz.]{.wsa-einordnung} Unter der Posterior-Kurve liegen zwischen 5,2 und 7,1 genau 95&nbsp;% der Fläche. Das ist die direkte Aussage, die viele fälschlich einem Konfidenzintervall zuschreiben. [Kapitel&nbsp;5]{.wsa-kap}
+[Passt: der Satz mit „wenn Modell und Prior stimmen“.]{.wsa-einordnung} Unter der Posterior-Kurve liegen zwischen 5,2 und 7,1 rund 95&nbsp;% der Fläche. Das ist die direkte Aussage, die viele fälschlich einem Konfidenzintervall zuschreiben. [Kapitel&nbsp;5]{.wsa-kap}
 :::
 
 ::: {.wsa-szene data-kapitel="6" data-thema="Vorhersage" data-bild="pfad" data-achse="-2 14 2" data-einheit="eingesparte Minuten" data-y="dichte 0.9" data-kurven="posterior normal 6.12 0.486; vorhersage normal 6.12 0.486 bewegt unsichtbar" data-namen="posterior: Posterior für den Durchschnitt | vorhersage: Vorhersage für morgen"}
