@@ -9,7 +9,7 @@ format: html
 
 ## Worum es geht
 
-Dein Prior aus Kapitel&nbsp;3 steht: Mitte 8&nbsp;Minuten, SD&nbsp;2. Inzwischen sind fünf Testfahrten gelaufen. **Was sagen die Daten?** Das beantwortet der zweite Baustein des Bayes-Theorems, die **Likelihood**:
+Dein Prior aus Kapitel&nbsp;3 steht: Mitte&nbsp;8&nbsp;Minuten, SD&nbsp;2. Inzwischen sind fünf Testfahrten gelaufen. **Was sagen die Daten?** Das beantwortet der zweite Baustein des Bayes-Theorems, die **Likelihood**:
 
 $$\underset{\text{Posterior}}{P(\theta \mid D)} = \frac{\overset{\text{Likelihood, heute}}{P(D \mid \theta)} \cdot \mspace{14mu} \overset{\text{Prior}}{P(\theta)}}{\underset{\text{Evidenz}}{P(D)}}$$
 
@@ -339,7 +339,7 @@ Die Schreibweise $P(D \mid \theta)$ und alle anderen Zeichen findest du unter [B
 
 ## Wie es weitergeht
 
-Du hast jetzt beide Zutaten: den Prior mit der Mitte 8 und die Likelihood mit der Spitze bei 6. Im nächsten Kapitel werden sie multipliziert. Heraus kommt der Posterior.
+Du hast jetzt beide Zutaten: den Prior mit der Mitte&nbsp;8 und die Likelihood mit der Spitze bei 6. Im nächsten Kapitel werden sie multipliziert. Heraus kommt der Posterior.
 
 <nav class="workshop-nav" aria-label="Kapitelnavigation">
   <a class="wnav-prev" href="chap3.html"><span class="wnav-dir">Zurück</span><span class="wnav-sub">3&nbsp;·&nbsp;Der Prior</span></a>

@@ -36,7 +36,7 @@ Ein Parameter ist eine feste, aber unbekannte Zahl, die du schätzen willst. Bei
 Als Prior nehmen wir eine Glockenkurve, in der Fachsprache Normalverteilung. Zwei Zahlen legen sie fest: die **Mitte** (welchen Wert erwartest du?) und die **Breite** (wie unsicher bist du?). Die Breite misst man mit der Standardabweichung.
 
 ::: {.callout-note title="Begriff: Standardabweichung (SD)"}
-Die Standardabweichung, kurz SD, sagt, wie breit eine Glockenkurve ist. Rund 95&nbsp;% der Fläche liegen zwischen Mitte minus 2 SD und Mitte plus 2 SD. Beispiel: Mitte 8&nbsp;Minuten und SD&nbsp;2 heißt, du hältst Werte zwischen etwa 4 und 12&nbsp;Minuten für gut möglich.
+Die Standardabweichung, kurz SD, sagt, wie breit eine Glockenkurve ist. Rund 95&nbsp;% der Fläche liegen zwischen Mitte minus 2 SD und Mitte plus 2 SD. Beispiel: Mitte&nbsp;8&nbsp;Minuten und SD&nbsp;2 heißt, du hältst Werte zwischen etwa 4 und 12&nbsp;Minuten für gut möglich.
 :::
 
 ::: {.callout-note title="Begriff: Wahrscheinlichkeitsdichte"}
@@ -59,17 +59,17 @@ Die Testfahrten stehen noch aus. Du hast aber die Unterlagen des Herstellers gel
 
 Ganz traust du dem Versprechen nicht. Hersteller rechnen gern großzügig. Du nimmst die 8&nbsp;Minuten als Mitte und lässt Luft nach beiden Seiten: Alles zwischen etwa 4 und 12&nbsp;Minuten hältst du für gut möglich. Dass SmartRail die Verspätung sogar vergrößert, also $\theta$ unter 0 liegt, hältst du für so gut wie ausgeschlossen.
 
-In Zahlen ist das eine Glockenkurve mit **Mitte 8 und SD&nbsp;2**. Diesen Prior baust du jetzt selbst und nimmst ihn mit in Kapitel&nbsp;5.
+In Zahlen ist das eine Glockenkurve mit **Mitte&nbsp;8 und SD&nbsp;2**. Diesen Prior baust du jetzt selbst und nimmst ihn mit in Kapitel&nbsp;5.
 
 ## Deine Aufgabe
 
 In der App stellst du die Mitte und die SD des Priors ein. Die eingefärbte Fläche links von 0 steht für „SmartRail macht es schlechter“. Das Infofeld nennt ihren Anteil.
 
-1. **Erst überlegen.** Die App startet mit Mitte 0 und SD&nbsp;10. Wie viel Fläche liegt links von 0? Prüfe deine Antwort im Infofeld.
+1. **Erst überlegen.** Die App startet mit Mitte&nbsp;0 und SD&nbsp;10. Wie viel Fläche liegt links von 0? Prüfe deine Antwort im Infofeld.
 2. **Das Versprechen eintragen.** Stelle die Mitte auf 8&nbsp;Minuten, die SD bleibt bei 10. Wie viel Fläche liegt jetzt links von 0? Passt das zu deiner Einschätzung „so gut wie ausgeschlossen“?
 3. **Festlegen.** Verkleinere die SD Schritt für Schritt. Ab welcher SD liegt weniger als 1&nbsp;% der Fläche links von 0?
 4. **Der Prior des Workshops.** Stelle die SD auf 2. Zwischen welchen Werten liegen 95&nbsp;% der Fläche?
-5. **Zu sicher?** Die App geht nur bis SD&nbsp;2 hinunter. Stell dir einen Prior mit Mitte 8 und SD&nbsp;1 vor. Zwischen welchen Werten lägen 95&nbsp;% der Fläche? Nimm dein Ergebnis aus Schritt 4 zu Hilfe. Was würdest du mit diesem Prior behaupten, bevor es eine einzige Messung gibt?
+5. **Zu sicher?** Die App geht nur bis SD&nbsp;2 hinunter. Stell dir einen Prior mit Mitte&nbsp;8 und SD&nbsp;1 vor. Zwischen welchen Werten lägen 95&nbsp;% der Fläche? Nimm dein Ergebnis aus Schritt 4 zu Hilfe. Was würdest du mit diesem Prior behaupten, bevor es eine einzige Messung gibt?
 
 ::: {.ws-loading}
 Die App wird geladen. Beim ersten Aufruf kann das bis zu einer Minute dauern.
@@ -287,7 +287,7 @@ app = App(app_ui, server)
 
 **Startwerte:** Die Kurve liegt genau mittig über der Null. Verschlechterung und Verbesserung sind gleich plausibel, je 50&nbsp;%. Die Kurve ist außerdem sehr flach: Du legst dich auf nichts fest.
 
-**Mitte 8, SD&nbsp;10:** Noch immer liegt gut ein Fünftel der Fläche links von 0. Dieser Prior hält es für durchaus möglich, dass SmartRail schadet, und sogar für möglich, dass es 25&nbsp;Minuten spart. Das passt nicht zu dem, was du weißt.
+**Mitte&nbsp;8, SD&nbsp;10:** Noch immer liegt gut ein Fünftel der Fläche links von 0. Dieser Prior hält es für durchaus möglich, dass SmartRail schadet, und sogar für möglich, dass es 25&nbsp;Minuten spart. Das passt nicht zu dem, was du weißt.
 
 **Festlegen:** Bei SD&nbsp;3,5 liegen noch 1,1&nbsp;% links von 0, ab SD&nbsp;3 sind es weniger als 1&nbsp;%. Die Kurve wird dabei schmaler und höher. Die Fläche bleibt immer 100&nbsp;%. Anders als in Kapitel&nbsp;1 zeigt diese App die echte Höhe der Kurve.
 
@@ -305,7 +305,7 @@ app = App(app_ui, server)
 Falsch. Auch ein flacher Prior behauptet etwas: dass alle Werte gleich plausibel sind. Bei SmartRail hieße das, 30&nbsp;Minuten Einsparung seien so glaubhaft wie 3, und eine Verschlechterung so glaubhaft wie eine Verbesserung. Das widerspricht dem, was man weiß.
 :::
 
-**Frage 2.** Zwei Kolleginnen haben beide die Mitte 8 gewählt. Anna nimmt SD&nbsp;1, Bahar nimmt SD&nbsp;5. Beschreibe in einem Satz, worin sich ihr Vorwissen unterscheidet.
+**Frage 2.** Zwei Kolleginnen haben beide die Mitte&nbsp;8 gewählt. Anna nimmt SD&nbsp;1, Bahar nimmt SD&nbsp;5. Beschreibe in einem Satz, worin sich ihr Vorwissen unterscheidet.
 
 ::: {.callout-note collapse="true" title="Lösung"}
 Anna ist sich sehr sicher: Sie hält fast nur Werte zwischen 6 und 10&nbsp;Minuten für möglich. Bahar hält die 8 für den besten Tipp, lässt aber alles zwischen etwa −2 und 18&nbsp;Minuten zu. Die Mitte ist gleich, die Unsicherheit verschieden.
@@ -328,7 +328,7 @@ Mitte, SD und Dichte stehen zum Nachschlagen unter [Begriffe und Formeln](begrif
 
 ## Wie es weitergeht
 
-Der Prior steht: Mitte 8, SD&nbsp;2. Jetzt kommen die Daten. Im nächsten Kapitel wertest du fünf Testfahrten aus und lernst den zweiten Baustein kennen, die Likelihood.
+Der Prior steht: Mitte&nbsp;8, SD&nbsp;2. Jetzt kommen die Daten. Im nächsten Kapitel wertest du fünf Testfahrten aus und lernst den zweiten Baustein kennen, die Likelihood.
 
 <nav class="workshop-nav" aria-label="Kapitelnavigation">
   <a class="wnav-prev" href="chap2.html"><span class="wnav-dir">Zurück</span><span class="wnav-sub">2&nbsp;·&nbsp;Das Bayes-Theorem</span></a>

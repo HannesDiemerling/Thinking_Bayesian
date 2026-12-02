@@ -44,11 +44,11 @@ $$\text{SD}_{\text{Vorhersage}} = \sqrt{\text{SD}_{\text{Posterior}}^2 + \text{S
 |------|--------------------|--------------------------------------------------|
 | 1 | Wie oft ist ein Zug pünktlich? | wahre Quote in der Simulation 85&nbsp;% |
 | 2 | Ist der Alarm echt? | Störung an 3&nbsp;% der Tage, Erkennungsrate 95&nbsp;%, Fehlalarmrate 8&nbsp;%, Störung bei Alarm 26,9&nbsp;% |
-| 3 | Was glaubst du vor den Daten? | Prior: Mitte 8&nbsp;Minuten, SD&nbsp;2 |
+| 3 | Was glaubst du vor den Daten? | Prior: Mitte&nbsp;8&nbsp;Minuten, SD&nbsp;2 |
 | 4 | Was sagen die Daten? | fünf Fahrten: 3, 7, 5, 9 und 6&nbsp;Minuten, Mittelwert 6, SD der Fahrten rund 2,2 |
-| 5 | Was glaubst du nach den Daten? | Posterior: Mitte 6,4&nbsp;Minuten, SD&nbsp;0,9, 95-%-Intervall 4,6 bis 8,2 |
-| 6 | Was bringt die Fahrt morgen? | Vorhersage: Mitte 6,4&nbsp;Minuten, SD&nbsp;2,4, nächste Fahrt mit 95&nbsp;% Wahrscheinlichkeit zwischen 1,7 und 11,1 |
-| 7 | Und ohne Formel? | MCMC trifft denselben Posterior: Mitte 6,4, SD&nbsp;0,9 |
+| 5 | Was glaubst du nach den Daten? | Posterior: Mitte&nbsp;6,4&nbsp;Minuten, SD&nbsp;0,9, 95-%-Intervall 4,6 bis 8,2 |
+| 6 | Was bringt die Fahrt morgen? | Vorhersage: Mitte&nbsp;6,4&nbsp;Minuten, SD&nbsp;2,4, nächste Fahrt mit 95&nbsp;% Wahrscheinlichkeit zwischen 1,7 und 11,1 |
+| 7 | Und ohne Formel? | MCMC trifft denselben Posterior: Mitte&nbsp;6,4, SD&nbsp;0,9 |
 
 In diesen Zahlen steckt eine Vereinfachung: Die SD der Fahrten ist aus nur fünf Messwerten geschätzt und wird dann als bekannt behandelt. Eine vollständige Auswertung schätzt sie mit, und alle Intervalle werden dann etwas breiter.
 

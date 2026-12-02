@@ -52,7 +52,7 @@ So hältst du dich lange dort auf, wo es hoch ist, und selten dort, wo es tief i
 
 Warum gehst du manchmal bergab? Würdest du nur bergauf gehen, bliebest du am Gipfel stehen. Du wüsstest dann den plausibelsten Wert, aber nichts über die Unsicherheit. Die Schritte bergab sorgen dafür, dass du auch die Hänge besuchst, und zwar genau so oft, wie es ihrer Höhe entspricht. Erst dadurch entsteht die ganze Kurve mit ihrer Breite.
 
-**Ehrlich gesagt:** In unserem Beispiel brauchen wir MCMC gar nicht. Den Posterior für SmartRail hat Kapitel&nbsp;5 exakt ausgerechnet: Mitte 6,4, SD&nbsp;0,9. Gerade deshalb eignet er sich zum Üben. Du kannst prüfen, ob der Spaziergang die richtige Kurve findet. Gebraucht wird MCMC dort, wo niemand die richtige Kurve kennt.
+**Ehrlich gesagt:** In unserem Beispiel brauchen wir MCMC gar nicht. Den Posterior für SmartRail hat Kapitel&nbsp;5 exakt ausgerechnet: Mitte&nbsp;6,4, SD&nbsp;0,9. Gerade deshalb eignet er sich zum Üben. Du kannst prüfen, ob der Spaziergang die richtige Kurve findet. Gebraucht wird MCMC dort, wo niemand die richtige Kurve kennt.
 
 ## Deine Aufgabe
 
@@ -300,7 +300,7 @@ app = App(app_ui, server)
 
 **Der Weg:** Längere waagerechte Stücke sind abgelehnte Vorschläge. Die neue Stelle lag tiefer, der Zufall hat gegen den Schritt entschieden, und du bist stehen geblieben. Der alte Ort wird dann noch einmal notiert. Etwa jeder zweite Vorschlag wird abgelehnt.
 
-**Wenige Schritte:** Mit 200&nbsp;Schritten ist das Histogramm grob und bei jedem Lauf anders. Der erste Lauf liefert Mitte 6,1 und SD&nbsp;1,0 statt der exakten 6,4 und 0,9. Auch die ersten Schritte vom Start bei 0 stecken noch mit im Histogramm.
+**Wenige Schritte:** Mit 200&nbsp;Schritten ist das Histogramm grob und bei jedem Lauf anders. Der erste Lauf liefert Mitte&nbsp;6,1 und SD&nbsp;1,0 statt der exakten 6,4 und 0,9. Auch die ersten Schritte vom Start bei 0 stecken noch mit im Histogramm.
 
 **Viele Schritte:** Mit 5.000&nbsp;Schritten liegt das Histogramm eng an der Kurve. Mitte und SD weichen bei jedem Lauf höchstens um etwa 0,1 von den exakten Werten ab.
 
@@ -322,7 +322,7 @@ Für Modelle, bei denen es keine Formel gibt. Das ist bei den meisten echten Mod
 MCMC sucht keinen einzelnen Wert. Es sammelt eine Stichprobe aus dem ganzen Posterior. Der Spaziergang geht absichtlich auch bergab, damit weniger plausible Werte im richtigen Verhältnis vorkommen. Nur so erfährst du, wie breit der Posterior ist, also wie unsicher du bist.
 :::
 
-**Frage 3.** Dein Spaziergang hat 50&nbsp;Schritte gemacht und liefert als Mitte 5,2. Was sagst du zu diesem Ergebnis?
+**Frage 3.** Dein Spaziergang hat 50&nbsp;Schritte gemacht und liefert als Mitte&nbsp;5,2. Was sagst du zu diesem Ergebnis?
 
 ::: {.callout-note collapse="true" title="Lösung"}
 50&nbsp;Schritte sind zu wenig. Das Histogramm ist dann noch stark vom Zufall und vom Startpunkt geprägt. Du lässt den Spaziergang länger laufen und prüfst, ob sich Mitte und Breite beruhigen.
@@ -341,9 +341,9 @@ Du bist am Ende des Workshops. Der ganze Weg in sieben Sätzen:
 
 1. **Wahrscheinlichkeit** kann heißen „wie oft auf lange Sicht“ oder „wie sicher bin ich mir“. Bayesianisch gilt das zweite.
 2. Das **Bayes-Theorem** sagt, wie aus Vorwissen und Daten neues Wissen wird.
-3. Der **Prior** ist dein Vorwissen als Kurve: bei SmartRail Mitte 8&nbsp;Minuten, SD&nbsp;2.
+3. Der **Prior** ist dein Vorwissen als Kurve: bei SmartRail Mitte&nbsp;8&nbsp;Minuten, SD&nbsp;2.
 4. Die **Likelihood** sagt, wie gut die Daten zu jedem möglichen Wert passen: bei fünf Testfahrten am besten zu 6&nbsp;Minuten.
-5. Der **Posterior** verbindet beides zu Mitte 6,4&nbsp;Minuten und liefert ein Intervall, in dem der Wert mit 95&nbsp;% Wahrscheinlichkeit liegt.
+5. Der **Posterior** verbindet beides zu Mitte&nbsp;6,4&nbsp;Minuten und liefert ein Intervall, in dem der Wert mit 95&nbsp;% Wahrscheinlichkeit liegt.
 6. Eine **Vorhersage** für die einzelne Fahrt ist breiter als die Schätzung des Durchschnitts.
 7. Gibt es keine Formel, zieht **MCMC** Stichproben aus dem Posterior.
 

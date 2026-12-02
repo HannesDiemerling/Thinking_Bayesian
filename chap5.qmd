@@ -53,7 +53,7 @@ Auf Englisch heißt es „credible interval“. Die App schneidet dafür an beid
 
 Du bringst mit, was du in den letzten beiden Kapiteln gebaut hast:
 
-- **Prior** aus Kapitel&nbsp;3: Mitte 8&nbsp;Minuten, SD&nbsp;2. Das ist das Versprechen des Herstellers, mit deiner Skepsis.
+- **Prior** aus Kapitel&nbsp;3: Mitte&nbsp;8&nbsp;Minuten, SD&nbsp;2. Das ist das Versprechen des Herstellers, mit deiner Skepsis.
 - **Daten** aus Kapitel&nbsp;4: fünf Fahrten mit 3, 7, 5, 9 und 6&nbsp;Minuten. Die Likelihood hat ihre Spitze beim Mittelwert 6.
 
 Fünf Fahrten legen den Durchschnitt nicht genau fest. Einzelne Fahrten streuen mit einer SD von 2,2&nbsp;Minuten. Der Mittelwert aus fünf Fahrten ist genauer: 2,2 geteilt durch die Wurzel aus 5 ergibt rund 1&nbsp;Minute.
@@ -73,7 +73,7 @@ Die Likelihood ist hier zum Vergleich auf dieselbe Fläche gebracht wie die beid
 3. **Unsicherer Prior.** Stelle die SD des Priors auf 10. Wohin rückt der Posterior?
 4. **Sicherer Prior.** Stelle die SD auf 1. Wo liegt der Posterior jetzt, und warum genau dort?
 5. **Sicher und falsch.** Lass die SD auf 1 und stelle die Mitte des Priors auf 20&nbsp;Minuten. Was kommt heraus? Vergleiche mit den fünf Messwerten.
-6. **Formulieren.** Stelle wieder Mitte 8 und SD&nbsp;2 ein. Schreibe einen Satz für das Projektteam, der das 95-%-Intervall benutzt.
+6. **Formulieren.** Stelle wieder Mitte&nbsp;8 und SD&nbsp;2 ein. Schreibe einen Satz für das Projektteam, der das 95-%-Intervall benutzt.
 
 ::: {.ws-loading}
 Die App wird geladen. Beim ersten Aufruf kann das bis zu einer Minute dauern.
@@ -297,10 +297,10 @@ app = App(app_ui, server)
 ::: {.callout-note collapse="true" title="Auflösung"}
 | Prior | Posterior | 95-%-Intervall |
 |---|---|---|
-| Mitte 8, SD&nbsp;2 (Start) | Mitte 6,4, SD&nbsp;0,9 | 4,6 bis 8,2&nbsp;Minuten |
-| Mitte 8, SD&nbsp;10 | Mitte 6,0, SD&nbsp;1,0 | 4,1 bis 8,0&nbsp;Minuten |
-| Mitte 8, SD&nbsp;1 | Mitte 7,0, SD&nbsp;0,7 | 5,6 bis 8,4&nbsp;Minuten |
-| Mitte 20, SD&nbsp;1 | Mitte 13,0, SD&nbsp;0,7 | 11,6 bis 14,4&nbsp;Minuten |
+| Mitte&nbsp;8, SD&nbsp;2 (Start) | Mitte&nbsp;6,4, SD&nbsp;0,9 | 4,6 bis 8,2&nbsp;Minuten |
+| Mitte&nbsp;8, SD&nbsp;10 | Mitte&nbsp;6,0, SD&nbsp;1,0 | 4,1 bis 8,0&nbsp;Minuten |
+| Mitte&nbsp;8, SD&nbsp;1 | Mitte&nbsp;7,0, SD&nbsp;0,7 | 5,6 bis 8,4&nbsp;Minuten |
+| Mitte&nbsp;20, SD&nbsp;1 | Mitte&nbsp;13,0, SD&nbsp;0,7 | 11,6 bis 14,4&nbsp;Minuten |
 
 **Start:** Die Spitze liegt bei **6,4&nbsp;Minuten**, also viel näher an den Daten als am Prior. Der Grund: Die Daten sind doppelt so genau, und Genauigkeit zählt im Quadrat. Die Daten bekommen vier Fünftel des Gewichts, der Prior ein Fünftel. Von 6 aus ist das ein Fünftel des Wegs zur 8: 6 + 0,4 = 6,4.
 

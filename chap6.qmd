@@ -46,7 +46,7 @@ Morgen um 7:28 Uhr fährt ein ICE in München ab. Das Projektteam fragt dich: �
 
 Deine ehrliche Antwort: „Im Schnitt ja. Bei einer einzelnen Fahrt kann es deutlich mehr oder weniger sein.“ Du weißt zwei Dinge:
 
-- Über den Durchschnitt: Der Posterior hat die Mitte 6,4 und die SD&nbsp;0,9 (Kapitel&nbsp;5).
+- Über den Durchschnitt: Der Posterior hat die Mitte&nbsp;6,4 und die SD&nbsp;0,9 (Kapitel&nbsp;5).
 - Über einzelne Fahrten: Sie streuen um den Durchschnitt mit einer SD von rund 2,2&nbsp;Minuten (Kapitel&nbsp;4). Die fünf Testfahrten lagen zwischen 3 und 9&nbsp;Minuten.
 
 Die Vorhersage-Kurve hat dieselbe Mitte wie der Posterior. Wie breit sie ist, findest du jetzt heraus.
