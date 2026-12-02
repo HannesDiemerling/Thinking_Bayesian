@@ -58,7 +58,7 @@ Liegen alle Messwerte unter dem Buckel der Kurve, ist das Produkt groß. Liegt a
 Im ersten Bild siehst du die fünf Messwerte als Punkte und die Glockenkurve um deine Annahme. Im zweiten Bild zeigt ein Balken die relative Likelihood dieser Annahme. Seine Höhe steht als Zahl in der Legende darunter.
 
 1. **Erst schätzen.** Schau dir die fünf Messwerte an: 3, 7, 5, 9 und 6. Bei welchem $\theta$ erwartest du die höchste Likelihood?
-2. **Schlechte Annahme.** Die App startet mit $\theta = 2$. Wie hoch ist die relative Likelihood? Woran siehst du im ersten Bild, warum?
+2. **Schlechte Annahme.** Die App startet mit $\theta = 4$. Wie hoch ist die relative Likelihood? Woran siehst du im ersten Bild, warum?
 3. **Suchen.** Schiebe den Regler, bis der Balken am höchsten ist. Bei welchem $\theta$ ist das?
 4. **Vergleichen.** Stelle erst $\theta = 3$ ein, dann $\theta = 8$. Welche Annahme passt besser, und wie viel besser?
 5. **Erklären.** Beim besten Wert zeigt die App 1,000. Heißt das, dieser Wert stimmt zu 100&nbsp;%?
@@ -195,7 +195,7 @@ app_ui = ui.page_fluid(
             ui.div(
                 ui.h5("Annahme prüfen"),
                 ui.input_slider("hypo_mean", "Angenommene Einsparung θ (Minuten)",
-                                0, 12, 2, step=0.5),
+                                0, 12, 4, step=0.5),
             ),
             ui.output_ui("info"),
             col_widths={"sm": (6, 6)},
@@ -245,7 +245,7 @@ def server(input, output, session):
         ax.axhline(1.0, color=CORAL, linestyle="dotted", linewidth=2,
                    label="Bester Wert (1,0)")
         # Die Höhe des Balkens steht als Zahl in der Legende, an fester Stelle.
-        # So ist auch ein Balken der Höhe 0,000 ablesbar (Start bei θ = 2).
+        # So ist auch ein fast unsichtbarer Balken ablesbar (0,011 bei θ = 3).
         ax.plot([], [], " ", label=f"Höhe des Balkens: {de(rel, 3)}")
 
         ax.set_xlim(-1, 1)
@@ -296,11 +296,11 @@ app = App(app_ui, server)
 | 7 | 0,607 |
 | 8 | 0,135 |
 
-**Schlechte Annahme:** Bei $\theta = 2$ zeigt die App 0,000. Im ersten Bild liegt die Glockenkurve weit neben den Punkten. Bei den Messwerten 7 und 9 ist sie fast am Boden. Ein Produkt mit so kleinen Faktoren wird winzig.
+**Schlechte Annahme:** Bei $\theta = 4$ zeigt die App 0,135, weit unter dem besten Wert 1,000. Im ersten Bild liegt die Glockenkurve links von den meisten Punkten. Beim Messwert 9 ist sie fast am Boden, beim Messwert 7 schon niedrig. Ein Produkt mit so kleinen Faktoren wird klein. Rückt die Annahme weiter weg, schrumpft es schnell: Bei $\theta = 2$ zeigt die App nur noch 0,000.
 
 **Suchen:** Am höchsten ist der Balken bei $\theta = 6$. Das ist genau der **Mittelwert** der fünf Messwerte: (3 + 7 + 5 + 9 + 6) / 5 = 6.
 
-**Vergleichen:** $\theta = 8$ kommt auf 0,135, $\theta = 3$ nur auf 0,011. Die 8 passt also etwa zwölfmal besser, obwohl beide Werte ähnlich weit daneben wirken. Die 8 ist 2&nbsp;Minuten vom Mittelwert entfernt, die 3 dagegen 3&nbsp;Minuten. Die Likelihood fällt mit dem Abstand immer schneller.
+**Vergleichen:** $\theta = 8$ kommt auf 0,135, genauso viel wie $\theta = 4$ beim Start, $\theta = 3$ nur auf 0,011. Die 8 passt also etwa zwölfmal besser, obwohl beide Werte ähnlich weit daneben wirken. Die 8 ist 2&nbsp;Minuten vom Mittelwert entfernt, die 3 dagegen 3&nbsp;Minuten. Die Likelihood fällt mit dem Abstand immer schneller.
 
 **Erklären:** Nein. 1,000 heißt nur: Zu diesem Wert passen die Daten am besten. Auch 5 und 7 passen noch gut. Wie plausibel ein Wert insgesamt ist, weißt du erst, wenn du den Prior dazunimmst.
 
