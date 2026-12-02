@@ -14,8 +14,8 @@ In Worten: **Posterior = Likelihood mal Prior, geteilt durch die Evidenz.** Noch
 
 | Zeichen | Name | Bedeutung in einem Satz | Kapitel |
 |----------|----------------|--------------------------------------------------|-------|
-| $P(A)$ | Wahrscheinlichkeit von $A$ | Wie wahrscheinlich $A$ ist, als Zahl zwischen 0 und 1 oder in Prozent. | 2 |
-| $\mid$ | senkrechter Strich, „gegeben“ | $P(A \mid B)$ ist die Wahrscheinlichkeit von $A$, wenn du schon weißt, dass $B$ gilt. | 2 |
+| $P(A)$ | Wahrscheinlich&shy;keit von $A$ | Wie wahrscheinlich $A$ ist, als Zahl zwischen 0 und 1 oder in Prozent. | 2 |
+| $\mid$ | senkrechter Strich, „gegeben“ | $P(A \mid B)$ ist die Wahrscheinlich&shy;keit von $A$, wenn du schon weißt, dass $B$ gilt. | 2 |
 | $\theta$ | Theta, der Parameter | Die Größe, die du nicht kennst und schätzen willst: ab Kapitel&nbsp;3 die durchschnittliche Einsparung in Minuten. | 2, 3 |
 | $D$ | Daten | Das, was du beobachtet hast: ab Kapitel&nbsp;4 die fünf Testfahrten mit 3, 7, 5, 9 und 6&nbsp;Minuten. | 2, 4 |
 | $P(\theta)$ | Prior | Wie plausibel jeder Wert von $\theta$ ist, bevor du die Daten kennst. | 3 |
@@ -24,9 +24,9 @@ In Worten: **Posterior = Likelihood mal Prior, geteilt durch die Evidenz.** Noch
 | $P(\theta \mid D)$ | Posterior | Wie plausibel jeder Wert von $\theta$ ist, nachdem du die Daten kennst. | 5 |
 | $\tilde{y}$ | „y Schlange“ | Eine neue, noch nicht beobachtete Messung: die Fahrt morgen. | 6 |
 | $P(\tilde{y} \mid D)$ | posterior-prädiktive Verteilung | Die Vorhersage für eine neue Messung. Sie ist breiter als der Posterior. | 6 |
-| SD | Standardabweichung | Wie breit eine Glockenkurve ist. Große SD heißt große Unsicherheit. | 3 |
-| Dichte | Wahrscheinlichkeitsdichte | Die Höhe einer Kurve. Wahrscheinlichkeiten sind Flächen unter der Kurve. Ab Kapitel&nbsp;3 meint $P(\theta)$ diese Höhe. | 3 |
-| MCMC | Markov Chain Monte Carlo | Ein Zufallsspaziergang, dessen besuchte Orte eine Stichprobe aus dem Posterior bilden. | 7 |
+| SD | Standard&shy;abweichung | Wie breit eine Glockenkurve ist. Große SD heißt große Unsicherheit. | 3 |
+| Dichte | Wahrscheinlichkeits&shy;dichte | Die Höhe einer Kurve. Wahrscheinlich&shy;keiten sind Flächen unter der Kurve. Ab Kapitel&nbsp;3 meint $P(\theta)$ diese Höhe. | 3 |
+| MCMC | Markov Chain Monte Carlo | Ein Zufalls&shy;spaziergang, dessen besuchte Orte eine Stichprobe aus dem Posterior bilden. | 7 |
 
 Zwei Rechenregeln aus dem Workshop:
 
