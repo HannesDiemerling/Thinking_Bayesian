@@ -1,0 +1,163 @@
+---
+title: "Abschluss: Alles zusammen"
+# Kein nummeriertes Kapitel: Kapitelzahl und Gesamtdauer auf der Startseite und im Hub
+# bleiben unverändert. Inhalte als Markup, das Skript assets/abschluss.js baut daraus
+# die Kurven-Bühne; ohne JavaScript und im Druck bleibt die Liste stehen.
+# data-kurven: "rolle typ werte [bewegt] [unsichtbar]; …", Antworten mit data-ziel.
+# Schreibweise: Hub-Repo, Feedback/Workshop-Geruest.md, Abschnitt „Abschlussaufgabe“.
+toc: false
+---
+
+::: {.ws-meta}
+[Dauer: etwa 5&nbsp;min]{.ws-pill} [Der ganze Workshop noch einmal, mit neuen Situationen. Ohne Punkte, ohne Zeit.]{.wsa-meta-text}
+:::
+
+:::: {.ws-abschluss data-art="kurven" data-titel="Abschlussaufgabe: Kurven-Bühne" data-geschafft="Alle Situationen gelöst" data-weiter="https://hannesdiemerling.github.io/Frequent-Reformation/" data-weiter-text="Weiter zu Beyond p-values"}
+
+::: {.wsa-ohne-js}
+Hier stehen alle Situationen mit den Antworten. Die passende ist markiert, darunter steht die Erklärung. Mit JavaScript bewegen sich die Kurven.
+:::
+
+::: {.wsa-szene data-kapitel="1" data-thema="Wahrscheinlichkeit" data-bild="kurve" data-achse="0 100 20" data-einheit="Pünktlichkeitsquote in %" data-y="spitze" data-kurven="vorher beta 8 4; quote beta 8 4 bewegt" data-namen="vorher: Nach 10 Fahrten | quote: Deine Kurve jetzt"}
+Du startest ohne Vorwissen. Nach 10&nbsp;Fahrten waren 7 pünktlich. Jetzt hast du insgesamt 200&nbsp;Fahrten beobachtet, davon 170 pünktlich. Wie sieht deine Kurve für die wahre Quote aus?
+
+- [Schmaler, Spitze bei 85&nbsp;%]{.wsa-wahl-q data-ziel="beta 171 31" data-passt="ja"}
+- [Breiter, Spitze bei 85&nbsp;%]{.wsa-wahl-q data-ziel="beta 4.4 1.6"} [Mehr Fahrten heißt mehr Wissen. Was passiert dann mit der Breite der Kurve?]{.wsa-hinweis}
+- [Schmaler, Spitze bleibt bei 70&nbsp;%]{.wsa-wahl-q data-ziel="beta 141 61"} [Die Spitze folgt den Daten. Welche Quote hast du jetzt beobachtet?]{.wsa-hinweis}
+
+[Passt: schmaler, Spitze bei 85&nbsp;%.]{.wsa-einordnung} 170 von 200 sind 85&nbsp;%. Mit 200&nbsp;Fahrten weißt du viel genauer Bescheid, die Kurve wird schmal. Ihre Breite zeigt, wie sicher du dir bist: Das ist die bayesianische Lesart von Wahrscheinlichkeit. [Kapitel&nbsp;1]{.wsa-kap}
+:::
+
+::: {.wsa-szene data-kapitel="2" data-thema="Bayes-Theorem" data-bild="alarm" data-achse="prozent" data-kurven="vorher balken 1; nachher balken 0 bewegt unsichtbar" data-namen="vorher: Vor dem Alarm | nachher: Nach dem Alarm"}
+Ein Sensor meldet eine heiß gelaufene Achse. An 1&nbsp;% der Tage läuft wirklich eine Achse heiß. Der Sensor erkennt 99&nbsp;% dieser Fälle, schlägt aber auch an 5&nbsp;% der übrigen Tage an. Wie wahrscheinlich ist die Achse jetzt wirklich heiß?
+
+- [Über 90&nbsp;%]{.wsa-wahl-q data-ziel="balken 95"} [Die 99&nbsp;% sind die Likelihood. Wie oft gibt es überhaupt eine heiße Achse?]{.wsa-hinweis}
+- [Rund 50&nbsp;%]{.wsa-wahl-q data-ziel="balken 50"} [Zähle mit 10.000 Tagen: Wie viele echte Alarme gibt es, wie viele Fehlalarme?]{.wsa-hinweis}
+- [Unter 20&nbsp;%]{.wsa-wahl-q data-ziel="balken 16.7" data-passt="ja"}
+
+[Passt: unter 20&nbsp;%.]{.wsa-einordnung} Von 10.000 Tagen sind 100 echt, davon meldet der Sensor 99. An 495 der 9.900 übrigen Tage schlägt er fälschlich an. Von 594 Alarmen sind also nur 99 echt: 16,7&nbsp;%. [Kapitel&nbsp;2]{.wsa-kap}
+:::
+
+::: {.wsa-szene data-kapitel="2" data-thema="Bayes-Theorem" data-bild="alarm" data-achse="prozent" data-kurven="vorher balken 20; nachher balken 0 bewegt unsichtbar" data-namen="vorher: Vor dem Alarm | nachher: Nach dem Alarm"}
+Ein Sensor erkennt 99&nbsp;% der heiß gelaufenen Achsen und schlägt an 5&nbsp;% der übrigen Tage fälschlich an. Auf einer alten Strecke läuft an 20&nbsp;% der Tage wirklich eine Achse heiß. Der Sensor meldet Alarm. Wie wahrscheinlich ist die Achse wirklich heiß?
+
+- [Unter 20&nbsp;%]{.wsa-wahl-q data-ziel="balken 17"} [Auf dieser Strecke ist eine heiße Achse häufig. Was macht das mit einem Alarm?]{.wsa-hinweis}
+- [Rund 50&nbsp;%]{.wsa-wahl-q data-ziel="balken 50"} [Rechne mit 10.000 Tagen: 2.000 echte Fälle. Wie viele Fehlalarme kommen dazu?]{.wsa-hinweis}
+- [Über 80&nbsp;%]{.wsa-wahl-q data-ziel="balken 83.2" data-passt="ja"}
+
+[Passt: über 80&nbsp;%.]{.wsa-einordnung} Von 10.000 Tagen sind 2.000 echt, der Sensor meldet 1.980 davon. An 400 der 8.000 übrigen Tage schlägt er fälschlich an. 1.980 von 2.380 Alarmen sind echt: 83,2&nbsp;%. Mit einem höheren Prior sagt derselbe Alarm viel mehr. [Kapitel&nbsp;2]{.wsa-kap}
+:::
+
+::: {.wsa-szene data-kapitel="3" data-thema="Prior" data-bild="kurve" data-achse="-4 20 4" data-einheit="θ: eingesparte Minuten je Fahrt" data-y="dichte 0.42" data-kurven="prior normal 8 2; neu normal 8 2 bewegt unsichtbar" data-namen="prior: Dein Prior | neu: Prior der Kollegin"}
+Dein Prior hat die Mitte 8&nbsp;Minuten und die SD&nbsp;2. Eine Kollegin tippt auch auf 8&nbsp;Minuten, ist sich aber viel unsicherer. Wie sieht ihr Prior aus?
+
+- [Gleiche Mitte, breiter]{.wsa-wahl-q data-ziel="normal 8 4" data-passt="ja"}
+- [Gleiche Mitte, schmaler]{.wsa-wahl-q data-ziel="normal 8 1"} [Eine schmale Kurve heißt: Ich lege mich fest. Passt das zu „viel unsicherer“?]{.wsa-hinweis}
+- [Mitte bei 4, gleich breit]{.wsa-wahl-q data-ziel="normal 4 2"} [Ihr bester Tipp ist auch 8. Was bleibt also gleich?]{.wsa-hinweis}
+
+[Passt: gleiche Mitte, breiter.]{.wsa-einordnung} Unsicherheit zeigt sich in der Breite. Mit SD&nbsp;4 hält sie Werte von etwa 0 bis 16&nbsp;Minuten für gut möglich, du nur von 4 bis 12. [Kapitel&nbsp;3]{.wsa-kap}
+:::
+
+::: {.wsa-szene data-kapitel="3" data-thema="Prior" data-bild="kurve" data-achse="-5 35 5" data-einheit="θ: eingesparte Minuten je Fahrt" data-y="dichte 0.22" data-kurven="prior normal 8 2; neu normal 8 2 bewegt unsichtbar" data-namen="prior: Prior mit Mitte 8, SD 2 | neu: Gesuchter Prior"}
+Welcher Prior hält 30&nbsp;Minuten Einsparung für genauso plausibel wie 3&nbsp;Minuten?
+
+- [Eine flache Linie]{.wsa-wahl-q data-ziel="flach" data-passt="ja"}
+- [Eine breite Glocke um 8]{.wsa-wahl-q data-ziel="normal 8 6"} [Vergleiche die Höhe der Kurve bei 3 und bei 30.]{.wsa-hinweis}
+- [Eine Glocke um 30]{.wsa-wahl-q data-ziel="normal 30 2"} [Hier wäre 30 viel plausibler als 3. Gesucht ist „genauso plausibel“.]{.wsa-hinweis}
+
+[Passt: eine flache Linie.]{.wsa-einordnung} Nur die flache Linie gibt jedem Wert dieselbe Höhe. Sie ist deshalb keine neutrale Wahl: Sie behauptet, eine halbe Stunde Einsparung sei so glaubhaft wie ein paar Minuten. [Kapitel&nbsp;3]{.wsa-kap}
+:::
+
+::: {.wsa-szene data-kapitel="4" data-thema="Likelihood" data-bild="stichprobe" data-achse="0 12 2" data-einheit="θ: eingesparte Minuten je Fahrt" data-y="dichte 0.62" data-kurven="punkte punkte 4 6 5 3 7; daten normal 6 0.71 bewegt unsichtbar" data-namen="punkte: Fünf Messwerte"}
+Fünf Testfahrten auf einer neuen Strecke sparen 4, 6, 5, 3 und 7&nbsp;Minuten. Bei welchem Wert der durchschnittlichen Einsparung θ hat die Likelihood ihre Spitze?
+
+- [Bei 5&nbsp;Minuten]{.wsa-wahl-q data-ziel="normal 5 0.71" data-passt="ja"}
+- [Bei 7&nbsp;Minuten, dem höchsten Wert]{.wsa-wahl-q data-ziel="normal 7 0.71"} [Die Likelihood fragt, wie gut alle fünf Messwerte zusammen zu einem Wert passen.]{.wsa-hinweis}
+- [Bei 3&nbsp;Minuten]{.wsa-wahl-q data-ziel="normal 3 0.71"} [Liegt 3 mitten zwischen den Messwerten oder am Rand?]{.wsa-hinweis}
+
+[Passt: bei 5&nbsp;Minuten.]{.wsa-einordnung} Am besten passen die fünf Werte zu ihrem Mittelwert: (4 + 6 + 5 + 3 + 7) / 5 = 5. Die Likelihood sagt nur, wie gut die Daten passen. Wie plausibel 5 insgesamt ist, weißt du erst mit dem Prior. [Kapitel&nbsp;4]{.wsa-kap}
+:::
+
+::: {.wsa-szene data-kapitel="4" data-thema="Likelihood" data-bild="stichprobe" data-achse="0 12 2" data-einheit="θ: eingesparte Minuten je Fahrt" data-y="dichte 0.85" data-kurven="vorher normal 6 1; daten normal 6 1 bewegt" data-namen="vorher: Likelihood aus 5 Fahrten | daten: Likelihood aus 20 Fahrten"}
+Fünf Testfahrten sparten im Schnitt 6&nbsp;Minuten. Jetzt sind es 20&nbsp;Fahrten, wieder mit dem Schnitt 6, und sie streuen weiter mit SD&nbsp;2,2. Wie sieht die Likelihood jetzt aus?
+
+- [Schmaler, Spitze weiter bei 6]{.wsa-wahl-q data-ziel="normal 6 0.5" data-passt="ja"}
+- [Breiter, Spitze bei 6]{.wsa-wahl-q data-ziel="normal 6 2"} [Jede weitere Fahrt ist ein weiterer Faktor im Produkt. Wird die Likelihood damit wählerischer oder großzügiger?]{.wsa-hinweis}
+- [Gleich breit, Spitze bei 8]{.wsa-wahl-q data-ziel="normal 8 1"} [Wo liegt der Schnitt der Fahrten?]{.wsa-hinweis}
+
+[Passt: schmaler, Spitze weiter bei 6.]{.wsa-einordnung} Mit mehr Fahrten passen nur noch Werte nah am Mittelwert gut. Die SD der Likelihood sinkt von 1 auf 0,5, denn 2,24 geteilt durch die Wurzel aus 20 ergibt rund 0,5. [Kapitel&nbsp;4]{.wsa-kap}
+:::
+
+::: {.wsa-szene data-kapitel="5" data-thema="Posterior" data-bild="glocken" data-achse="0 12 2" data-einheit="θ: eingesparte Minuten je Fahrt" data-y="dichte 0.9" data-kurven="prior normal 8 2; daten normal 6 0.5; posterior normal 7 0.49 bewegt unsichtbar"}
+Dein Prior hat die Mitte 8 und die SD&nbsp;2. Zwanzig Testfahrten zeigen im Schnitt 6&nbsp;Minuten, ihre Likelihood hat die SD&nbsp;0,5. Wo landet der Posterior?
+
+- [Knapp über 6, nah an den Daten]{.wsa-wahl-q data-ziel="normal 6.12 0.486" data-passt="ja"}
+- [Genau in der Mitte, bei 7]{.wsa-wahl-q data-ziel="normal 7 0.486"} [Die Mitte stimmt nur, wenn Prior und Daten gleich genau sind. Welche Kurve ist hier schmaler?]{.wsa-hinweis}
+- [Nah am Prior, bei 7,9]{.wsa-wahl-q data-ziel="normal 7.9 0.486"} [Wer sicherer ist, zieht stärker. Wer ist hier sicherer?]{.wsa-hinweis}
+
+[Passt: knapp über 6.]{.wsa-einordnung} Die Daten sind viermal so genau wie der Prior, und Genauigkeit zählt im Quadrat: 16 Teile Gewicht für die Daten, 1 Teil für den Prior. Der Posterior landet bei 6,1 und ist schmaler als beide Zutaten. [Kapitel&nbsp;5]{.wsa-kap}
+:::
+
+::: {.wsa-szene data-kapitel="5" data-thema="Posterior" data-bild="glocken" data-achse="0 18 2" data-einheit="θ: eingesparte Minuten je Fahrt" data-y="dichte 0.95" data-kurven="prior normal 14 0.5; daten normal 6 1; posterior normal 10 0.447 bewegt unsichtbar"}
+Jemand übernimmt das Versprechen eines anderen Herstellers sehr selbstsicher: Prior mit Mitte 14 und SD&nbsp;0,5. Die fünf Testfahrten liegen im Schnitt bei 6, ihre Likelihood hat die SD&nbsp;1. Wo landet der Posterior?
+
+- [Bei 6, bei den Daten]{.wsa-wahl-q data-ziel="normal 6 0.447"} [Ein Prior mit SD&nbsp;0,5 ist sehr sicher. Können fünf Fahrten ihn einfach übergehen?]{.wsa-hinweis}
+- [Genau dazwischen, bei 10]{.wsa-wahl-q data-ziel="normal 10 0.447"} [Die Mitte stimmt nur bei gleicher Genauigkeit. Welche Kurve ist hier schmaler?]{.wsa-hinweis}
+- [Bei 12,4, nah am Prior]{.wsa-wahl-q data-ziel="normal 12.4 0.447" data-passt="ja"}
+
+[Passt: bei 12,4.]{.wsa-einordnung} Der Prior ist doppelt so genau wie die Daten und bekommt vier Fünftel des Gewichts: (4 · 14 + 6) / 5 = 12,4. Keine der fünf Fahrten sparte mehr als 9&nbsp;Minuten. Ein enger, falscher Prior verbiegt das Ergebnis, deshalb gehört er offen in jeden Bericht. [Kapitel&nbsp;5]{.wsa-kap}
+:::
+
+::: {.wsa-szene data-kapitel="5" data-thema="Glaubwürdigkeitsintervall" data-bild="intervall" data-achse="3 9 1" data-einheit="θ: eingesparte Minuten je Fahrt" data-y="dichte 0.92" data-kurven="posterior normal 6.12 0.486" data-flaeche="5.17 7.07"}
+Nach 20 Testfahrten hat der Posterior die Mitte 6,1 und das [95-%-Glaubwürdigkeitsintervall]{.text-nowrap} von 5,2 bis 7,1&nbsp;Minuten. Welcher Satz beschreibt das Intervall?
+
+- [Wenn Modell und Prior stimmen, liegt die durchschnittliche Einsparung mit 95&nbsp;% Wahrscheinlichkeit zwischen 5,2 und 7,1&nbsp;Minuten.]{.wsa-wahl-q data-passt="ja"}
+- [95&nbsp;% aller einzelnen Fahrten sparen zwischen 5,2 und 7,1&nbsp;Minuten.]{.wsa-wahl-q} [Der Posterior beschreibt den Durchschnitt. Einzelne Fahrten streuen viel stärker.]{.wsa-hinweis}
+- [In 95 von 100 Wiederholungen der Studie enthielte ein so berechnetes Intervall den wahren Wert.]{.wsa-wahl-q} [So liest man ein Konfidenzintervall. Was sagt der Posterior direkt über die Einsparung?]{.wsa-hinweis}
+
+[Passt: der erste Satz.]{.wsa-einordnung} Unter der Posterior-Kurve liegen zwischen 5,2 und 7,1 genau 95&nbsp;% der Fläche. Das ist die direkte Aussage, die viele fälschlich einem Konfidenzintervall zuschreiben. [Kapitel&nbsp;5]{.wsa-kap}
+:::
+
+::: {.wsa-szene data-kapitel="6" data-thema="Vorhersage" data-bild="pfad" data-achse="-2 14 2" data-einheit="eingesparte Minuten" data-y="dichte 0.9" data-kurven="posterior normal 6.12 0.486; vorhersage normal 6.12 0.486 bewegt unsichtbar" data-namen="posterior: Posterior für den Durchschnitt | vorhersage: Vorhersage für morgen"}
+Nach 20 Testfahrten liegt der Posterior bei 6,1&nbsp;Minuten mit SD&nbsp;0,5. Einzelne Fahrten streuen mit SD&nbsp;2,2. Wie breit ist die Vorhersage für die Fahrt morgen früh?
+
+- [So breit wie der Posterior]{.wsa-wahl-q data-ziel="normal 6.12 0.486"} [Zur Unsicherheit über den Durchschnitt kommt bei einer einzelnen Fahrt noch etwas dazu. Was?]{.wsa-hinweis}
+- [Viel breiter als der Posterior]{.wsa-wahl-q data-ziel="normal 6.12 2.29" data-passt="ja"}
+- [Schmaler als der Posterior]{.wsa-wahl-q data-ziel="normal 6.12 0.3"} [Kann eine einzelne Fahrt sicherer vorhersagbar sein als ihr Durchschnitt?]{.wsa-hinweis}
+
+[Passt: viel breiter.]{.wsa-einordnung} Die Vorhersage zählt beide Unsicherheiten zusammen: die Wurzel aus 0,5² plus 2,2², also rund 2,3. Mehr Daten machen den Posterior schmal, die Schwankung der einzelnen Fahrt bleibt. [Kapitel&nbsp;6]{.wsa-kap}
+:::
+
+::: {.wsa-szene data-kapitel="7" data-thema="MCMC" data-bild="pfad" data-achse="2 11 1" data-einheit="θ: eingesparte Minuten je Fahrt" data-y="dichte 0.56" data-kurven="posterior normal 6.4 0.89; schritte histo leer bewegt" data-namen="posterior: Posterior, exakt"}
+Ein MCMC-Spaziergang mit 5.000 Schritten soll diesen Posterior finden: Mitte 6,4, SD&nbsp;0,9. Wie sieht das Histogramm der besuchten Orte aus?
+
+- [Es liegt eng an der Kurve]{.wsa-wahl-q data-ziel="histo passend" data-passt="ja"}
+- [Ein einziger hoher Turm am Gipfel]{.wsa-wahl-q data-ziel="histo turm"} [Der Spaziergang geht auch bergab. Was heißt das für die Hänge?]{.wsa-hinweis}
+- [Gleichmäßig über alle Werte]{.wsa-wahl-q data-ziel="histo flach"} [Wo bleibt der Spaziergang länger, oben oder unten?]{.wsa-hinweis}
+
+[Passt: eng an der Kurve.]{.wsa-einordnung} Der Spaziergang hält sich lange dort auf, wo der Posterior hoch ist, und besucht die Hänge so oft, wie es ihrer Höhe entspricht. Mit 5.000 Schritten zeichnen die besuchten Orte deshalb die ganze Kurve nach, mit ihrer Breite. [Kapitel&nbsp;7]{.wsa-kap}
+:::
+
+::: {.wsa-mitnehmen}
+**Das nimmst du mit**
+
+- Bayesianisch heißt Wahrscheinlichkeit: wie sicher du dir bist. Die Breite der Kurve zeigt deine Unsicherheit.
+- Ein Alarm sagt wenig, wenn das Gesuchte selten ist. Der Prior zählt immer mit.
+- Der Posterior verbindet Prior und Likelihood. Wer sicherer ist, zieht stärker.
+- Eine Vorhersage für den Einzelfall ist breiter als die Schätzung des Durchschnitts.
+- Gibt es keine Formel, zieht MCMC Stichproben aus dem Posterior.
+:::
+
+::::
+
+<script src="assets/abschluss.js"></script>
+
+## Wie es weitergeht
+
+Wie eine vollständige bayesianische Auswertung aussieht, zeigt der Hub „[Beyond p-values]{.text-nowrap}“ mit allen Workshops, Methoden und Ressourcen.
+
+<nav class="workshop-nav" aria-label="Kapitelnavigation">
+  <a class="wnav-prev" href="chap7.html"><span class="wnav-dir">Zurück</span><span class="wnav-sub">7&nbsp;·&nbsp;Numerische Berechnung (MCMC)</span></a>
+  <a class="wnav-hub" href="index.html#die-kapitel"><span class="wnav-dir">Übersicht</span><span class="wnav-sub">Kapitelübersicht</span></a>
+  <a class="wnav-next" href="https://hannesdiemerling.github.io/Frequent-Reformation/"><span class="wnav-dir">Weiter</span><span class="wnav-sub"><span class="text-nowrap">Beyond p-values</span>&nbsp;·&nbsp;Startseite</span></a>
+</nav>
