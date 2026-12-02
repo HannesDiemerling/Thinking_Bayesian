@@ -329,7 +329,7 @@ Mitte, SD und Dichte stehen zum Nachschlagen unter [Begriffe und Formeln](begrif
 Der Prior steht: Mitte 8, SD 2. Jetzt kommen die Daten. Im nächsten Kapitel wertest du fünf Testfahrten aus und lernst den zweiten Baustein kennen, die Likelihood.
 
 <nav class="workshop-nav" aria-label="Kapitelnavigation">
-  <a class="wnav-prev" href="chap2.html"><span class="wnav-dir">Zurück</span><span class="wnav-sub">2 · Das Bayes-Theorem</span></a>
+  <a class="wnav-prev" href="chap2.html"><span class="wnav-dir">Zurück</span><span class="wnav-sub">2&nbsp;·&nbsp;Das Bayes-Theorem</span></a>
   <a class="wnav-hub" href="https://hannesdiemerling.github.io/Frequent-Reformation/workshops/"><span class="wnav-dir">Übersicht</span><span class="wnav-sub">Alle Workshops</span></a>
-  <a class="wnav-next" href="chap4.html"><span class="wnav-dir">Weiter</span><span class="wnav-sub">4 · Die Likelihood</span></a>
+  <a class="wnav-next" href="chap4.html"><span class="wnav-dir">Weiter</span><span class="wnav-sub">4&nbsp;·&nbsp;Die Likelihood</span></a>
 </nav>

@@ -340,7 +340,7 @@ Die Schreibweise $P(D \mid \theta)$ und alle anderen Zeichen findest du unter [B
 Du hast jetzt beide Zutaten: den Prior mit der Mitte 8 und die Likelihood mit der Spitze bei 6. Im nächsten Kapitel werden sie multipliziert. Heraus kommt der Posterior.
 
 <nav class="workshop-nav" aria-label="Kapitelnavigation">
-  <a class="wnav-prev" href="chap3.html"><span class="wnav-dir">Zurück</span><span class="wnav-sub">3 · Der Prior</span></a>
+  <a class="wnav-prev" href="chap3.html"><span class="wnav-dir">Zurück</span><span class="wnav-sub">3&nbsp;·&nbsp;Der Prior</span></a>
   <a class="wnav-hub" href="https://hannesdiemerling.github.io/Frequent-Reformation/workshops/"><span class="wnav-dir">Übersicht</span><span class="wnav-sub">Alle Workshops</span></a>
-  <a class="wnav-next" href="chap5.html"><span class="wnav-dir">Weiter</span><span class="wnav-sub">5 · Der Posterior</span></a>
+  <a class="wnav-next" href="chap5.html"><span class="wnav-dir">Weiter</span><span class="wnav-sub">5&nbsp;·&nbsp;Der Posterior</span></a>
 </nav>

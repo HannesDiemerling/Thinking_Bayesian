@@ -307,7 +307,7 @@ Das Zeichen $\tilde{y}$ und die beiden Arten von Unsicherheit findest du unter [
 Bisher ließ sich jeder Posterior mit einer Formel ausrechnen. Bei größeren Modellen geht das nicht mehr. Das letzte Kapitel zeigt, wie der Computer den Posterior dann trotzdem findet.
 
 <nav class="workshop-nav" aria-label="Kapitelnavigation">
-  <a class="wnav-prev" href="chap5.html"><span class="wnav-dir">Zurück</span><span class="wnav-sub">5 · Der Posterior</span></a>
+  <a class="wnav-prev" href="chap5.html"><span class="wnav-dir">Zurück</span><span class="wnav-sub">5&nbsp;·&nbsp;Der Posterior</span></a>
   <a class="wnav-hub" href="https://hannesdiemerling.github.io/Frequent-Reformation/workshops/"><span class="wnav-dir">Übersicht</span><span class="wnav-sub">Alle Workshops</span></a>
-  <a class="wnav-next" href="chap7.html"><span class="wnav-dir">Weiter</span><span class="wnav-sub">7 · Numerische Berechnung (MCMC)</span></a>
+  <a class="wnav-next" href="chap7.html"><span class="wnav-dir">Weiter</span><span class="wnav-sub">7&nbsp;·&nbsp;Numerische Berechnung (MCMC)</span></a>
 </nav>

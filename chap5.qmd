@@ -350,7 +350,7 @@ Prior, Likelihood, Posterior und Evidenz stehen nebeneinander unter [Begriffe un
 Der Posterior beschreibt den Durchschnitt: etwa 6,4 Minuten. Das Projektteam will aber wissen, was bei der Fahrt morgen früh passiert. Das ist eine andere Frage, und sie hat eine breitere Antwort.
 
 <nav class="workshop-nav" aria-label="Kapitelnavigation">
-  <a class="wnav-prev" href="chap4.html"><span class="wnav-dir">Zurück</span><span class="wnav-sub">4 · Die Likelihood</span></a>
+  <a class="wnav-prev" href="chap4.html"><span class="wnav-dir">Zurück</span><span class="wnav-sub">4&nbsp;·&nbsp;Die Likelihood</span></a>
   <a class="wnav-hub" href="https://hannesdiemerling.github.io/Frequent-Reformation/workshops/"><span class="wnav-dir">Übersicht</span><span class="wnav-sub">Alle Workshops</span></a>
-  <a class="wnav-next" href="chap6.html"><span class="wnav-dir">Weiter</span><span class="wnav-sub">6 · Vorhersagen</span></a>
+  <a class="wnav-next" href="chap6.html"><span class="wnav-dir">Weiter</span><span class="wnav-sub">6&nbsp;·&nbsp;Vorhersagen</span></a>
 </nav>
