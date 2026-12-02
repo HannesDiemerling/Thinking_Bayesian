@@ -68,7 +68,7 @@ Die App wird geladen. Beim ersten Aufruf kann das bis zu einer Minute dauern.
 
 ```{shinylive-python}
 #| standalone: true
-#| viewerHeight: 430
+#| viewerHeight: 470
 
 from shiny import App, render, ui
 import textwrap
@@ -178,17 +178,18 @@ app_ui = ui.page_fluid(
     ui.tags.style(APP_CSS),
     ui.card(
         ui.card_header("SmartRail: Ist der Alarm echt?"),
-        # Zeile 1: die drei Regler. Zeile 2: Plot und Kernzahlen.
+        # Am Laptop: die drei Regler und die Kernzahlen untereinander, der Plot daneben
+        # und so hoch wie diese Spalte. So bleibt neben dem Infofeld keine leere Fläche.
+        # Am Handy stehen Regler, Kernzahlen und Plot in dieser Reihenfolge untereinander.
         ui.layout_columns(
-            ui.input_slider("prior", "Tage mit Störung (%)", 1, 100, 3),
-            ui.input_slider("likelihood", "Erkennungsrate (%)", 1, 100, 95),
-            ui.input_slider("false_positive", "Fehlalarmrate (%)", 1, 100, 8),
-            col_widths={"sm": (4, 4, 4)},
-        ),
-        ui.layout_columns(
-            ui.output_plot("bayes_plot", height=PLOT_H),
-            ui.output_ui("info"),
-            col_widths={"sm": (6, 6)},
+            ui.div(
+                ui.input_slider("prior", "Tage mit Störung (%)", 1, 100, 3),
+                ui.input_slider("likelihood", "Erkennungsrate (%)", 1, 100, 95),
+                ui.input_slider("false_positive", "Fehlalarmrate (%)", 1, 100, 8),
+                ui.output_ui("info"),
+            ),
+            ui.output_plot("bayes_plot", height="400px"),
+            col_widths={"sm": (5, 7)},
         ),
     ),
 )
