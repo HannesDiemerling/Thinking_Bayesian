@@ -295,13 +295,13 @@ app = App(app_ui, server)
 - [ ] Beide werden sehr klein. Mit so vielen Daten wird auch die einzelne Fahrt fast genau vorhersagbar.
   - Das denken viele. In der App bleibt die Vorhersage aber breit, auch wenn du die Unsicherheit über $\theta$ auf den kleinsten Wert stellst: SD&nbsp;2,3 statt 2,4. Wetter und Auslastung schwanken weiter.
 - [ ] Die Schwankung der Fahrten wird kleiner, die Unsicherheit über den Durchschnitt bleibt.
-  - Hier sind die beiden vertauscht. Mehr Daten verändern nicht, wie stark einzelne Fahrten schwanken. Sie verringern, wie unsicher du über den Durchschnitt bist.
+  - Fast. Hier sind die beiden vertauscht. Mehr Daten verändern nicht, wie stark einzelne Fahrten schwanken. Sie verringern, wie unsicher du über den Durchschnitt bist.
 - [x] Die Unsicherheit über den Durchschnitt wird sehr klein, die Schwankung der Fahrten bleibt.
   - Genau. Der Posterior wird sehr schmal, die Zufalls-Schwankung der einzelnen Fahrten bleibt. Wetter und Auslastung ändern sich nicht, nur weil du mehr gemessen hast.
 :::
 
 ::: {.ws-frage}
-**Frage 3.** Eine Pressemitteilung meldet: „SmartRail spart 6,4&nbsp;Minuten pro Fahrt.“ Was sollte dazu, damit Fahrgäste den Satz nicht falsch verstehen?
+**Frage 3.** Eine Pressemitteilung meldet: „SmartRail spart 6,4&nbsp;Minuten pro Fahrt.“ Was sollte die Meldung noch sagen, damit Fahrgäste den Satz nicht falsch verstehen?
 
 - [ ] Das Intervall 4,6 bis 8,2&nbsp;Minuten: So viel spart die einzelne Fahrt mit 95&nbsp;% Wahrscheinlichkeit.
   - Naheliegend, aber 4,6 bis 8,2 ist das Glaubwürdigkeitsintervall für den Durchschnitt. Für die einzelne Fahrt ist der Bereich viel breiter, weil die Schwankung der Fahrten dazukommt.

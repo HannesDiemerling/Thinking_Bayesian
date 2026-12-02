@@ -320,7 +320,7 @@ app = App(app_ui, server)
 - [x] Für Modelle, bei denen es keine Formel gibt: Dort lässt sich die Evidenz nicht ausrechnen.
   - Genau. Das ist bei den meisten echten Modellen mit mehreren Parametern so. MCMC kommt ohne die Evidenz im Nenner aus, weil es nur Höhen miteinander vergleicht.
 - [ ] Um ohne Prior auszukommen: Mit MCMC braucht man kein Vorwissen mehr.
-  - Fast. MCMC kommt ohne die Evidenz aus, nicht ohne den Prior. Die Höhe des Hügels ist Prior mal Likelihood, das Vorwissen geht also weiter ein.
+  - Naheliegend, aber MCMC kommt ohne die Evidenz aus, nicht ohne den Prior. Die Höhe des Hügels ist Prior mal Likelihood, das Vorwissen geht also weiter ein.
 :::
 
 ::: {.ws-frage}
@@ -342,7 +342,7 @@ app = App(app_ui, server)
 - [ ] Du übernimmst 5,2 als Ergebnis. Der Spaziergang zieht ja Stichproben aus dem Posterior.
   - Naheliegend, aber eine kurze Kette ist unzuverlässig. In 50&nbsp;Schritten steckt noch viel vom Anlauf ab 0, und wenige Werte schwanken stark.
 - [ ] Du startest neu, bis ein Lauf eine Mitte nahe bei 6,4 liefert, und nimmst diesen.
-  - Das klingt pragmatisch. In echten Modellen kennst du die richtige Mitte aber nicht. Wer so lange neu startet, bis es passt, bekommt nur das heraus, was er erwartet hat.
+  - Das klingt pragmatisch. In echten Modellen kennst du die richtige Mitte aber nicht. Wer so lange neu startet, bis es passt, bekommt nur das heraus, was vorher schon erwartet war.
 - [x] Du lässt den Spaziergang länger laufen und prüfst, ob sich Mitte und Breite beruhigen.
   - Genau. 50&nbsp;Schritte sind zu wenig. Das Histogramm ist dann noch stark vom Zufall und vom Startpunkt geprägt. Mit 5.000&nbsp;Schritten lag es in der App eng an der exakten Kurve.
 :::
@@ -376,7 +376,7 @@ Du bist am Ende des Workshops. Der ganze Weg in sieben Sätzen:
 
 Am besten merkst du, was sitzt, wenn du es jemandem erklärst. Schreibe drei Sätze an eine Mitstudentin: Was sind Prior, Likelihood und Posterior? Benutze das SmartRail-Beispiel.
 
-::: {.callout-note collapse="true" title="Lösung"}
+::: {.callout-note collapse="true" title="Musterantwort"}
 Ein möglicher Text: „Der Prior ist, was ich vor den Daten glaube: Der Hersteller verspricht 8&nbsp;Minuten Einsparung, ich halte 4 bis 12 für möglich. Die Likelihood sagt, wie gut meine fünf Testfahrten zu jedem möglichen Wert passen, am besten zu ihrem Mittelwert 6. Der Posterior verbindet beides: Ich glaube jetzt an etwa 6,4&nbsp;Minuten, mit 95&nbsp;% Wahrscheinlichkeit zwischen 4,6 und 8,2.“
 :::
 

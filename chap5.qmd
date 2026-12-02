@@ -341,7 +341,7 @@ Der Posterior ist außerdem **schmaler als beide Zutaten** (SD&nbsp;0,9 statt 2 
 - [ ] „Ganz gleich, welcher Prior: Die durchschnittliche Einsparung liegt mit 95&nbsp;% Wahrscheinlichkeit zwischen 4,6 und 8,2&nbsp;Minuten.“
   - Fast. Die Aussage über den Durchschnitt passt, aber sie hängt am Prior. Mit dem engen Prior bei 20&nbsp;Minuten hat die App ein ganz anderes Intervall gezeigt, 11,6 bis 14,4&nbsp;Minuten.
 - [ ] „In 95 von 100 Wiederholungen der Studie enthält ein so berechnetes Intervall die wahre Einsparung.“
-  - Das ist die Lesart des Konfidenzintervalls aus Kapitel&nbsp;1. Sie spricht über das Verfahren. Das Glaubwürdigkeitsintervall spricht direkt über $\theta$.
+  - Das denken viele, denn so lautet die Lesart des Konfidenzintervalls aus Kapitel&nbsp;1. Sie spricht über das Verfahren. Das Glaubwürdigkeitsintervall spricht direkt über $\theta$.
 :::
 
 ::: {.ws-frage}

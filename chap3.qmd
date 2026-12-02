@@ -304,7 +304,7 @@ app = App(app_ui, server)
 
 - [ ] Nichts. Er ist neutral und überlässt die ganze Aussage den Daten.
   - Das denken viele, weil „flach“ nach „keine Meinung“ klingt. Der Haken: Auch „alle Werte gleich plausibel“ ist eine Behauptung, und bei SmartRail eine schlechte.
-- [x] Dass 30&nbsp;Minuten Einsparung genauso plausibel sind wie 3&nbsp;Minuten.
+- [x] Dass SmartRail die Verspätung ebenso gut um 25&nbsp;Minuten vergrößern wie um 5&nbsp;Minuten verringern könnte.
   - Genau. Ein flacher Prior ist nicht automatisch die neutralste Wahl. Er hält 30&nbsp;Minuten für so glaubhaft wie 3 und eine Verschlechterung für so glaubhaft wie eine Verbesserung. Das widerspricht dem, was man weiß.
 - [ ] Dass die Einsparung am ehesten bei 0&nbsp;Minuten liegt, also bei keinem Effekt.
   - Naheliegend, wenn du an den Start der App denkst. Dort liegt die Mitte bei 0, aber die Kurve hat einen Gipfel. Ein flacher Prior hat keinen Gipfel, er bevorzugt keinen Wert.
@@ -314,10 +314,10 @@ app = App(app_ui, server)
 **Frage 2.** Zwei Kolleginnen haben beide die Mitte&nbsp;8 gewählt. Anna nimmt SD&nbsp;1, Bahar nimmt SD&nbsp;5. Welcher Satz beschreibt den Unterschied?
 
 - [ ] Bahar weiß mehr als Anna, denn ihre Kurve deckt viel mehr mögliche Werte ab.
-  - Naheliegend, aber eine breite Kurve heißt: Ich weiß wenig. Bahar lässt viele Werte offen, weil sie sich nicht festlegen will.
+  - Naheliegend, aber eine breite Kurve heißt: Ich weiß wenig. Bahar lässt viele Werte offen, weil sie unsicher ist.
 - [ ] Anna erwartet weniger Einsparung als Bahar, denn ihre SD ist kleiner.
-  - Fast. Die SD verschiebt die Kurve nicht. Was beide erwarten, sagt die Mitte, und die ist bei beiden 8.
-- [x] Beide tippen auf 8. Anna lässt etwa 6 bis 10 zu, Bahar etwa −2 bis 18.
+  - Naheliegend, aber die SD verschiebt die Kurve nicht. Was beide erwarten, sagt die Mitte, und die ist bei beiden 8.
+- [x] Beide tippen auf 8, aber Anna legt sich viel enger fest als Bahar.
   - Genau. Anna ist sich sehr sicher: Sie hält fast nur Werte zwischen 6 und 10&nbsp;Minuten für möglich. Bahar hält die 8 für den besten Tipp, lässt aber alles zwischen etwa −2 und 18&nbsp;Minuten zu. Die Mitte ist gleich, die Unsicherheit verschieden.
 - [ ] Gar nicht. Mit derselben Mitte haben beide auch dasselbe Vorwissen.
   - Das denken viele, weil die Mitte als Erstes ins Auge fällt. Die SD gehört aber genauso zum Prior. Sie sagt, wie sicher sich jemand ist.

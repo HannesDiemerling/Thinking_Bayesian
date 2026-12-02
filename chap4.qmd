@@ -320,16 +320,16 @@ Würdest du die Balkenhöhe für jedes $\theta$ nebeneinander auftragen, bekäms
 - [ ] Rund 13,5&nbsp;% der einzelnen Fahrten sparen ungefähr 8&nbsp;Minuten Verspätung ein.
   - Naheliegend, weil die erste Grafik einzelne Fahrten zeigt. Die Zahl beschreibt aber keine Fahrten. Sie sagt, wie gut alle fünf Messwerte zusammen zur Annahme 8 passen.
 - [ ] Die Annahme 8 ist damit widerlegt, weil die Likelihood unter der Hälfte liegt.
-  - Fast. Die 8 passt deutlich schlechter als die 6, aber eine feste Grenze, ab der eine Annahme ausscheidet, gibt es nicht. Zusammen mit dem Prior kann die 8 noch plausibel sein.
+  - Naheliegend, weil 0,135 klein wirkt. Die 8 passt deutlich schlechter als die 6, aber eine feste Grenze, ab der eine Annahme ausscheidet, gibt es nicht. Zusammen mit dem Prior kann die 8 noch plausibel sein.
 :::
 
 ::: {.ws-frage}
 **Frage 2.** Bei der Likelihood probierst du viele Werte durch. Was bleibt dabei fest, und was änderst du?
 
-- [x] Die fünf Messwerte bleiben fest. Du änderst die Annahme über die Einsparung.
+- [x] Die Daten 3, 7, 5, 9, 6 bleiben fest. Du schiebst nur die angenommene Einsparung hin und her.
   - Genau. Fest bleiben die Daten: 3, 7, 5, 9 und 6&nbsp;Minuten. Du änderst die Annahme über $\theta$ und fragst jedes Mal, wie gut die festen Daten dazu passen. In der App wandert deshalb die Kurve, die Punkte bleiben stehen.
 - [ ] Die Annahme über die Einsparung bleibt fest. Du änderst die Messwerte.
-  - Das ist die umgekehrte Richtung. So fragt man, welche Daten zu erwarten wären. Bei der Likelihood stehen die Daten aber fest, sie sind ja schon gemessen.
+  - Naheliegend, aber das ist die umgekehrte Richtung. So fragt man, welche Daten zu erwarten wären. Bei der Likelihood stehen die Daten aber fest, sie sind ja schon gemessen.
 - [ ] Messwerte und Annahme bleiben fest. Du änderst die Streuung der Fahrten.
   - Naheliegend, weil die Kurve eine Breite hat. Die Streuung ist in diesem Kapitel aber fest (rund 2,2&nbsp;Minuten). Verschoben wird die Annahme $\theta$.
 :::
