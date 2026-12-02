@@ -4,7 +4,7 @@ format: html
 ---
 
 ::: {.ws-meta}
-[Dauer: 10 min]{.ws-pill}
+[Dauer: 10&nbsp;min]{.ws-pill}
 :::
 
 ## Worum es geht
@@ -15,24 +15,24 @@ Danach kannst du an einem Beispiel erklären, was Wahrscheinlichkeit frequentist
 
 ## Theorie: Zwei Lesarten von Wahrscheinlichkeit
 
-Die Bahn sagt: „Dieser Zug ist zu 85 % pünktlich.“ Den Satz kannst du auf zwei Arten verstehen.
+Die Bahn sagt: „Dieser Zug ist zu 85&nbsp;% pünktlich.“ Den Satz kannst du auf zwei Arten verstehen.
 
 ### Frequentistisch: wie oft auf lange Sicht
 
-**Wahrscheinlichkeit ist ein Anteil bei sehr vielen Wiederholungen.** Würde dieser Zug unter gleichen Bedingungen immer wieder fahren, wäre er in 85 von 100 Fahrten pünktlich.
+**Wahrscheinlichkeit ist ein Anteil bei sehr vielen Wiederholungen.** Würde dieser Zug unter gleichen Bedingungen immer wieder fahren, wäre er in 85 von 100&nbsp;Fahrten pünktlich.
 
 Über deine eine Fahrt heute um 14 Uhr sagt diese Lesart streng genommen nichts. Heute ist der Zug entweder pünktlich oder nicht.
 
 ### Bayesianisch: wie sicher bin ich mir
 
-**Wahrscheinlichkeit ist ein Maß dafür, wie sicher du dir bist**, mit allem, was du gerade weißt. Du kennst die Strecke, du siehst das Wetter, und du sagst: „Ich bin mir zu 85 % sicher, dass mein Zug heute pünktlich kommt.“
+**Wahrscheinlichkeit ist ein Maß dafür, wie sicher du dir bist**, mit allem, was du gerade weißt. Du kennst die Strecke, du siehst das Wetter, und du sagst: „Ich bin mir zu 85&nbsp;% sicher, dass mein Zug heute pünktlich kommt.“
 
 Diese Lesart erlaubt eine Aussage über ein einzelnes Ereignis. Im Alltag und in der Forschung ist das oft genau das, was man wissen will.
 
 ::: {.callout-note title="Begriff: Wahrscheinlichkeit, zwei Lesarten"}
 **Frequentistisch:** Anteil, der sich bei sehr vielen Wiederholungen einpendelt. Beispiel: Bei sehr vielen Münzwürfen fällt in der Hälfte der Fälle Kopf.
 
-**Bayesianisch:** wie sicher du dir bist. Beispiel: „Ich bin mir zu 90 % sicher, dass ich die Haustür abgeschlossen habe.“ Die Tür ist zu oder offen, unsicher ist nur dein Wissen.
+**Bayesianisch:** wie sicher du dir bist. Beispiel: „Ich bin mir zu 90&nbsp;% sicher, dass ich die Haustür abgeschlossen habe.“ Die Tür ist zu oder offen, unsicher ist nur dein Wissen.
 :::
 
 ### Warum der Unterschied zählt
@@ -40,9 +40,9 @@ Diese Lesart erlaubt eine Aussage über ein einzelnes Ereignis. Im Alltag und in
 Viele klassische Kennzahlen sind frequentistisch gemeint und werden bayesianisch gelesen. Das bekannteste Beispiel ist das Konfidenzintervall, das du vielleicht aus Workshop&nbsp;01 kennst.
 
 ::: {.callout-note title="Begriff: 95-%-Konfidenzintervall"}
-Es heißt **nicht**: „Der wahre Wert liegt mit 95 % Wahrscheinlichkeit in diesem Bereich.“ Es heißt: „Das Verfahren liefert in 95 von 100 Wiederholungen einen Bereich, der den wahren Wert enthält.“
+Es heißt **nicht**: „Der wahre Wert liegt mit 95&nbsp;% Wahrscheinlichkeit in diesem Bereich.“ Es heißt: „Das Verfahren liefert in 95 von 100 Wiederholungen einen Bereich, der den wahren Wert enthält.“
 
-Die erste Aussage ist die, die sich die meisten wünschen. Sie ist eine bayesianische Aussage. Wie du sie bekommst, zeigt Kapitel 5.
+Die erste Aussage ist die, die sich die meisten wünschen. Sie ist eine bayesianische Aussage. Wie du sie bekommst, zeigt Kapitel&nbsp;5.
 :::
 
 ## Beispiel SmartRail: Pünktlichkeit auf der Pilotstrecke
@@ -50,14 +50,14 @@ Die erste Aussage ist die, die sich die meisten wünschen. Sie ist eine bayesian
 ::: {.callout-note title="Begriff: SmartRail"}
 SmartRail ist ein **erfundenes Pilot-System** der Deutschen Bahn. Es schaltet Signale und Weichen auf der Strecke zwischen München und Stuttgart automatisch. Du arbeitest im Datenteam und sollst herausfinden, was SmartRail bringt und wie sicher man sich dabei sein kann.
 
-Der Workshop stellt dazu drei Fragen. Kapitel 1: **Wie oft** ist ein Zug pünktlich? Kapitel 2: Ist ein **Störungsalarm** echt? Kapitel 3 bis 7: **Wie viele Minuten** Verspätung spart SmartRail im Schnitt?
+Der Workshop stellt dazu drei Fragen. Kapitel&nbsp;1: **Wie oft** ist ein Zug pünktlich? Kapitel&nbsp;2: Ist ein **Störungsalarm** echt? Kapitel&nbsp;3 bis 7: **Wie viele Minuten** Verspätung spart SmartRail im Schnitt?
 :::
 
-In diesem Kapitel geht es um die **Pünktlichkeitsquote**: den Anteil der Fahrten, die pünktlich ankommen. In unserer Simulation liegt die wahre Quote bei 85 %. In der echten Welt würdest du diesen Wert nicht kennen. Hier verraten wir ihn, damit du siehst, wie gut eine Schätzung ist.
+In diesem Kapitel geht es um die **Pünktlichkeitsquote**: den Anteil der Fahrten, die pünktlich ankommen. In unserer Simulation liegt die wahre Quote bei 85&nbsp;%. In der echten Welt würdest du diesen Wert nicht kennen. Hier verraten wir ihn, damit du siehst, wie gut eine Schätzung ist.
 
-Du beobachtest 10 Fahrten. 7 sind pünktlich, das sind 70 %. Eine Kollegin beobachtet 10 andere Fahrten. Bei ihr sind 9 pünktlich, also 90 %. **Bei wenigen Fahrten schwankt die beobachtete Quote stark**, obwohl sich an der Strecke nichts geändert hat.
+Du beobachtest 10&nbsp;Fahrten. 7 sind pünktlich, das sind 70&nbsp;%. Eine Kollegin beobachtet 10 andere Fahrten. Bei ihr sind 9 pünktlich, also 90&nbsp;%. **Bei wenigen Fahrten schwankt die beobachtete Quote stark**, obwohl sich an der Strecke nichts geändert hat.
 
-Eine einzelne Zahl wie „70 %“ verschweigt diese Unsicherheit. Beide Lesarten gehen unterschiedlich damit um:
+Eine einzelne Zahl wie „70&nbsp;%“ verschweigt diese Unsicherheit. Beide Lesarten gehen unterschiedlich damit um:
 
 - **Frequentistisch** ist die wahre Quote eine feste, unbekannte Zahl. Unsicher ist die Stichprobe: Eine andere Stichprobe hätte eine andere Quote geliefert.
 - **Bayesianisch** beschreibst du dein Wissen über die wahre Quote als Kurve. Sie zeigt für jede denkbare Quote, wie plausibel sie nach den bisherigen Fahrten ist.
@@ -72,14 +72,14 @@ Wie diese Kurve genau entsteht, lernst du in den Kapiteln 2 bis 5. Hier reicht e
 
 ## Deine Aufgabe
 
-Die App beobachtet für dich SmartRail-Fahrten. Der Balken zeigt die frequentistische Sicht: die bisher beobachtete Quote. Die Kurve zeigt die bayesianische Sicht: wie plausibel jede denkbare Quote ist. Die gepunktete Linie markiert in beiden Bildern die wahre Quote von 85 %.
+Die App beobachtet für dich SmartRail-Fahrten. Der Balken zeigt die frequentistische Sicht: die bisher beobachtete Quote. Die Kurve zeigt die bayesianische Sicht: wie plausibel jede denkbare Quote ist. Die gepunktete Linie markiert in beiden Bildern die wahre Quote von 85&nbsp;%.
 
 Die Kurve ist so gezeichnet, dass ihr höchster Punkt immer bei 1 liegt. Achte deshalb auf Lage und Breite, nicht auf die Höhe.
 
-1. **Erst schätzen.** Du beobachtest gleich nur 5 Fahrten. Welche Quoten hältst du für möglich, wenn die wahre Quote 85 % ist? Notiere den kleinsten und den größten Wert, den du erwartest.
+1. **Erst schätzen.** Du beobachtest gleich nur 5&nbsp;Fahrten. Welche Quoten hältst du für möglich, wenn die wahre Quote 85&nbsp;% ist? Notiere den kleinsten und den größten Wert, den du erwartest.
 2. **Ausprobieren.** Lass „Fahrten pro Klick“ auf 5 und klicke einmal auf „Beobachten“. Welche Quote zeigt der Balken? Wie breit ist die Kurve?
-3. **Mehr Daten.** Klicke weiter, bis du 10, 20 und 50 Fahrten hast. Stelle dann 50 Fahrten pro Klick ein und sammle 500 Fahrten. Was passiert mit dem Balken, was mit der Breite der Kurve?
-4. **Neue Stichprobe.** Stelle wieder 5 Fahrten pro Klick ein. Klicke auf „Neue Stichprobe“ und dann auf „Beobachten“. Mache das insgesamt viermal und notiere jedes Mal die Quote.
+3. **Mehr Daten.** Klicke weiter, bis du 10, 20 und 50&nbsp;Fahrten hast. Stelle dann 50&nbsp;Fahrten pro Klick ein und sammle 500&nbsp;Fahrten. Was passiert mit dem Balken, was mit der Breite der Kurve?
+4. **Neue Stichprobe.** Stelle wieder 5&nbsp;Fahrten pro Klick ein. Klicke auf „Neue Stichprobe“ und dann auf „Beobachten“. Mache das insgesamt viermal und notiere jedes Mal die Quote.
 5. **Erklären.** Wo liegt die Spitze der Kurve im Vergleich zum Balken? Was zeigt die Kurve, das der Balken nicht zeigt?
 
 ::: {.ws-loading}
@@ -324,21 +324,21 @@ app = App(app_ui, server)
 ::: {.callout-note collapse="true" title="Auflösung"}
 Alle sehen nach dem Laden dieselbe erste Stichprobe. Sie liefert diese Zahlen:
 
-| Fahrten | pünktlich | Balken | Kurve: plausibel (95 %) |
+| Fahrten | pünktlich | Balken | Kurve: plausibel (95&nbsp;%) |
 |---|---|---|---|
-| 5 | 3 | 60 % | 22 % bis 88 % |
-| 10 | 7 | 70 % | 39 % bis 89 % |
-| 20 | 16 | 80 % | 58 % bis 92 % |
-| 50 | 41 | 82 % | 69 % bis 90 % |
-| 500 | 428 | 86 % | 82 % bis 88 % |
+| 5 | 3 | 60&nbsp;% | 22&nbsp;% bis 88&nbsp;% |
+| 10 | 7 | 70&nbsp;% | 39&nbsp;% bis 89&nbsp;% |
+| 20 | 16 | 80&nbsp;% | 58&nbsp;% bis 92&nbsp;% |
+| 50 | 41 | 82&nbsp;% | 69&nbsp;% bis 90&nbsp;% |
+| 500 | 428 | 86&nbsp;% | 82&nbsp;% bis 88&nbsp;% |
 
-**Der Balken springt** bei wenigen Fahrten und beruhigt sich mit mehr Daten in der Nähe von 85 %. **Die Kurve wird mit mehr Fahrten schmaler.**
+**Der Balken springt** bei wenigen Fahrten und beruhigt sich mit mehr Daten in der Nähe von 85&nbsp;%. **Die Kurve wird mit mehr Fahrten schmaler.**
 
-Die nächsten vier Stichproben mit je 5 Fahrten liefern 80 %, 80 %, 100 % und 80 %. Zusammen mit den 60 % vom Anfang reicht die Spanne also von 60 % bis 100 %, bei derselben wahren Quote.
+Die nächsten vier Stichproben mit je 5&nbsp;Fahrten liefern 80&nbsp;%, 80&nbsp;%, 100&nbsp;% und 80&nbsp;%. Zusammen mit den 60&nbsp;% vom Anfang reicht die Spanne also von 60&nbsp;% bis 100&nbsp;%, bei derselben wahren Quote.
 
-Die Spitze der Kurve liegt hier immer genau auf dem Wert des Balkens. Das gilt, weil die App ohne Vorwissen startet. Mit Vorwissen läge die Spitze zwischen Vorwissen und Balken (Kapitel 5).
+Die Spitze der Kurve liegt hier immer genau auf dem Wert des Balkens. Das gilt, weil die App ohne Vorwissen startet. Mit Vorwissen läge die Spitze zwischen Vorwissen und Balken (Kapitel&nbsp;5).
 
-Der Unterschied zwischen den beiden Bildern ist ein anderer: **Der Balken zeigt nur diesen einen Wert. Die Kurve zeigt zusätzlich, welche anderen Werte noch plausibel sind.** Nach 5 Fahrten ist fast alles zwischen 22 % und 88 % denkbar. Das sieht man dem Balken nicht an.
+Der Unterschied zwischen den beiden Bildern ist ein anderer: **Der Balken zeigt nur diesen einen Wert. Die Kurve zeigt zusätzlich, welche anderen Werte noch plausibel sind.** Nach 5&nbsp;Fahrten ist fast alles zwischen 22&nbsp;% und 88&nbsp;% denkbar. Das sieht man dem Balken nicht an.
 
 Ehrlicherweise: Auch frequentistisch lässt sich Unsicherheit angeben, mit einem Konfidenzintervall. Es sagt aber etwas über das Verfahren, nicht darüber, wie plausibel einzelne Quoten sind.
 :::
@@ -346,22 +346,22 @@ Ehrlicherweise: Auch frequentistisch lässt sich Unsicherheit angeben, mit einem
 ## Prüfe dich
 
 ::: {.ws-pruefe}
-**Frage 1.** Die Wetter-App meldet: „Regenwahrscheinlichkeit morgen 30 %.“ Erkläre den Satz einmal frequentistisch und einmal bayesianisch.
+**Frage 1.** Die Wetter-App meldet: „Regenwahrscheinlichkeit morgen 30&nbsp;%.“ Erkläre den Satz einmal frequentistisch und einmal bayesianisch.
 
 ::: {.callout-note collapse="true" title="Lösung"}
-Frequentistisch: An 30 von 100 Tagen mit genau dieser Wetterlage regnet es. Bayesianisch: Mit allem, was man heute weiß, ist man sich zu 30 % sicher, dass es morgen regnet. Die zweite Aussage gilt für den einen Tag morgen.
+Frequentistisch: An 30 von 100 Tagen mit genau dieser Wetterlage regnet es. Bayesianisch: Mit allem, was man heute weiß, ist man sich zu 30&nbsp;% sicher, dass es morgen regnet. Die zweite Aussage gilt für den einen Tag morgen.
 :::
 
-**Frage 2.** Zwei Teams melden beide „80 % pünktlich“. Team A hat 5 Fahrten beobachtet, Team B 500. Worin unterscheidet sich ihr Wissen?
+**Frage 2.** Zwei Teams melden beide „80&nbsp;% pünktlich“. Team A hat 5&nbsp;Fahrten beobachtet, Team B 500. Worin unterscheidet sich ihr Wissen?
 
 ::: {.callout-note collapse="true" title="Lösung"}
 Der Balken wäre bei beiden gleich hoch. Die Kurve von Team A wäre sehr breit, die von Team B schmal. Team B weiß viel genauer, wo die wahre Quote liegt. Diese Information steckt in der Breite der Kurve, nicht in der einen Zahl.
 :::
 
-**Frage 3.** Jemand sagt: „Mein 95-%-Konfidenzintervall reicht von 70 % bis 90 %. Also liegt die wahre Quote mit 95 % Wahrscheinlichkeit dazwischen.“ Was stimmt daran nicht?
+**Frage 3.** Jemand sagt: „Mein 95-%-Konfidenzintervall reicht von 70&nbsp;% bis 90&nbsp;%. Also liegt die wahre Quote mit 95&nbsp;% Wahrscheinlichkeit dazwischen.“ Was stimmt daran nicht?
 
 ::: {.callout-note collapse="true" title="Lösung"}
-Das Konfidenzintervall ist frequentistisch gemeint. Die 95 % beschreiben das Verfahren: In 95 von 100 Wiederholungen enthält ein so berechnetes Intervall den wahren Wert. Eine Wahrscheinlichkeit für dieses eine Intervall ist eine bayesianische Aussage. Wie du sie bekommst, zeigt Kapitel 5.
+Das Konfidenzintervall ist frequentistisch gemeint. Die 95&nbsp;% beschreiben das Verfahren: In 95 von 100 Wiederholungen enthält ein so berechnetes Intervall den wahren Wert. Eine Wahrscheinlichkeit für dieses eine Intervall ist eine bayesianische Aussage. Wie du sie bekommst, zeigt Kapitel&nbsp;5.
 :::
 
 **Sag es weiter.** Erkläre jemandem in zwei Sätzen den Unterschied zwischen den beiden Lesarten von Wahrscheinlichkeit. Vergleiche danach mit dem Merksatz.

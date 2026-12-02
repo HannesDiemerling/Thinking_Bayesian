@@ -4,12 +4,12 @@ format: html
 ---
 
 ::: {.ws-meta}
-[Dauer: 10 min]{.ws-pill}
+[Dauer: 10&nbsp;min]{.ws-pill}
 :::
 
 ## Worum es geht
 
-In Kapitel 1 wurde die Kurve mit mehr beobachteten Fahrten schmaler. Dein Wissen hat sich also mit den Daten verändert. Die Regel dahinter heißt **Bayes-Theorem**.
+In Kapitel&nbsp;1 wurde die Kurve mit mehr beobachteten Fahrten schmaler. Dein Wissen hat sich also mit den Daten verändert. Die Regel dahinter heißt **Bayes-Theorem**.
 
 Um sie zu üben, wechseln wir kurz die Frage. Statt um die Pünktlichkeitsquote geht es um eine einfache Ja-Nein-Frage: **Ein Alarm geht los. Ist wirklich etwas kaputt?** Danach kannst du die vier Bausteine des Bayes-Theorems benennen und erklären, was ein Alarm wirklich aussagt.
 
@@ -22,7 +22,7 @@ Genau das beschreibt das Bayes-Theorem: Aus dem, was du vorher wusstest, und ein
 ::: {.callout-note title="Begriff: Bedingte Wahrscheinlichkeit und der senkrechte Strich"}
 $P(A)$ heißt: die Wahrscheinlichkeit von $A$. Das $P$ kommt vom englischen „probability“.
 
-Der senkrechte Strich bedeutet **„gegeben“** oder „wenn ich schon weiß, dass“. $P(\text{nass} \mid \text{Regen})$ ist die Wahrscheinlichkeit, dass die Straße nass ist, wenn es regnet. Sie ist fast 100 %.
+Der senkrechte Strich bedeutet **„gegeben“** oder „wenn ich schon weiß, dass“. $P(\text{nass} \mid \text{Regen})$ ist die Wahrscheinlichkeit, dass die Straße nass ist, wenn es regnet. Sie ist fast 100&nbsp;%.
 
 Die Reihenfolge zählt: $P(\text{Regen} \mid \text{nass})$ ist viel kleiner. Die Straße kann auch nass sein, weil jemand sie gereinigt hat.
 :::
@@ -46,9 +46,9 @@ In einem Satz: **Posterior = Likelihood mal Prior, geteilt durch die Evidenz.** 
 
 SmartRail hat ein Diagnosemodul. Es soll Weichenstörungen auf der Strecke erkennen und die Leitstelle warnen. Du sitzt in der Leitstelle, und der Alarm geht los. Drei Zahlen kennst du aus den Unterlagen:
 
-- **Störungen sind selten.** An 3 % aller Betriebstage gibt es wirklich eine Weichenstörung. Das ist der Prior.
-- **Das Modul ist aufmerksam.** Liegt eine Störung vor, schlägt es in 95 % der Fälle an. Das ist die Likelihood, hier auch Erkennungsrate genannt.
-- **Das Modul irrt sich manchmal.** An störungsfreien Tagen gibt es in 8 % der Fälle trotzdem Alarm. Das ist die Fehlalarmrate.
+- **Störungen sind selten.** An 3&nbsp;% aller Betriebstage gibt es wirklich eine Weichenstörung. Das ist der Prior.
+- **Das Modul ist aufmerksam.** Liegt eine Störung vor, schlägt es in 95&nbsp;% der Fälle an. Das ist die Likelihood, hier auch Erkennungsrate genannt.
+- **Das Modul irrt sich manchmal.** An störungsfreien Tagen gibt es in 8&nbsp;% der Fälle trotzdem Alarm. Das ist die Fehlalarmrate.
 
 Die Evidenz steht nicht in den Unterlagen. Sie ergibt sich aus den drei Zahlen: Ein Alarm kommt entweder von einer echten Störung oder von einem Fehlalarm. Wie man das rechnet, zeigt die Auflösung.
 
@@ -57,10 +57,10 @@ Die Evidenz steht nicht in den Unterlagen. Sie ergibt sich aus den drei Zahlen: 
 Die App rechnet das Bayes-Theorem für dich. Der Balken „Vor dem Alarm“ zeigt den Prior, der Balken „Nach dem Alarm“ den Posterior.
 
 1. **Erst schätzen.** Der Alarm geht los. Wie wahrscheinlich ist eine echte Störung? Notiere deine Zahl, bevor du auf die App schaust.
-2. **Vergleichen.** Die Regler stehen auf 3 %, 95 % und 8 %. Was zeigt der Balken „Nach dem Alarm“? Wie weit lagst du daneben?
+2. **Vergleichen.** Die Regler stehen auf 3&nbsp;%, 95&nbsp;% und 8&nbsp;%. Was zeigt der Balken „Nach dem Alarm“? Wie weit lagst du daneben?
 3. **Fehlalarme senken.** Verkleinere die Fehlalarmrate Schritt für Schritt. Ab welchem Wert ist bei einem Alarm in mehr als der Hälfte der Fälle wirklich etwas kaputt?
-4. **Häufige Störungen.** Stelle die Fehlalarmrate zurück auf 8 % und die Tage mit Störung auf 50 %. Wie wahrscheinlich ist die Störung jetzt?
-5. **Erklären.** Das Modul erkennt 95 % aller Störungen. Erkläre, warum dein Ergebnis aus Schritt 2 trotzdem so ausfällt.
+4. **Häufige Störungen.** Stelle die Fehlalarmrate zurück auf 8&nbsp;% und die Tage mit Störung auf 50&nbsp;%. Wie wahrscheinlich ist die Störung jetzt?
+5. **Erklären.** Das Modul erkennt 95&nbsp;% aller Störungen. Erkläre, warum dein Ergebnis aus Schritt 2 trotzdem so ausfällt.
 
 ::: {.ws-loading}
 Die App wird geladen. Beim ersten Aufruf kann das bis zu einer Minute dauern.
@@ -237,7 +237,7 @@ app = App(app_ui, server)
 ```
 
 ::: {.callout-note collapse="true" title="Auflösung"}
-Mit den Startwerten zeigt die App **26,9 %**. Nur etwa jeder vierte Alarm ist echt. Die meisten Menschen schätzen deutlich höher, weil sie an die 95 % denken.
+Mit den Startwerten zeigt die App **26,9&nbsp;%**. Nur etwa jeder vierte Alarm ist echt. Die meisten Menschen schätzen deutlich höher, weil sie an die 95&nbsp;% denken.
 
 Am leichtesten siehst du es, wenn du Tage zählst. Stell dir **10.000 Betriebstage** vor:
 
@@ -247,15 +247,15 @@ Am leichtesten siehst du es, wenn du Tage zählst. Stell dir **10.000 Betriebsta
 | keine Störung | 776 | 8.924 | 9.700 |
 | Summe | 1.061 | 8.939 | 10.000 |
 
-An 300 Tagen gibt es eine Störung, 95 % davon werden erkannt: 285. An 9.700 Tagen ist alles in Ordnung, an 8 % davon klingelt es trotzdem: 776. **Von 1.061 Alarmen sind nur 285 echt.** Das sind 26,9 %.
+An 300 Tagen gibt es eine Störung, 95&nbsp;% davon werden erkannt: 285. An 9.700 Tagen ist alles in Ordnung, an 8&nbsp;% davon klingelt es trotzdem: 776. **Von 1.061 Alarmen sind nur 285 echt.** Das sind 26,9&nbsp;%.
 
 Dieselbe Rechnung als Formel: Die Evidenz ist $\text{0,95} \cdot \text{0,03} + \text{0,08} \cdot \text{0,97} = \text{0,1061}$. Der Posterior ist der erste Teil geteilt durch die Evidenz: $\text{0,95} \cdot \text{0,03} / \text{0,1061} \approx \text{0,269}$.
 
-**Fehlalarme senken:** Bei einer Fehlalarmrate von 3 % sind 49,5 % der Alarme echt, bei 2 % sind es 59,5 %. Erst ab 2 % ist ein Alarm öfter echt als falsch.
+**Fehlalarme senken:** Bei einer Fehlalarmrate von 3&nbsp;% sind 49,5&nbsp;% der Alarme echt, bei 2&nbsp;% sind es 59,5&nbsp;%. Erst ab 2&nbsp;% ist ein Alarm öfter echt als falsch.
 
-**Häufige Störungen:** Mit Störungen an 50 % der Tage zeigt die App 92,2 %. Das Modul ist dasselbe geblieben. Geändert hat sich nur der Prior.
+**Häufige Störungen:** Mit Störungen an 50&nbsp;% der Tage zeigt die App 92,2&nbsp;%. Das Modul ist dasselbe geblieben. Geändert hat sich nur der Prior.
 
-**Die Erklärung:** Störungsfreie Tage sind so viel häufiger, dass schon 8 % Fehlalarme mehr Alarme erzeugen als alle echten Störungen zusammen.
+**Die Erklärung:** Störungsfreie Tage sind so viel häufiger, dass schon 8&nbsp;% Fehlalarme mehr Alarme erzeugen als alle echten Störungen zusammen.
 :::
 
 ## Von Störung und Alarm zu θ und D
@@ -277,24 +277,24 @@ Im Diagnose-Beispiel ist $\theta$ die Frage „Störung, ja oder nein?“, und $
 | Evidenz | $P(D)$ | $P(\text{Alarm})$ | 10,6 % |
 | Posterior | $P(\theta \mid D)$ | $P(\text{Störung} \mid \text{Alarm})$ | 26,9 % |
 
-In diesem Kapitel hatte $\theta$ nur **zwei mögliche Werte**: Störung oder keine Störung. Deshalb reichten zwei Balken. Ab Kapitel 3 ist $\theta$ eine Zahl mit vielen möglichen Werten. Aus den Balken wird dann eine Kurve. Die Formel bleibt dieselbe.
+In diesem Kapitel hatte $\theta$ nur **zwei mögliche Werte**: Störung oder keine Störung. Deshalb reichten zwei Balken. Ab Kapitel&nbsp;3 ist $\theta$ eine Zahl mit vielen möglichen Werten. Aus den Balken wird dann eine Kurve. Die Formel bleibt dieselbe.
 
 ## Prüfe dich
 
 ::: {.ws-pruefe}
-**Frage 1.** Ein Schnelltest erkennt 95 % aller Erkrankten. Er schlägt bei dir an. Warum weißt du damit noch nicht, wie wahrscheinlich du krank bist?
+**Frage 1.** Ein Schnelltest erkennt 95&nbsp;% aller Erkrankten. Er schlägt bei dir an. Warum weißt du damit noch nicht, wie wahrscheinlich du krank bist?
 
 ::: {.callout-note collapse="true" title="Lösung"}
-Die 95 % sind die Likelihood: $P(\text{Test schlägt an} \mid \text{krank})$. Dich interessiert der Posterior: $P(\text{krank} \mid \text{Test schlägt an})$. Dafür fehlen zwei Angaben: wie häufig die Krankheit ist (Prior) und wie oft der Test bei Gesunden anschlägt (Fehlalarmrate).
+Die 95&nbsp;% sind die Likelihood: $P(\text{Test schlägt an} \mid \text{krank})$. Dich interessiert der Posterior: $P(\text{krank} \mid \text{Test schlägt an})$. Dafür fehlen zwei Angaben: wie häufig die Krankheit ist (Prior) und wie oft der Test bei Gesunden anschlägt (Fehlalarmrate).
 :::
 
-**Frage 2.** Im Diagnose-Beispiel kommen die Zahlen 95 % und 26,9 % vor. Welche gehört zu $P(\text{Alarm} \mid \text{Störung})$, welche zu $P(\text{Störung} \mid \text{Alarm})$? Sage beide in Worten.
+**Frage 2.** Im Diagnose-Beispiel kommen die Zahlen 95&nbsp;% und 26,9&nbsp;% vor. Welche gehört zu $P(\text{Alarm} \mid \text{Störung})$, welche zu $P(\text{Störung} \mid \text{Alarm})$? Sage beide in Worten.
 
 ::: {.callout-note collapse="true" title="Lösung"}
-$P(\text{Alarm} \mid \text{Störung})$ = 95 %: Wenn eine Störung da ist, kommt fast immer ein Alarm. $P(\text{Störung} \mid \text{Alarm})$ = 26,9 %: Wenn ein Alarm kommt, ist nur in etwa einem von vier Fällen eine Störung da. Die beiden zu verwechseln ist der häufigste Fehler beim Bayes-Theorem.
+$P(\text{Alarm} \mid \text{Störung})$ = 95&nbsp;%: Wenn eine Störung da ist, kommt fast immer ein Alarm. $P(\text{Störung} \mid \text{Alarm})$ = 26,9&nbsp;%: Wenn ein Alarm kommt, ist nur in etwa einem von vier Fällen eine Störung da. Die beiden zu verwechseln ist der häufigste Fehler beim Bayes-Theorem.
 :::
 
-**Frage 3.** Rechne mit 10.000 Tagen: Störungen gibt es an 10 % der Tage, die Erkennungsrate ist 90 %, die Fehlalarmrate 10 %. Wie wahrscheinlich ist eine Störung bei Alarm? Prüfe dein Ergebnis mit der App.
+**Frage 3.** Rechne mit 10.000 Tagen: Störungen gibt es an 10&nbsp;% der Tage, die Erkennungsrate ist 90&nbsp;%, die Fehlalarmrate 10&nbsp;%. Wie wahrscheinlich ist eine Störung bei Alarm? Prüfe dein Ergebnis mit der App.
 
 ::: {.callout-note collapse="true" title="Lösung"}
 1.000 Tage mit Störung, davon 900 erkannt. 9.000 Tage ohne Störung, davon 900 mit Fehlalarm. Zusammen 1.800 Alarme, 900 davon echt: **50 %**. Die App zeigt mit den Reglern 10, 90 und 10 dasselbe.

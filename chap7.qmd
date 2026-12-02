@@ -4,12 +4,12 @@ format: html
 ---
 
 ::: {.ws-meta}
-[Dauer: 10 min]{.ws-pill}
+[Dauer: 10&nbsp;min]{.ws-pill}
 :::
 
 ## Worum es geht
 
-In Kapitel 5 kam der Posterior aus einer Formel. Das klappt nur bei einfachen Modellen. **Was macht man, wenn es keine Formel mehr gibt?** Dann lässt man den Computer den Posterior durch Ausprobieren annähern. Das bekannteste Verfahren dafür heißt MCMC.
+In Kapitel&nbsp;5 kam der Posterior aus einer Formel. Das klappt nur bei einfachen Modellen. **Was macht man, wenn es keine Formel mehr gibt?** Dann lässt man den Computer den Posterior durch Ausprobieren annähern. Das bekannteste Verfahren dafür heißt MCMC.
 
 Dieses Kapitel ist ein Ausblick. Du musst MCMC nicht selbst programmieren, das übernehmen Statistikprogramme. Danach kannst du aber in zwei Sätzen sagen, wozu MCMC dient und wie es im Groben arbeitet.
 
@@ -19,7 +19,7 @@ Der schwierige Teil des Bayes-Theorems ist der Nenner, die Evidenz $P(D)$:
 
 $$\underset{\text{Posterior}}{P(\theta \mid D)} = \frac{\overset{\text{Likelihood}}{P(D \mid \theta)} \cdot \overset{\text{Prior}}{P(\theta)}}{\underset{\text{Evidenz, das Problem}}{P(D)}}$$
 
-Für die Evidenz muss man Prior mal Likelihood über **alle** möglichen Werte von $\theta$ aufsummieren. Bei unendlich vielen Werten heißt so eine Summe Integral. In Kapitel 5 ließ es sich lösen, weil Prior und Likelihood beide Glockenkurven waren.
+Für die Evidenz muss man Prior mal Likelihood über **alle** möglichen Werte von $\theta$ aufsummieren. Bei unendlich vielen Werten heißt so eine Summe Integral. In Kapitel&nbsp;5 ließ es sich lösen, weil Prior und Likelihood beide Glockenkurven waren.
 
 Echte Modelle haben oft viele Parameter gleichzeitig: einen für die Tageszeit, einen für das Wetter, einen für die Auslastung. **Dann lässt sich das Integral nicht mehr als Formel hinschreiben.**
 
@@ -52,16 +52,16 @@ So hältst du dich lange dort auf, wo es hoch ist, und selten dort, wo es tief i
 
 Warum gehst du manchmal bergab? Würdest du nur bergauf gehen, bliebest du am Gipfel stehen. Du wüsstest dann den plausibelsten Wert, aber nichts über die Unsicherheit. Die Schritte bergab sorgen dafür, dass du auch die Hänge besuchst, und zwar genau so oft, wie es ihrer Höhe entspricht. Erst dadurch entsteht die ganze Kurve mit ihrer Breite.
 
-**Ehrlich gesagt:** In unserem Beispiel brauchen wir MCMC gar nicht. Den Posterior für SmartRail hat Kapitel 5 exakt ausgerechnet: Mitte 6,4, SD 0,9. Gerade deshalb eignet er sich zum Üben. Du kannst prüfen, ob der Spaziergang die richtige Kurve findet. Gebraucht wird MCMC dort, wo niemand die richtige Kurve kennt.
+**Ehrlich gesagt:** In unserem Beispiel brauchen wir MCMC gar nicht. Den Posterior für SmartRail hat Kapitel&nbsp;5 exakt ausgerechnet: Mitte 6,4, SD&nbsp;0,9. Gerade deshalb eignet er sich zum Üben. Du kannst prüfen, ob der Spaziergang die richtige Kurve findet. Gebraucht wird MCMC dort, wo niemand die richtige Kurve kennt.
 
 ## Deine Aufgabe
 
-Die App geht den Spaziergang für dich. Das erste Bild zeigt den Weg der ersten 100 Schritte: welchen Wert du bei welchem Schritt besucht hast. Das zweite Bild zeigt das Histogramm aller besuchten Orte und zum Vergleich die exakte Posterior-Kurve aus Kapitel 5. Eine neue Schrittzahl gilt erst, wenn du wieder auf „Spaziergang starten“ klickst.
+Die App geht den Spaziergang für dich. Das erste Bild zeigt den Weg der ersten 100&nbsp;Schritte: welchen Wert du bei welchem Schritt besucht hast. Das zweite Bild zeigt das Histogramm aller besuchten Orte und zum Vergleich die exakte Posterior-Kurve aus Kapitel&nbsp;5. Eine neue Schrittzahl gilt erst, wenn du wieder auf „Spaziergang starten“ klickst.
 
-1. **Erst schätzen.** Der Spaziergang beginnt bei 0, weit weg vom Gipfel bei 6,4. Wie lange dauert es etwa, bis er in der Gegend um 6 ankommt: 5 Schritte, 50 oder 500?
-2. **Der Weg.** Die App hat beim Laden 200 Schritte gemacht. Suche im ersten Bild längere waagerechte Stücke, die über mehrere Schritte reichen. Was ist dort passiert?
+1. **Erst schätzen.** Der Spaziergang beginnt bei 0, weit weg vom Gipfel bei 6,4. Wie lange dauert es etwa, bis er in der Gegend um 6 ankommt: 5&nbsp;Schritte, 50 oder 500?
+2. **Der Weg.** Die App hat beim Laden 200&nbsp;Schritte gemacht. Suche im ersten Bild längere waagerechte Stücke, die über mehrere Schritte reichen. Was ist dort passiert?
 3. **Wenige Schritte.** Passt das Histogramm schon zur exakten Kurve? Klicke dreimal auf „Spaziergang starten“. Sieht es jedes Mal gleich aus?
-4. **Viele Schritte.** Stelle 5.000 Schritte ein und klicke erneut. Vergleiche im Infofeld Mitte und SD der Simulation mit den exakten Werten.
+4. **Viele Schritte.** Stelle 5.000&nbsp;Schritte ein und klicke erneut. Vergleiche im Infofeld Mitte und SD der Simulation mit den exakten Werten.
 5. **Erklären.** Warum passt das Histogramm mit vielen Schritten besser?
 
 ::: {.ws-loading}
@@ -294,21 +294,21 @@ app = App(app_ui, server)
 ```
 
 ::: {.callout-note collapse="true" title="Auflösung"}
-**Erst schätzen:** Es geht schnell. Beim ersten Lauf nach dem Laden steht der Spaziergang schon nach 6 Schritten bei 5,7. Bergauf wird jeder Schritt angenommen, deshalb ist der Aufstieg kurz.
+**Erst schätzen:** Es geht schnell. Beim ersten Lauf nach dem Laden steht der Spaziergang schon nach 6&nbsp;Schritten bei 5,7. Bergauf wird jeder Schritt angenommen, deshalb ist der Aufstieg kurz.
 
 **Der Weg:** Längere waagerechte Stücke sind abgelehnte Vorschläge. Die neue Stelle lag tiefer, der Zufall hat gegen den Schritt entschieden, und du bist stehen geblieben. Der alte Ort wird dann noch einmal notiert. Etwa jeder zweite Vorschlag wird abgelehnt.
 
-**Wenige Schritte:** Mit 200 Schritten ist das Histogramm grob und bei jedem Lauf anders. Der erste Lauf liefert Mitte 6,1 und SD 1,0 statt der exakten 6,4 und 0,9. Auch die ersten Schritte vom Start bei 0 stecken noch mit im Histogramm.
+**Wenige Schritte:** Mit 200&nbsp;Schritten ist das Histogramm grob und bei jedem Lauf anders. Der erste Lauf liefert Mitte 6,1 und SD&nbsp;1,0 statt der exakten 6,4 und 0,9. Auch die ersten Schritte vom Start bei 0 stecken noch mit im Histogramm.
 
-**Viele Schritte:** Mit 5.000 Schritten liegt das Histogramm eng an der Kurve. Mitte und SD weichen bei jedem Lauf höchstens um etwa 0,1 von den exakten Werten ab.
+**Viele Schritte:** Mit 5.000&nbsp;Schritten liegt das Histogramm eng an der Kurve. Mitte und SD weichen bei jedem Lauf höchstens um etwa 0,1 von den exakten Werten ab.
 
-**Erklären:** Jeder Schritt ist ein weiterer Wert in der Stichprobe. Wie bei den Fahrten in Kapitel 1 gilt: Wenige Werte schwanken stark, viele Werte zeigen das Muster. Der Anlauf vom Startpunkt fällt bei 5.000 Schritten außerdem nicht mehr ins Gewicht. In der Praxis wirft man ihn ganz weg.
+**Erklären:** Jeder Schritt ist ein weiterer Wert in der Stichprobe. Wie bei den Fahrten in Kapitel&nbsp;1 gilt: Wenige Werte schwanken stark, viele Werte zeigen das Muster. Der Anlauf vom Startpunkt fällt bei 5.000&nbsp;Schritten außerdem nicht mehr ins Gewicht. In der Praxis wirft man ihn ganz weg.
 :::
 
 ## Prüfe dich
 
 ::: {.ws-pruefe}
-**Frage 1.** In Kapitel 5 ließ sich der Posterior exakt ausrechnen. Wozu braucht man dann MCMC?
+**Frage 1.** In Kapitel&nbsp;5 ließ sich der Posterior exakt ausrechnen. Wozu braucht man dann MCMC?
 
 ::: {.callout-note collapse="true" title="Lösung"}
 Für Modelle, bei denen es keine Formel gibt. Das ist bei den meisten echten Modellen mit mehreren Parametern so. Die Evidenz im Nenner lässt sich dort nicht ausrechnen. MCMC kommt ohne sie aus, weil es nur Höhen miteinander vergleicht.
@@ -320,10 +320,10 @@ Für Modelle, bei denen es keine Formel gibt. Das ist bei den meisten echten Mod
 MCMC sucht keinen einzelnen Wert. Es sammelt eine Stichprobe aus dem ganzen Posterior. Der Spaziergang geht absichtlich auch bergab, damit weniger plausible Werte im richtigen Verhältnis vorkommen. Nur so erfährst du, wie breit der Posterior ist, also wie unsicher du bist.
 :::
 
-**Frage 3.** Dein Spaziergang hat 50 Schritte gemacht und liefert als Mitte 5,2. Was sagst du zu diesem Ergebnis?
+**Frage 3.** Dein Spaziergang hat 50&nbsp;Schritte gemacht und liefert als Mitte 5,2. Was sagst du zu diesem Ergebnis?
 
 ::: {.callout-note collapse="true" title="Lösung"}
-50 Schritte sind zu wenig. Das Histogramm ist dann noch stark vom Zufall und vom Startpunkt geprägt. Du lässt den Spaziergang länger laufen und prüfst, ob sich Mitte und Breite beruhigen.
+50&nbsp;Schritte sind zu wenig. Das Histogramm ist dann noch stark vom Zufall und vom Startpunkt geprägt. Du lässt den Spaziergang länger laufen und prüfst, ob sich Mitte und Breite beruhigen.
 :::
 
 **Sag es weiter.** Erkläre jemandem in zwei Sätzen, wozu MCMC dient und wie es im Groben arbeitet. Vergleiche danach mit dem Merksatz.
@@ -339,9 +339,9 @@ Du bist am Ende des Workshops. Der ganze Weg in sieben Sätzen:
 
 1. **Wahrscheinlichkeit** kann heißen „wie oft auf lange Sicht“ oder „wie sicher bin ich mir“. Bayesianisch gilt das zweite.
 2. Das **Bayes-Theorem** sagt, wie aus Vorwissen und Daten neues Wissen wird.
-3. Der **Prior** ist dein Vorwissen als Kurve: bei SmartRail Mitte 8 Minuten, SD 2.
-4. Die **Likelihood** sagt, wie gut die Daten zu jedem möglichen Wert passen: bei fünf Testfahrten am besten zu 6 Minuten.
-5. Der **Posterior** verbindet beides zu Mitte 6,4 Minuten und liefert ein Intervall, in dem der Wert mit 95 % Wahrscheinlichkeit liegt.
+3. Der **Prior** ist dein Vorwissen als Kurve: bei SmartRail Mitte 8&nbsp;Minuten, SD&nbsp;2.
+4. Die **Likelihood** sagt, wie gut die Daten zu jedem möglichen Wert passen: bei fünf Testfahrten am besten zu 6&nbsp;Minuten.
+5. Der **Posterior** verbindet beides zu Mitte 6,4&nbsp;Minuten und liefert ein Intervall, in dem der Wert mit 95&nbsp;% Wahrscheinlichkeit liegt.
 6. Eine **Vorhersage** für die einzelne Fahrt ist breiter als die Schätzung des Durchschnitts.
 7. Gibt es keine Formel, zieht **MCMC** Stichproben aus dem Posterior.
 
@@ -350,12 +350,12 @@ Du bist am Ende des Workshops. Der ganze Weg in sieben Sätzen:
 Am besten merkst du, was sitzt, wenn du es jemandem erklärst. Schreibe drei Sätze an eine Mitstudentin: Was sind Prior, Likelihood und Posterior? Benutze das SmartRail-Beispiel.
 
 ::: {.callout-note collapse="true" title="Lösung"}
-Ein möglicher Text: „Der Prior ist, was ich vor den Daten glaube: Der Hersteller verspricht 8 Minuten Einsparung, ich halte 4 bis 12 für möglich. Die Likelihood sagt, wie gut meine fünf Testfahrten zu jedem möglichen Wert passen, am besten zu ihrem Mittelwert 6. Der Posterior verbindet beides: Ich glaube jetzt an etwa 6,4 Minuten, mit 95 % Wahrscheinlichkeit zwischen 4,6 und 8,2.“
+Ein möglicher Text: „Der Prior ist, was ich vor den Daten glaube: Der Hersteller verspricht 8&nbsp;Minuten Einsparung, ich halte 4 bis 12 für möglich. Die Likelihood sagt, wie gut meine fünf Testfahrten zu jedem möglichen Wert passen, am besten zu ihrem Mittelwert 6. Der Posterior verbindet beides: Ich glaube jetzt an etwa 6,4&nbsp;Minuten, mit 95&nbsp;% Wahrscheinlichkeit zwischen 4,6 und 8,2.“
 :::
 
 ## Wie es weitergeht
 
-Alle Begriffe und Zeichen des Workshops stehen unter [Begriffe und Formeln](begriffe.qmd). Wie eine vollständige bayesianische Auswertung in der Forschung aussieht, zeigt die Seite [Bayesianische Datenanalyse](https://hannesdiemerling.github.io/Frequent-Reformation/methoden/bayesian/) im Hub „Beyond p-values“. Dort findest du auch die beiden anderen Workshops und weitere Methoden und Ressourcen.
+Alle Begriffe und Zeichen des Workshops stehen unter [Begriffe und Formeln](begriffe.qmd). Wie eine vollständige bayesianische Auswertung in der Forschung aussieht, zeigt die Seite [Bayesianische Datenanalyse](https://hannesdiemerling.github.io/Frequent-Reformation/methoden/bayesian/) im Hub „[Beyond p-values]{.text-nowrap}“. Dort findest du auch die beiden anderen Workshops und weitere Methoden und Ressourcen.
 
 <nav class="workshop-nav" aria-label="Kapitelnavigation">
   <a class="wnav-prev" href="chap6.html"><span class="wnav-dir">Zurück</span><span class="wnav-sub">6&nbsp;·&nbsp;Vorhersagen</span></a>

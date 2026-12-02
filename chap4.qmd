@@ -4,12 +4,12 @@ format: html
 ---
 
 ::: {.ws-meta}
-[Dauer: 10 min]{.ws-pill}
+[Dauer: 10&nbsp;min]{.ws-pill}
 :::
 
 ## Worum es geht
 
-Dein Prior aus Kapitel 3 steht: Mitte 8 Minuten, SD 2. Inzwischen sind fünf Testfahrten gelaufen. **Was sagen die Daten?** Das beantwortet der zweite Baustein des Bayes-Theorems, die **Likelihood**:
+Dein Prior aus Kapitel&nbsp;3 steht: Mitte 8&nbsp;Minuten, SD&nbsp;2. Inzwischen sind fünf Testfahrten gelaufen. **Was sagen die Daten?** Das beantwortet der zweite Baustein des Bayes-Theorems, die **Likelihood**:
 
 $$\underset{\text{Posterior}}{P(\theta \mid D)} = \frac{\overset{\text{Likelihood, heute}}{P(D \mid \theta)} \cdot \mspace{14mu} \overset{\text{Prior}}{P(\theta)}}{\underset{\text{Evidenz}}{P(D)}}$$
 
@@ -31,7 +31,7 @@ Alltagsbeispiel: Deine Mitbewohnerin kommt mit nassen Haaren heim. Zur Annahme �
 
 **Die Likelihood ist keine Wahrscheinlichkeit dafür, dass die Annahme stimmt.** Nasse Abdrücke passen gut zu Regen. Ob es wirklich regnet, hängt auch davon ab, wie oft es bei dir überhaupt regnet. Das ist der Prior. Erst beide zusammen ergeben den Posterior.
 
-Du kennst die Verwechslung aus Kapitel 2: $P(\text{Alarm} \mid \text{Störung})$ war 95 %, $P(\text{Störung} \mid \text{Alarm})$ nur 26,9 %.
+Du kennst die Verwechslung aus Kapitel&nbsp;2: $P(\text{Alarm} \mid \text{Störung})$ war 95&nbsp;%, $P(\text{Störung} \mid \text{Alarm})$ nur 26,9&nbsp;%.
 
 ### Der Wert, der am besten passt
 
@@ -39,9 +39,9 @@ Man kann fragen: Bei welchem $\theta$ ist die Likelihood am größten? Dieser We
 
 ## Beispiel SmartRail: Fünf Testfahrten
 
-Du hast bei fünf Testfahrten gemessen, wie viele Minuten Verspätung SmartRail gegenüber dem alten System einspart: **3, 7, 5, 9 und 6 Minuten.** Diese fünf Zahlen sind deine Daten $D$. Sie stehen fest.
+Du hast bei fünf Testfahrten gemessen, wie viele Minuten Verspätung SmartRail gegenüber dem alten System einspart: **3, 7, 5, 9 und 6&nbsp;Minuten.** Diese fünf Zahlen sind deine Daten $D$. Sie stehen fest.
 
-Gesucht ist $\theta$, die **durchschnittliche** Einsparung über alle Fahrten. Einzelne Fahrten weichen davon ab, mal nach oben, mal nach unten. Wir nehmen an: Sie streuen glockenförmig um $\theta$, mit einer SD von rund 2,2 Minuten. So stark streuen auch die fünf Messwerte.
+Gesucht ist $\theta$, die **durchschnittliche** Einsparung über alle Fahrten. Einzelne Fahrten weichen davon ab, mal nach oben, mal nach unten. Wir nehmen an: Sie streuen glockenförmig um $\theta$, mit einer SD von rund 2,2&nbsp;Minuten. So stark streuen auch die fünf Messwerte.
 
 Das ist eine Vereinfachung: Aus fünf Fahrten kennt man die Streuung nur ungefähr. Eine vollständige Auswertung schätzt sie mit, und alle Intervalle werden dann etwas breiter.
 
@@ -61,7 +61,7 @@ Im ersten Bild siehst du die fünf Messwerte als Punkte und die Glockenkurve um 
 2. **Schlechte Annahme.** Die App startet mit $\theta = 2$. Wie hoch ist die relative Likelihood? Woran siehst du im ersten Bild, warum?
 3. **Suchen.** Schiebe den Regler, bis der Balken am höchsten ist. Bei welchem $\theta$ ist das?
 4. **Vergleichen.** Stelle erst $\theta = 3$ ein, dann $\theta = 8$. Welche Annahme passt besser, und wie viel besser?
-5. **Erklären.** Beim besten Wert zeigt die App 1,000. Heißt das, dieser Wert stimmt zu 100 %?
+5. **Erklären.** Beim besten Wert zeigt die App 1,000. Heißt das, dieser Wert stimmt zu 100&nbsp;%?
 
 ::: {.ws-loading}
 Die App wird geladen. Beim ersten Aufruf kann das bis zu einer Minute dauern.
@@ -298,7 +298,7 @@ app = App(app_ui, server)
 
 **Suchen:** Am höchsten ist der Balken bei $\theta = 6$. Das ist genau der **Mittelwert** der fünf Messwerte: (3 + 7 + 5 + 9 + 6) / 5 = 6.
 
-**Vergleichen:** $\theta = 8$ kommt auf 0,135, $\theta = 3$ nur auf 0,011. Die 8 passt also etwa zwölfmal besser, obwohl beide Werte ähnlich weit daneben wirken. Die 8 ist 2 Minuten vom Mittelwert entfernt, die 3 dagegen 3 Minuten. Die Likelihood fällt mit dem Abstand immer schneller.
+**Vergleichen:** $\theta = 8$ kommt auf 0,135, $\theta = 3$ nur auf 0,011. Die 8 passt also etwa zwölfmal besser, obwohl beide Werte ähnlich weit daneben wirken. Die 8 ist 2&nbsp;Minuten vom Mittelwert entfernt, die 3 dagegen 3&nbsp;Minuten. Die Likelihood fällt mit dem Abstand immer schneller.
 
 **Erklären:** Nein. 1,000 heißt nur: Zu diesem Wert passen die Daten am besten. Auch 5 und 7 passen noch gut. Wie plausibel ein Wert insgesamt ist, weißt du erst, wenn du den Prior dazunimmst.
 
@@ -323,7 +323,7 @@ Fest bleiben die Daten: die fünf Messwerte. Du änderst die Annahme über $\the
 **Frage 3.** Stell dir vor, du hättest 50 statt 5 Testfahrten, wieder mit Mittelwert 6. Wäre die Annahme $\theta = 8$ dann besser oder schlechter mit den Daten vereinbar als jetzt?
 
 ::: {.callout-note collapse="true" title="Lösung"}
-Deutlich schlechter. Jede weitere Fahrt liefert einen weiteren Faktor im Produkt. Bei 50 Fahrten, die um 6 streuen, passt die 8 fast gar nicht mehr. Mehr Daten machen die Likelihood wählerischer: Nur noch Werte nah am Mittelwert passen gut.
+Deutlich schlechter. Jede weitere Fahrt liefert einen weiteren Faktor im Produkt. Bei 50&nbsp;Fahrten, die um 6 streuen, passt die 8 fast gar nicht mehr. Mehr Daten machen die Likelihood wählerischer: Nur noch Werte nah am Mittelwert passen gut.
 :::
 
 **Sag es weiter.** Erkläre jemandem in zwei Sätzen, was die Likelihood misst und was sie nicht misst. Vergleiche danach mit dem Merksatz.

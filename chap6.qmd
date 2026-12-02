@@ -4,12 +4,12 @@ format: html
 ---
 
 ::: {.ws-meta}
-[Dauer: 10 min]{.ws-pill}
+[Dauer: 10&nbsp;min]{.ws-pill}
 :::
 
 ## Worum es geht
 
-Dein Posterior aus Kapitel 5 sagt: SmartRail spart im Schnitt etwa 6,4 Minuten. Das Projektteam fragt weiter: **Und morgen früh, bei der nächsten Fahrt?** Das ist eine Vorhersage für einen Einzelfall, und sie ist unsicherer als die Aussage über den Durchschnitt.
+Dein Posterior aus Kapitel&nbsp;5 sagt: SmartRail spart im Schnitt etwa 6,4&nbsp;Minuten. Das Projektteam fragt weiter: **Und morgen früh, bei der nächsten Fahrt?** Das ist eine Vorhersage für einen Einzelfall, und sie ist unsicherer als die Aussage über den Durchschnitt.
 
 Danach kannst du begründen, warum Vorhersagen für einzelne Fahrten breiter streuen als die Schätzung des Durchschnitts.
 
@@ -22,7 +22,7 @@ Eine einzelne Messung nennt man in der Statistik oft $y$. Die neue, noch nicht b
 ::: {.callout-note title="Begriff: Posterior-prädiktive Verteilung"}
 Die posterior-prädiktive Verteilung $P(\tilde{y} \mid D)$ sagt, welche Werte du für eine **neue Messung** $\tilde{y}$ erwartest, nachdem du die Daten $D$ kennst. Kurz: die Vorhersage-Kurve.
 
-Alltagsbeispiel: Du weißt recht genau, dass dein Arbeitsweg im Schnitt 30 Minuten dauert. Wie lange er morgen dauert, weißt du trotzdem nur ungefähr.
+Alltagsbeispiel: Du weißt recht genau, dass dein Arbeitsweg im Schnitt 30&nbsp;Minuten dauert. Wie lange er morgen dauert, weißt du trotzdem nur ungefähr.
 :::
 
 ### Zwei Arten von Unsicherheit
@@ -38,16 +38,16 @@ $$\text{SD}_{\text{Vorhersage}} = \sqrt{\text{SD}_{\text{Posterior}}^2 + \text{S
 
 $\text{SD}_{\text{Posterior}}$ ist die Unsicherheit über den Durchschnitt, $\text{SD}_{\text{Fahrt}}$ die Schwankung der einzelnen Fahrten.
 
-Oft wird als Vorhersage nur eine einzelne Zahl genannt, etwa „6 Minuten“. Die bayesianische Vorhersage liefert die ganze Bandbreite gleich mit.
+Oft wird als Vorhersage nur eine einzelne Zahl genannt, etwa „6&nbsp;Minuten“. Die bayesianische Vorhersage liefert die ganze Bandbreite gleich mit.
 
 ## Beispiel SmartRail: Die Fahrt morgen früh
 
-Morgen um 7:28 Uhr fährt ein ICE in München ab. Das Projektteam fragt dich: „Spart SmartRail bei dieser Fahrt wieder gut 6 Minuten?“
+Morgen um 7:28 Uhr fährt ein ICE in München ab. Das Projektteam fragt dich: „Spart SmartRail bei dieser Fahrt wieder gut 6&nbsp;Minuten?“
 
 Deine ehrliche Antwort: „Im Schnitt ja. Bei einer einzelnen Fahrt kann es deutlich mehr oder weniger sein.“ Du weißt zwei Dinge:
 
-- Über den Durchschnitt: Der Posterior hat die Mitte 6,4 und die SD 0,9 (Kapitel 5).
-- Über einzelne Fahrten: Sie streuen um den Durchschnitt mit einer SD von rund 2,2 Minuten (Kapitel 4). Die fünf Testfahrten lagen zwischen 3 und 9 Minuten.
+- Über den Durchschnitt: Der Posterior hat die Mitte 6,4 und die SD&nbsp;0,9 (Kapitel&nbsp;5).
+- Über einzelne Fahrten: Sie streuen um den Durchschnitt mit einer SD von rund 2,2&nbsp;Minuten (Kapitel&nbsp;4). Die fünf Testfahrten lagen zwischen 3 und 9&nbsp;Minuten.
 
 Die Vorhersage-Kurve hat dieselbe Mitte wie der Posterior. Wie breit sie ist, findest du jetzt heraus.
 
@@ -55,8 +55,8 @@ Die Vorhersage-Kurve hat dieselbe Mitte wie der Posterior. Wie breit sie ist, fi
 
 Die App zeigt zwei Kurven: den **Posterior** für den Durchschnitt $\theta$ (mit gefüllter Fläche) und die **Vorhersage** für eine einzelne Fahrt $\tilde{y}$.
 
-1. **Erst schätzen.** Das 95-%-Intervall des Posteriors reichte von 4,6 bis 8,2 Minuten. Wie viel breiter wird der 95-%-Bereich für die Fahrt morgen sein? Schätze ohne zu rechnen und notiere deine Zahl.
-2. **Ablesen.** Die App startet mit den Werten aus dem Beispiel. In welchem Bereich liegt die nächste Fahrt mit 95 % Wahrscheinlichkeit? Wie wahrscheinlich ist es, dass sie gar nichts einspart (unter 0 Minuten)?
+1. **Erst schätzen.** Das 95-%-Intervall des Posteriors reichte von 4,6 bis 8,2&nbsp;Minuten. Wie viel breiter wird der 95-%-Bereich für die Fahrt morgen sein? Schätze ohne zu rechnen und notiere deine Zahl.
+2. **Ablesen.** Die App startet mit den Werten aus dem Beispiel. In welchem Bereich liegt die nächste Fahrt mit 95&nbsp;% Wahrscheinlichkeit? Wie wahrscheinlich ist es, dass sie gar nichts einspart (unter 0&nbsp;Minuten)?
 3. **Viel Wissen.** Stelle „Unsicherheit über θ“ auf den kleinsten Wert. Wird die Vorhersage dadurch genau?
 4. **Unruhiger Betrieb.** Stelle die Unsicherheit über θ zurück auf 0,9 und die „Schwankung je Fahrt“ auf 4. Was passiert mit den beiden Kurven?
 5. **Erklären.** Beschreibe in einem Satz, was die eine Kurve zeigt und was die andere.
@@ -255,19 +255,19 @@ app = App(app_ui, server)
 ```
 
 ::: {.callout-note collapse="true" title="Auflösung"}
-| Unsicherheit über θ | Schwankung je Fahrt | SD der Vorhersage | Nächste Fahrt, 95 % | Fahrt unter 0 |
+| Unsicherheit über θ | Schwankung je Fahrt | SD der Vorhersage | Nächste Fahrt, 95&nbsp;% | Fahrt unter 0 |
 |---|---|---|---|---|
-| 0,9 (Start) | 2,2 | 2,4 | 1,7 bis 11,1 Minuten | 0,4 % |
-| 0,5 | 2,2 | 2,3 | 2,0 bis 10,8 Minuten | 0,2 % |
-| 0,9 | 4,0 | 4,1 | −1,6 bis 14,4 Minuten | 5,9 % |
+| 0,9 (Start) | 2,2 | 2,4 | 1,7 bis 11,1&nbsp;Minuten | 0,4&nbsp;% |
+| 0,5 | 2,2 | 2,3 | 2,0 bis 10,8&nbsp;Minuten | 0,2&nbsp;% |
+| 0,9 | 4,0 | 4,1 | −1,6 bis 14,4&nbsp;Minuten | 5,9&nbsp;% |
 
-**Erst schätzen:** 4,6 bis 8,2 Minuten gilt für den Durchschnitt. Für eine einzelne Fahrt reicht der Bereich von **1,7 bis 11,1 Minuten**. Er ist über 9 Minuten breit statt gut 3,5 Minuten, also mehr als zweieinhalbmal so breit wie der Bereich für den Durchschnitt.
+**Erst schätzen:** 4,6 bis 8,2&nbsp;Minuten gilt für den Durchschnitt. Für eine einzelne Fahrt reicht der Bereich von **1,7 bis 11,1&nbsp;Minuten**. Er ist über 9&nbsp;Minuten breit statt gut 3,5&nbsp;Minuten, also mehr als zweieinhalbmal so breit wie der Bereich für den Durchschnitt.
 
 **Nachrechnen:** $\sqrt{\text{0,9}^2 + \text{2,2}^2} = \sqrt{\text{0,81} \: + \: \text{4,84}} \approx \text{2,4}$. Der größere Teil kommt von der Schwankung der einzelnen Fahrten.
 
-**Viel Wissen:** Auch wenn du den Durchschnitt fast genau kennst, bleibt die Vorhersage breit (SD 2,3 statt 2,4). **Mehr Daten machen den Posterior schmal, aber nicht die einzelne Fahrt berechenbar.**
+**Viel Wissen:** Auch wenn du den Durchschnitt fast genau kennst, bleibt die Vorhersage breit (SD&nbsp;2,3 statt 2,4). **Mehr Daten machen den Posterior schmal, aber nicht die einzelne Fahrt berechenbar.**
 
-**Unruhiger Betrieb:** In der App bleibt der Posterior, wie er ist, weil die Regler unabhängig sind. In echten Daten würde mit der Schwankung auch der Posterior breiter. Die Vorhersage wird deutlich breiter (SD 4,1 statt 2,4). Die Wahrscheinlichkeit, dass die nächste Fahrt gar nichts einspart, steigt auf 5,9 %.
+**Unruhiger Betrieb:** In der App bleibt der Posterior, wie er ist, weil die Regler unabhängig sind. In echten Daten würde mit der Schwankung auch der Posterior breiter. Die Vorhersage wird deutlich breiter (SD&nbsp;4,1 statt 2,4). Die Wahrscheinlichkeit, dass die nächste Fahrt gar nichts einspart, steigt auf 5,9 %.
 
 **Erklären:** Die Kurve mit der gefüllten Fläche zeigt, was du über den Durchschnitt weißt. Die andere zeigt, was du für eine einzelne Fahrt erwartest.
 :::
@@ -287,10 +287,10 @@ Weil zwei Unsicherheiten zusammenkommen: Du kennst den Durchschnitt nicht genau,
 Die Wissens-Unsicherheit über den Durchschnitt wird sehr klein, der Posterior wird sehr schmal. Die Zufalls-Schwankung der einzelnen Fahrten bleibt. Wetter und Auslastung ändern sich nicht, nur weil du mehr gemessen hast.
 :::
 
-**Frage 3.** Eine Pressemitteilung meldet: „SmartRail spart 6,4 Minuten pro Fahrt.“ Was fehlt, damit Fahrgäste den Satz nicht falsch verstehen?
+**Frage 3.** Eine Pressemitteilung meldet: „SmartRail spart 6,4&nbsp;Minuten pro Fahrt.“ Was fehlt, damit Fahrgäste den Satz nicht falsch verstehen?
 
 ::: {.callout-note collapse="true" title="Lösung"}
-Es fehlt der Hinweis, dass 6,4 Minuten ein Durchschnitt ist. Einzelne Fahrten liegen nach unserer Vorhersage meist irgendwo zwischen knapp 2 und 11 Minuten. Wer bei jeder Fahrt 6,4 Minuten erwartet, wird oft enttäuscht.
+Es fehlt der Hinweis, dass 6,4&nbsp;Minuten ein Durchschnitt ist. Einzelne Fahrten liegen nach unserer Vorhersage meist irgendwo zwischen knapp 2 und 11&nbsp;Minuten. Wer bei jeder Fahrt 6,4&nbsp;Minuten erwartet, wird oft enttäuscht.
 :::
 
 **Sag es weiter.** Erkläre jemandem in zwei Sätzen, warum die Vorhersage für eine einzelne Fahrt unsicherer ist als die Schätzung des Durchschnitts. Vergleiche danach mit dem Merksatz.

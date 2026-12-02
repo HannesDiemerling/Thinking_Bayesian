@@ -4,12 +4,12 @@ format: html
 ---
 
 ::: {.ws-meta}
-[Dauer: 10 min]{.ws-pill}
+[Dauer: 10&nbsp;min]{.ws-pill}
 :::
 
 ## Worum es geht
 
-Der Hersteller verspricht 8 Minuten. Deine fünf Testfahrten zeigen im Schnitt 6. **Was glaubst du jetzt?** Die Antwort gibt der **Posterior**. In ihm kommen Prior und Likelihood zusammen:
+Der Hersteller verspricht 8&nbsp;Minuten. Deine fünf Testfahrten zeigen im Schnitt 6. **Was glaubst du jetzt?** Die Antwort gibt der **Posterior**. In ihm kommen Prior und Likelihood zusammen:
 
 $$\underset{\text{Posterior, heute}}{P(\theta \mid D)} = \frac{\overset{\text{Likelihood}}{P(D \mid \theta)} \cdot \overset{\text{Prior}}{P(\theta)}}{\underset{\text{Evidenz}}{P(D)}}$$
 
@@ -27,38 +27,38 @@ Der Posterior $P(\theta \mid D)$ sagt, wie plausibel jeder Wert von $\theta$ ist
 
 Für jeden Wert von $\theta$ werden zwei Zahlen multipliziert: **Wie plausibel war der Wert vorher** (Prior)? **Wie gut passen die Daten zu ihm** (Likelihood)? Nur Werte, die bei beidem gut abschneiden, sind nachher plausibel.
 
-Drei Werte zum Nachrechnen, mit dem Prior aus Kapitel 3 und der relativen Likelihood aus Kapitel 4:
+Drei Werte zum Nachrechnen, mit dem Prior aus Kapitel&nbsp;3 und der relativen Likelihood aus Kapitel&nbsp;4:
 
 | Wert von $\theta$ | Höhe des Priors | Relative Likelihood | Produkt |
 |---|---|---|---|
-| 4 Minuten | 0,027 | 0,135 | 0,004 |
-| 6 Minuten | 0,121 | 1,000 | 0,121 |
-| 8 Minuten | 0,199 | 0,135 | 0,027 |
+| 4&nbsp;Minuten | 0,027 | 0,135 | 0,004 |
+| 6&nbsp;Minuten | 0,121 | 1,000 | 0,121 |
+| 8&nbsp;Minuten | 0,199 | 0,135 | 0,027 |
 
 Die 8 hat den höchsten Prior, passt aber schlecht zu den Daten. Die 6 passt am besten zu den Daten, war vorher aber weniger plausibel. **Nachher zählt beides zusammen.** Wo das größte Produkt genau liegt, findest du in der Aufgabe heraus.
 
-Die Evidenz $P(D)$ im Nenner ändert an der Form nichts. Sie teilt alle Produkte durch dieselbe Zahl, damit die Fläche unter der Kurve wieder 100 % ergibt.
+Die Evidenz $P(D)$ im Nenner ändert an der Form nichts. Sie teilt alle Produkte durch dieselbe Zahl, damit die Fläche unter der Kurve wieder 100&nbsp;% ergibt.
 
 ### Ein Intervall, das sagt, was du wissen willst
 
 Aus dem Posterior kannst du direkt ablesen, in welchem Bereich $\theta$ wahrscheinlich liegt.
 
 ::: {.callout-note title="Begriff: 95-%-Glaubwürdigkeitsintervall"}
-Der Bereich, in dem $\theta$ **mit 95 % Wahrscheinlichkeit liegt**, wenn Modell und Prior stimmen. Unter der Posterior-Kurve liegen dort 95 % der Fläche. Das ist die Aussage, die viele fälschlich dem Konfidenzintervall zuschreiben (Kapitel 1).
+Der Bereich, in dem $\theta$ **mit 95&nbsp;% Wahrscheinlichkeit liegt**, wenn Modell und Prior stimmen. Unter der Posterior-Kurve liegen dort 95&nbsp;% der Fläche. Das ist die Aussage, die viele fälschlich dem Konfidenzintervall zuschreiben (Kapitel&nbsp;1).
 
-Auf Englisch heißt es „credible interval“. Die App schneidet dafür an beiden Rändern je 2,5 % der Fläche ab. Auf den Methodenseiten von Beyond p-values und in vielen Statistikprogrammen begegnet dir auch das HDI (Highest Density Interval): der schmalste Bereich, der 95 % der Fläche enthält. Bei einer symmetrischen Kurve mit einem Gipfel wie hier ist das derselbe Bereich.
+Auf Englisch heißt es „credible interval“. Die App schneidet dafür an beiden Rändern je 2,5&nbsp;% der Fläche ab. Auf den Methodenseiten von [Beyond p-values]{.text-nowrap} und in vielen Statistikprogrammen begegnet dir auch das HDI (Highest Density Interval): der schmalste Bereich, der 95&nbsp;% der Fläche enthält. Bei einer symmetrischen Kurve mit einem Gipfel wie hier ist das derselbe Bereich.
 :::
 
 ## Beispiel SmartRail: Versprechen trifft Messung
 
 Du bringst mit, was du in den letzten beiden Kapiteln gebaut hast:
 
-- **Prior** aus Kapitel 3: Mitte 8 Minuten, SD 2. Das ist das Versprechen des Herstellers, mit deiner Skepsis.
-- **Daten** aus Kapitel 4: fünf Fahrten mit 3, 7, 5, 9 und 6 Minuten. Die Likelihood hat ihre Spitze beim Mittelwert 6.
+- **Prior** aus Kapitel&nbsp;3: Mitte 8&nbsp;Minuten, SD&nbsp;2. Das ist das Versprechen des Herstellers, mit deiner Skepsis.
+- **Daten** aus Kapitel&nbsp;4: fünf Fahrten mit 3, 7, 5, 9 und 6&nbsp;Minuten. Die Likelihood hat ihre Spitze beim Mittelwert 6.
 
-Fünf Fahrten legen den Durchschnitt nicht genau fest. Einzelne Fahrten streuen mit einer SD von 2,2 Minuten. Der Mittelwert aus fünf Fahrten ist genauer: 2,2 geteilt durch die Wurzel aus 5 ergibt rund 1 Minute.
+Fünf Fahrten legen den Durchschnitt nicht genau fest. Einzelne Fahrten streuen mit einer SD von 2,2&nbsp;Minuten. Der Mittelwert aus fünf Fahrten ist genauer: 2,2 geteilt durch die Wurzel aus 5 ergibt rund 1&nbsp;Minute.
 
-Diese 1 Minute ist die SD der Likelihood, wenn man sie als Kurve über $\theta$ zeichnet. **Die Daten sind also doppelt so genau wie dein Prior** (SD 1 statt SD 2).
+Diese 1&nbsp;Minute ist die SD der Likelihood, wenn man sie als Kurve über $\theta$ zeichnet. **Die Daten sind also doppelt so genau wie dein Prior** (SD&nbsp;1 statt SD&nbsp;2).
 
 Der Posterior wird irgendwo zwischen 6 und 8 liegen. Wo genau, hängt davon ab, wer sicherer ist: der Prior oder die Daten. Das probierst du jetzt aus.
 
@@ -66,14 +66,14 @@ Der Posterior wird irgendwo zwischen 6 und 8 liegen. Wo genau, hängt davon ab, 
 
 Die App zeichnet drei Kurven: den **Prior** (gepunktet), die **Likelihood** aus den fünf Testfahrten (gestrichelt) und den **Posterior** (durchgezogen). Die Fläche unter dem Posterior markiert das 95-%-Glaubwürdigkeitsintervall. Die Daten stehen fest, du veränderst den Prior.
 
-Die Likelihood ist hier zum Vergleich auf dieselbe Fläche gebracht wie die beiden anderen Kurven. Sie bleibt, was sie in Kapitel 4 war: ein Maß für die Passung und keine Wahrscheinlichkeit für $\theta$. Bei ihr zählen Lage und Breite.
+Die Likelihood ist hier zum Vergleich auf dieselbe Fläche gebracht wie die beiden anderen Kurven. Sie bleibt, was sie in Kapitel&nbsp;4 war: ein Maß für die Passung und keine Wahrscheinlichkeit für $\theta$. Bei ihr zählen Lage und Breite.
 
 1. **Erst schätzen.** Prior bei 8, Daten bei 6, die Daten sind doppelt so genau. Wo liegt die Spitze des Posteriors: genau bei 7, näher an 8 oder näher an 6?
-2. **Vergleichen.** Die App startet mit dem Prior aus Kapitel 3. Lies im Infofeld die Mitte des Posteriors und das 95-%-Intervall ab.
+2. **Vergleichen.** Die App startet mit dem Prior aus Kapitel&nbsp;3. Lies im Infofeld die Mitte des Posteriors und das 95-%-Intervall ab.
 3. **Unsicherer Prior.** Stelle die SD des Priors auf 10. Wohin rückt der Posterior?
 4. **Sicherer Prior.** Stelle die SD auf 1. Wo liegt der Posterior jetzt, und warum genau dort?
-5. **Sicher und falsch.** Lass die SD auf 1 und stelle die Mitte des Priors auf 20 Minuten. Was kommt heraus? Vergleiche mit den fünf Messwerten.
-6. **Formulieren.** Stelle wieder Mitte 8 und SD 2 ein. Schreibe einen Satz für das Projektteam, der das 95-%-Intervall benutzt.
+5. **Sicher und falsch.** Lass die SD auf 1 und stelle die Mitte des Priors auf 20&nbsp;Minuten. Was kommt heraus? Vergleiche mit den fünf Messwerten.
+6. **Formulieren.** Stelle wieder Mitte 8 und SD&nbsp;2 ein. Schreibe einen Satz für das Projektteam, der das 95-%-Intervall benutzt.
 
 ::: {.ws-loading}
 Die App wird geladen. Beim ersten Aufruf kann das bis zu einer Minute dauern.
@@ -295,24 +295,24 @@ app = App(app_ui, server)
 ::: {.callout-note collapse="true" title="Auflösung"}
 | Prior | Posterior | 95-%-Intervall |
 |---|---|---|
-| Mitte 8, SD 2 (Start) | Mitte 6,4, SD 0,9 | 4,6 bis 8,2 Minuten |
-| Mitte 8, SD 10 | Mitte 6,0, SD 1,0 | 4,1 bis 8,0 Minuten |
-| Mitte 8, SD 1 | Mitte 7,0, SD 0,7 | 5,6 bis 8,4 Minuten |
-| Mitte 20, SD 1 | Mitte 13,0, SD 0,7 | 11,6 bis 14,4 Minuten |
+| Mitte 8, SD&nbsp;2 (Start) | Mitte 6,4, SD&nbsp;0,9 | 4,6 bis 8,2&nbsp;Minuten |
+| Mitte 8, SD&nbsp;10 | Mitte 6,0, SD&nbsp;1,0 | 4,1 bis 8,0&nbsp;Minuten |
+| Mitte 8, SD&nbsp;1 | Mitte 7,0, SD&nbsp;0,7 | 5,6 bis 8,4&nbsp;Minuten |
+| Mitte 20, SD&nbsp;1 | Mitte 13,0, SD&nbsp;0,7 | 11,6 bis 14,4&nbsp;Minuten |
 
-**Start:** Die Spitze liegt bei **6,4 Minuten**, also viel näher an den Daten als am Prior. Der Grund: Die Daten sind doppelt so genau, und Genauigkeit zählt im Quadrat. Die Daten bekommen vier Fünftel des Gewichts, der Prior ein Fünftel. Von 6 aus ist das ein Fünftel des Wegs zur 8: 6 + 0,4 = 6,4.
+**Start:** Die Spitze liegt bei **6,4&nbsp;Minuten**, also viel näher an den Daten als am Prior. Der Grund: Die Daten sind doppelt so genau, und Genauigkeit zählt im Quadrat. Die Daten bekommen vier Fünftel des Gewichts, der Prior ein Fünftel. Von 6 aus ist das ein Fünftel des Wegs zur 8: 6 + 0,4 = 6,4.
 
 Zum Nachrechnen mit der Tabelle aus der Theorie: Bei 6,4 ist der Prior 0,145 hoch, die relative Likelihood 0,923. Das Produkt 0,134 ist größer als bei 6 (0,121) und bei 8 (0,027).
 
-Der Posterior ist außerdem **schmaler als beide Zutaten** (SD 0,9 statt 2 und 1). Zwei Quellen zusammen wissen mehr als jede allein.
+Der Posterior ist außerdem **schmaler als beide Zutaten** (SD&nbsp;0,9 statt 2 und 1). Zwei Quellen zusammen wissen mehr als jede allein.
 
-**Unsicherer Prior:** Bei SD 10 liegt der Posterior fast genau auf der Likelihood. Du siehst die gestrichelte Likelihood dann direkt auf der durchgezogenen Posterior-Kurve. Ein Prior, der sich auf nichts festlegt, überlässt den Daten das Wort.
+**Unsicherer Prior:** Bei SD&nbsp;10 liegt der Posterior fast genau auf der Likelihood. Du siehst die gestrichelte Likelihood dann direkt auf der durchgezogenen Posterior-Kurve. Ein Prior, der sich auf nichts festlegt, überlässt den Daten das Wort.
 
-**Sicherer Prior:** Bei SD 1 sind Prior und Daten gleich genau. Der Posterior landet genau in der Mitte, bei 7,0.
+**Sicherer Prior:** Bei SD&nbsp;1 sind Prior und Daten gleich genau. Der Posterior landet genau in der Mitte, bei 7,0.
 
-**Sicher und falsch:** Der Posterior liegt bei 13 Minuten, obwohl keine einzige Fahrt mehr als 9 Minuten gespart hat. Ein enger, falscher Prior verbiegt das Ergebnis. Deshalb gehört zu jeder bayesianischen Auswertung die Angabe, welcher Prior benutzt wurde und was sich mit einem anderen ändert.
+**Sicher und falsch:** Der Posterior liegt bei 13&nbsp;Minuten, obwohl keine einzige Fahrt mehr als 9&nbsp;Minuten gespart hat. Ein enger, falscher Prior verbiegt das Ergebnis. Deshalb gehört zu jeder bayesianischen Auswertung die Angabe, welcher Prior benutzt wurde und was sich mit einem anderen ändert.
 
-**Formulieren:** Zum Beispiel so: „Nach fünf Testfahrten spart SmartRail im Schnitt etwa 6,4 Minuten. Mit 95 % Wahrscheinlichkeit liegt die durchschnittliche Einsparung zwischen 4,6 und 8,2 Minuten.“
+**Formulieren:** Zum Beispiel so: „Nach fünf Testfahrten spart SmartRail im Schnitt etwa 6,4&nbsp;Minuten. Mit 95&nbsp;% Wahrscheinlichkeit liegt die durchschnittliche Einsparung zwischen 4,6 und 8,2&nbsp;Minuten.“
 :::
 
 ## Prüfe dich
@@ -321,10 +321,10 @@ Der Posterior ist außerdem **schmaler als beide Zutaten** (SD 0,9 statt 2 und 1
 **Frage 1.** Du hast 500 statt 5 Testfahrten, wieder mit Mittelwert 6. Wie wichtig ist der Prior dann noch?
 
 ::: {.callout-note collapse="true" title="Lösung"}
-Kaum noch. Mit 500 Fahrten ist die Likelihood sehr schmal, die Daten sind viel genauer als der Prior. Der Posterior liegt dann praktisch bei 6. Mit vielen Daten kommen Menschen mit verschiedenen Priors fast zum selben Ergebnis.
+Kaum noch. Mit 500&nbsp;Fahrten ist die Likelihood sehr schmal, die Daten sind viel genauer als der Prior. Der Posterior liegt dann praktisch bei 6. Mit vielen Daten kommen Menschen mit verschiedenen Priors fast zum selben Ergebnis.
 :::
 
-**Frage 2.** Ein Posterior hat das 95-%-Glaubwürdigkeitsintervall 4,6 bis 8,2 Minuten. Welcher Satz ist richtig? (a) „95 % aller Fahrten sparen zwischen 4,6 und 8,2 Minuten.“ (b) „Die durchschnittliche Einsparung liegt mit 95 % Wahrscheinlichkeit zwischen 4,6 und 8,2 Minuten.“
+**Frage 2.** Ein Posterior hat das 95-%-Glaubwürdigkeitsintervall 4,6 bis 8,2&nbsp;Minuten. Welcher Satz ist richtig? (a) „95&nbsp;% aller Fahrten sparen zwischen 4,6 und 8,2&nbsp;Minuten.“ (b) „Die durchschnittliche Einsparung liegt mit 95&nbsp;% Wahrscheinlichkeit zwischen 4,6 und 8,2&nbsp;Minuten.“
 
 ::: {.callout-note collapse="true" title="Lösung"}
 Richtig ist (b). Der Posterior beschreibt dein Wissen über den Durchschnitt $\theta$, nicht über einzelne Fahrten. Einzelne Fahrten streuen viel stärker. Darum geht es im nächsten Kapitel.
@@ -347,7 +347,7 @@ Prior, Likelihood, Posterior und Evidenz stehen nebeneinander unter [Begriffe un
 
 ## Wie es weitergeht
 
-Der Posterior beschreibt den Durchschnitt: etwa 6,4 Minuten. Das Projektteam will aber wissen, was bei der Fahrt morgen früh passiert. Das ist eine andere Frage, und sie hat eine breitere Antwort.
+Der Posterior beschreibt den Durchschnitt: etwa 6,4&nbsp;Minuten. Das Projektteam will aber wissen, was bei der Fahrt morgen früh passiert. Das ist eine andere Frage, und sie hat eine breitere Antwort.
 
 <nav class="workshop-nav" aria-label="Kapitelnavigation">
   <a class="wnav-prev" href="chap4.html"><span class="wnav-dir">Zurück</span><span class="wnav-sub">4&nbsp;·&nbsp;Die Likelihood</span></a>

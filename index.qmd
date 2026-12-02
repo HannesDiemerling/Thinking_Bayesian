@@ -9,9 +9,9 @@ pagetitle: "Start"
 
 Lerne Schritt für Schritt, wie du eine Überzeugung mit neuen Daten aktualisierst.
 
-[7 Kapitel]{.ws-pill} [ca. 70 min]{.ws-pill} [im eigenen Tempo]{.ws-pill}
+[7 Kapitel]{.ws-pill} [ca. 70&nbsp;min]{.ws-pill} [im eigenen Tempo]{.ws-pill}
 
-[Kapitel 1 starten](chap1.qmd){.ws-btn}
+[Kapitel&nbsp;1 starten](chap1.qmd){.ws-btn}
 :::
 
 ## Worum es geht
@@ -22,11 +22,11 @@ Du lernst diese Denkweise Schritt für Schritt an einem durchgehenden Beispiel: 
 
 Die sieben Kapitel bauen aufeinander auf:
 
-- **Grundlagen:** Was Wahrscheinlichkeit bedeutet und was das Bayes-Theorem sagt (Kapitel 1–2)
-- **Die Bausteine einzeln:** Prior, Likelihood und Posterior (Kapitel 3–5)
-- **Anwendung:** Vorhersagen treffen und den Posterior vom Computer annähern lassen (Kapitel 6–7)
+- **Grundlagen:** Was Wahrscheinlichkeit bedeutet und was das Bayes-Theorem sagt (Kapitel&nbsp;1–2)
+- **Die Bausteine einzeln:** Prior, Likelihood und Posterior (Kapitel&nbsp;3–5)
+- **Anwendung:** Vorhersagen treffen und den Posterior vom Computer annähern lassen (Kapitel&nbsp;6–7)
 
-Das Beispiel stellt dabei drei Fragen. Kapitel 1: Wie oft ist ein Zug pünktlich? Kapitel 2: Ist ein Störungsalarm echt? Kapitel 3 bis 7: Wie viele Minuten Verspätung spart SmartRail im Schnitt?
+Das Beispiel stellt dabei drei Fragen. Kapitel&nbsp;1: Wie oft ist ein Zug pünktlich? Kapitel&nbsp;2: Ist ein Störungsalarm echt? Kapitel&nbsp;3 bis 7: Wie viele Minuten Verspätung spart SmartRail im Schnitt?
 
 Am Ende kannst du aus Vorwissen und Daten eine begründete Aussage ableiten und dazusagen, wie sicher sie ist. Alle Formeln, Zeichen und Fachbegriffe stehen jederzeit griffbereit auf der Seite [Begriffe und Formeln](begriffe.qmd).
 
@@ -62,28 +62,28 @@ Probiere die Apps aktiv aus: Bewege die Regler und beobachte, wie sich die Kurve
 
 ## Die Kapitel
 
-Der ganze Workshop dauert etwa 70 Minuten. Plane pro Kapitel etwa 10 Minuten ein. Arbeite die Kapitel am besten der Reihe nach durch.
+Der ganze Workshop dauert etwa 70&nbsp;Minuten. Plane pro Kapitel etwa 10&nbsp;Minuten ein. Arbeite die Kapitel am besten der Reihe nach durch.
 
 ::: {.ws-chapters}
-1. [Wahrscheinlichkeitsbegriffe](chap1.qmd) [10 min]{.ws-pill}
-2. [Das Bayes-Theorem](chap2.qmd) [10 min]{.ws-pill}
-3. [Der Prior](chap3.qmd) [10 min]{.ws-pill}
-4. [Die Likelihood](chap4.qmd) [10 min]{.ws-pill}
-5. [Der Posterior](chap5.qmd) [10 min]{.ws-pill}
-6. [Vorhersagen](chap6.qmd) [10 min]{.ws-pill}
-7. [Numerische Berechnung (MCMC)](chap7.qmd) [10 min]{.ws-pill}
+1. [Wahrscheinlichkeitsbegriffe](chap1.qmd) [10&nbsp;min]{.ws-pill}
+2. [Das Bayes-Theorem](chap2.qmd) [10&nbsp;min]{.ws-pill}
+3. [Der Prior](chap3.qmd) [10&nbsp;min]{.ws-pill}
+4. [Die Likelihood](chap4.qmd) [10&nbsp;min]{.ws-pill}
+5. [Der Posterior](chap5.qmd) [10&nbsp;min]{.ws-pill}
+6. [Vorhersagen](chap6.qmd) [10&nbsp;min]{.ws-pill}
+7. [Numerische Berechnung (MCMC)](chap7.qmd) [10&nbsp;min]{.ws-pill}
 :::
 
 ## Fragen und Rückmeldungen
 
-Deine Rückmeldung hilft, diesen Workshop zu verbessern. Bei Fragen oder Anregungen wende dich an die Kursleitung oder nutze die [Kontaktseite von Beyond p-values](https://hannesdiemerling.github.io/Frequent-Reformation/kontakt/).
+Deine Rückmeldung hilft, diesen Workshop zu verbessern. Bei Fragen oder Anregungen wende dich an die Kursleitung oder nutze die [Kontaktseite von [Beyond p-values]{.text-nowrap}](https://hannesdiemerling.github.io/Frequent-Reformation/kontakt/).
 
 ## Die anderen Workshops
 
 ::: {.ws-more}
 - [Workshop&nbsp;01&nbsp;·&nbsp;Beyond Significance](https://hannesdiemerling.github.io/Beyond_Significance/) Effekte verstehen statt p-Werte ablesen
 - [Workshop&nbsp;02&nbsp;·&nbsp;Repräsentativität & Stichprobengröße](https://hannesdiemerling.github.io/True_Reliability/) Wie verlässlich verallgemeinert deine Studie?
-- [Beyond p-values](https://hannesdiemerling.github.io/Frequent-Reformation/) Alle Workshops, Methoden und Ressourcen im Überblick.
+- [[Beyond p-values]{.text-nowrap}](https://hannesdiemerling.github.io/Frequent-Reformation/) Alle Workshops, Methoden und Ressourcen im Überblick.
 :::
 
 <nav class="workshop-nav" aria-label="Kapitelnavigation">
