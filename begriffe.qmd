@@ -107,7 +107,7 @@ $P(\theta)$: dein Wissen über $\theta$, bevor du die neuen Daten kennst. Ein fl
 :::
 
 ::: {.callout-note title="Begriff: SmartRail"}
-Ein erfundenes Pilot-System der Deutschen Bahn. Es schaltet Signale und Weichen auf der Strecke zwischen München und Stuttgart automatisch. An diesem Beispiel erklärt der Workshop alle Begriffe. Kapitel&nbsp;1.
+Ein fiktives Pilot-System der Deutschen Bahn, das in den Workshops als durchgängiges Beispiel dient. Es soll Verspätungen von ICE-Zügen verringern. In diesem Workshop wird es auf der Strecke zwischen München und Stuttgart erprobt. Kapitel&nbsp;1.
 :::
 
 ::: {.callout-note title="Begriff: Standardabweichung (SD)"}

@@ -48,7 +48,7 @@ Die erste Aussage ist die, die sich die meisten wünschen. Sie ist eine bayesian
 ## Beispiel SmartRail: Pünktlichkeit auf der Pilotstrecke
 
 ::: {.callout-note title="Begriff: SmartRail"}
-SmartRail ist ein **erfundenes Pilot-System** der Deutschen Bahn. Es schaltet Signale und Weichen auf der Strecke zwischen München und Stuttgart automatisch. Du arbeitest im Datenteam und sollst herausfinden, was SmartRail bringt und wie sicher man sich dabei sein kann.
+SmartRail ist ein **fiktives Pilot-System** der Deutschen Bahn, das in den Workshops als durchgängiges Beispiel dient. Es soll Verspätungen von ICE-Zügen verringern. In diesem Workshop wird es auf der Strecke zwischen München und Stuttgart erprobt. Du arbeitest im Datenteam und sollst herausfinden, was SmartRail bringt und wie sicher man sich dabei sein kann.
 
 Der Workshop stellt dazu drei Fragen. Kapitel&nbsp;1: **Wie oft** ist ein Zug pünktlich? Kapitel&nbsp;2: Ist ein **Störungsalarm** echt? Kapitel&nbsp;3 bis 7: **Wie viele Minuten** Verspätung spart SmartRail im Schnitt?
 :::

@@ -18,7 +18,7 @@ Lerne Schritt für Schritt, wie du eine Überzeugung mit neuen Daten aktualisier
 
 Bayesianische Statistik dreht die gewohnte Frage um. Die klassische Statistik fragt: *„Wie wahrscheinlich wären solche Daten, wenn es keinen Effekt gäbe?“* Bayesianisch fragst du: *„Was glaube ich über die Welt, und wie ändert sich dieser Glaube, sobald neue Daten eintreffen?“*
 
-Du lernst diese Denkweise Schritt für Schritt an einem durchgehenden Beispiel: **SmartRail**, ein erfundenes Pilot-System der Deutschen Bahn, das Signale und Weichen automatisch schaltet. Du willst herausfinden, was SmartRail bringt und wie sicher man sich dabei sein kann.
+Du lernst diese Denkweise Schritt für Schritt. **SmartRail** ist ein fiktives Pilot-System der Deutschen Bahn, das in den Workshops als durchgängiges Beispiel dient. Es soll Verspätungen von ICE-Zügen verringern. Du willst herausfinden, was SmartRail bringt und wie sicher man sich dabei sein kann.
 
 Die sieben Kapitel bauen aufeinander auf:
 
