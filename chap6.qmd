@@ -55,7 +55,7 @@ Die Vorhersage-Kurve hat dieselbe Mitte wie der Posterior. Wie breit sie ist, fi
 
 Die App zeigt zwei Kurven: den **Posterior** für den Durchschnitt $\theta$ (mit gefüllter Fläche) und die **Vorhersage** für eine einzelne Fahrt $\tilde{y}$.
 
-1. **Erst schätzen.** Das 95-%-Intervall des Posteriors reichte von 4,6 bis 8,2 Minuten. Liegt die Einsparung der Fahrt morgen mit 95 % Wahrscheinlichkeit auch in diesem Bereich?
+1. **Erst schätzen.** Das 95-%-Intervall des Posteriors reichte von 4,6 bis 8,2 Minuten. Wie viel breiter wird der 95-%-Bereich für die Fahrt morgen sein? Schätze ohne zu rechnen und notiere deine Zahl.
 2. **Ablesen.** Die App startet mit den Werten aus dem Beispiel. In welchem Bereich liegt die nächste Fahrt mit 95 % Wahrscheinlichkeit? Wie wahrscheinlich ist es, dass sie gar nichts einspart (unter 0 Minuten)?
 3. **Viel Wissen.** Stelle „Unsicherheit über θ“ auf den kleinsten Wert. Wird die Vorhersage dadurch genau?
 4. **Unruhiger Betrieb.** Stelle die Unsicherheit über θ zurück auf 0,9 und die „Schwankung je Fahrt“ auf 4. Was passiert mit den beiden Kurven?
@@ -261,13 +261,13 @@ app = App(app_ui, server)
 | 0,5 | 2,2 | 2,3 | 2,0 bis 10,8 Minuten | 0,2 % |
 | 0,9 | 4,0 | 4,1 | −1,6 bis 14,4 Minuten | 5,9 % |
 
-**Erst schätzen:** Nein. 4,6 bis 8,2 Minuten gilt für den Durchschnitt. Für eine einzelne Fahrt reicht der Bereich von **1,7 bis 11,1 Minuten**. Er ist mehr als doppelt so breit.
+**Erst schätzen:** 4,6 bis 8,2 Minuten gilt für den Durchschnitt. Für eine einzelne Fahrt reicht der Bereich von **1,7 bis 11,1 Minuten**. Er ist über 9 Minuten breit statt gut 3,5 Minuten, also mehr als zweieinhalbmal so breit wie der Bereich für den Durchschnitt.
 
 **Nachrechnen:** $\sqrt{\text{0,9}^2 + \text{2,2}^2} = \sqrt{\text{0,81} \: + \: \text{4,84}} \approx \text{2,4}$. Der größere Teil kommt von der Schwankung der einzelnen Fahrten.
 
 **Viel Wissen:** Auch wenn du den Durchschnitt fast genau kennst, bleibt die Vorhersage breit (SD 2,3 statt 2,4). **Mehr Daten machen den Posterior schmal, aber nicht die einzelne Fahrt berechenbar.**
 
-**Unruhiger Betrieb:** In der App bleibt der Posterior, wie er ist, weil die Regler unabhängig sind. In echten Daten würde mit der Schwankung auch der Posterior breiter. Die Vorhersage wird deutlich breiter (SD 4,1 statt 2,4). Die Wahrscheinlichkeit, dass die nächste Fahrt gar nichts einspart, steigt auf 5,9 %.
+**Unruhiger Betrieb:** In der App bleibt der Posterior, wie er ist, weil die Regler unabhängig sind. In echten Daten würde mit der Schwankung auch der Posterior breiter. Die Vorhersage wird deutlich breiter (SD 4,1 statt 2,4). Die Wahrscheinlichkeit, dass die nächste Fahrt gar nichts einspart, steigt auf 5,9 %.
 
 **Erklären:** Die Kurve mit der gefüllten Fläche zeigt, was du über den Durchschnitt weißt. Die andere zeigt, was du für eine einzelne Fahrt erwartest.
 :::
