@@ -4,7 +4,7 @@ format: html
 ---
 
 ::: {.ws-meta}
-[Dauer: ca. 10 min]{.ws-pill}
+[Dauer: 10 min]{.ws-pill}
 :::
 
 ## Worum es geht
@@ -328,11 +328,13 @@ Alle sehen nach dem Laden dieselbe erste Stichprobe. Sie liefert diese Zahlen:
 | 50 | 41 | 82 % | 69 % bis 90 % |
 | 500 | 428 | 86 % | 82 % bis 88 % |
 
-**Der Balken springt** bei wenigen Fahrten und beruhigt sich mit mehr Daten in der Nähe von 85 %. **Die Kurve wird mit jeder Fahrt schmaler.**
+**Der Balken springt** bei wenigen Fahrten und beruhigt sich mit mehr Daten in der Nähe von 85 %. **Die Kurve wird mit mehr Fahrten schmaler.**
 
 Die nächsten vier Stichproben mit je 5 Fahrten liefern 80 %, 80 %, 100 % und 80 %. Zusammen mit den 60 % vom Anfang reicht die Spanne also von 60 % bis 100 %, bei derselben wahren Quote.
 
-Die Spitze der Kurve liegt hier immer genau auf dem Wert des Balkens. Das gilt, weil die App ohne Vorwissen startet. Mit Vorwissen läge die Spitze zwischen Vorwissen und Balken (Kapitel 5). Der Unterschied zwischen den beiden Bildern ist ein anderer: **Der Balken zeigt nur diesen einen Wert. Die Kurve zeigt zusätzlich, welche anderen Werte noch plausibel sind.** Nach 5 Fahrten ist fast alles zwischen 22 % und 88 % denkbar. Das sieht man dem Balken nicht an.
+Die Spitze der Kurve liegt hier immer genau auf dem Wert des Balkens. Das gilt, weil die App ohne Vorwissen startet. Mit Vorwissen läge die Spitze zwischen Vorwissen und Balken (Kapitel 5).
+
+Der Unterschied zwischen den beiden Bildern ist ein anderer: **Der Balken zeigt nur diesen einen Wert. Die Kurve zeigt zusätzlich, welche anderen Werte noch plausibel sind.** Nach 5 Fahrten ist fast alles zwischen 22 % und 88 % denkbar. Das sieht man dem Balken nicht an.
 
 Ehrlicherweise: Auch frequentistisch lässt sich Unsicherheit angeben, mit einem Konfidenzintervall. Es sagt aber etwas über das Verfahren, nicht darüber, wie plausibel einzelne Quoten sind.
 :::
@@ -369,7 +371,7 @@ Alle Begriffe und Zeichen des Workshops findest du jederzeit unter [Begriffe und
 
 ## Wie es weitergeht
 
-Die Kurve wurde mit jeder Fahrt schmaler. Nach welcher Regel neue Daten dein Wissen verändern, zeigt das nächste Kapitel: das Bayes-Theorem.
+Die Kurve wurde mit mehr Fahrten schmaler. Nach welcher Regel neue Daten dein Wissen verändern, zeigt das nächste Kapitel: das Bayes-Theorem.
 
 <nav class="workshop-nav" aria-label="Kapitelnavigation">
   <a class="wnav-prev" href="https://hannesdiemerling.github.io/True_Reliability/"><span class="wnav-dir">Zurück</span><span class="wnav-sub">Workshop 02 · Repräsentativität &amp; Stichprobengröße</span></a>

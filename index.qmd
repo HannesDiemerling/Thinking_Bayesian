@@ -65,7 +65,7 @@ Probiere die Apps aktiv aus: Bewege die Regler und beobachte, wie sich die Kurve
 Der ganze Workshop dauert etwa 70 Minuten. Plane pro Kapitel etwa 10 Minuten ein. Arbeite die Kapitel am besten der Reihe nach durch.
 
 ::: {.ws-chapters}
-1. [Wahrscheinlichkeitsbegriffe](chap1.qmd) [ca. 10 min]{.ws-pill}
+1. [Wahrscheinlichkeitsbegriffe](chap1.qmd) [10 min]{.ws-pill}
 2. [Das Bayes-Theorem](chap2.qmd) [10 min]{.ws-pill}
 3. [Der Prior](chap3.qmd) [10 min]{.ws-pill}
 4. [Die Likelihood](chap4.qmd) [10 min]{.ws-pill}
