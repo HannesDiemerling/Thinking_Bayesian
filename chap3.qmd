@@ -11,7 +11,7 @@ format: html
 
 Kapitel 2 hat das Bayes-Theorem mit seinen vier Bausteinen vorgestellt. Die nächsten drei Kapitel sehen sich die Bausteine einzeln an. Heute ist **der Prior** dran:
 
-$$\underset{\text{Posterior}}{P(\theta \mid D)} = \frac{\overset{\text{Likelihood}}{P(D \mid \theta)} \cdot \overset{\text{Prior, heute}}{P(\theta)}}{\underset{\text{Evidenz}}{P(D)}}$$
+$$\underset{\text{Posterior}}{P(\theta \mid D)} = \frac{\overset{\text{Likelihood}}{P(D \mid \theta)} \mspace{11mu} \cdot \overset{\text{Prior, heute}}{P(\theta)}}{\underset{\text{Evidenz}}{P(D)}}$$
 
 Dabei wechselt das Beispiel zum letzten Mal. Bisher ging es um eine Quote und um eine Ja-Nein-Frage. **Ab jetzt fragen wir: Wie viele Minuten Verspätung spart SmartRail im Schnitt?** Bei dieser Frage bleiben wir bis zum Ende.
 

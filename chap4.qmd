@@ -11,7 +11,7 @@ format: html
 
 Dein Prior aus Kapitel 3 steht: Mitte 8 Minuten, SD 2. Inzwischen sind fünf Testfahrten gelaufen. **Was sagen die Daten?** Das beantwortet der zweite Baustein des Bayes-Theorems, die **Likelihood**:
 
-$$\underset{\text{Posterior}}{P(\theta \mid D)} = \frac{\overset{\text{Likelihood, heute}}{P(D \mid \theta)} \cdot \overset{\text{Prior}}{P(\theta)}}{\underset{\text{Evidenz}}{P(D)}}$$
+$$\underset{\text{Posterior}}{P(\theta \mid D)} = \frac{\overset{\text{Likelihood, heute}}{P(D \mid \theta)} \cdot \mspace{14mu} \overset{\text{Prior}}{P(\theta)}}{\underset{\text{Evidenz}}{P(D)}}$$
 
 Danach kannst du erklären, was die Likelihood misst und was sie nicht misst.
 
