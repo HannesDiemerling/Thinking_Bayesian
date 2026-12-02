@@ -55,7 +55,7 @@ Liegen alle Messwerte unter dem Buckel der Kurve, ist das Produkt groß. Liegt a
 
 ## Deine Aufgabe
 
-Im ersten Bild siehst du die fünf Messwerte als Punkte und die Glockenkurve um deine Annahme. Im zweiten Bild zeigt ein Balken die relative Likelihood dieser Annahme.
+Im ersten Bild siehst du die fünf Messwerte als Punkte und die Glockenkurve um deine Annahme. Im zweiten Bild zeigt ein Balken die relative Likelihood dieser Annahme. Seine Höhe steht als Zahl in der Legende darunter.
 
 1. **Erst schätzen.** Schau dir die fünf Messwerte an: 3, 7, 5, 9 und 6. Bei welchem $\theta$ erwartest du die höchste Likelihood?
 2. **Schlechte Annahme.** Die App startet mit $\theta = 2$. Wie hoch ist die relative Likelihood? Woran siehst du im ersten Bild, warum?
@@ -242,16 +242,28 @@ def server(input, output, session):
         ax.bar([0], [rel], width=0.5, color=TEAL, label="Likelihood deiner Annahme")
         ax.axhline(1.0, color=CORAL, linestyle="dotted", linewidth=2,
                    label="Bester Wert (1,0)")
+        # Die Höhe des Balkens steht als Zahl in der Legende, an fester Stelle.
+        # So ist auch ein Balken der Höhe 0,000 ablesbar (Start bei θ = 2).
+        ax.plot([], [], " ", label=f"Höhe des Balkens: {de(rel, 3)}")
 
         ax.set_xlim(-1, 1)
         ax.set_ylim(0, 1.08)
-        ax.set_xticks([])
+        # Unter dem Balken steht die Annahme. Mit dieser Zeile und drei
+        # Legendeneinträgen liegt die x-Achse auf derselben Höhe wie im
+        # Plot daneben.
+        ax.set_xticks([0])
+        ax.set_xticklabels([f"θ = {de(theta)}"])
         ax.set_yticks([0, 0.5, 1.0])
         ax.yaxis.set_major_formatter(FuncFormatter(lambda v, _: de(v, 1)))
         ax.set_xlabel("Deine Annahme θ")
         ax.set_ylabel("Relative Likelihood")
         titel(fig, "Likelihood relativ\nzum besten Wert")
-        legende_unten(fig, ax)
+        # Reihenfolge der Legende: Balken, seine Höhe, dann die Linie
+        griffe, namen = ax.get_legend_handles_labels()
+        folge = sorted(range(len(namen)), key=lambda i: (not namen[i].startswith("Likelihood"),
+                                                          not namen[i].startswith("Höhe")))
+        fig.legend([griffe[i] for i in folge], [namen[i] for i in folge],
+                   loc="outside lower center", ncols=1)
         return fig
 
     @render.ui
