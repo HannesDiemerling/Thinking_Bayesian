@@ -250,10 +250,13 @@ def server(input, output, session):
                         alpha=0.25, label="95-%-Glaubwürdigkeitsintervall")
         ax.plot(X, norm.pdf(X, p_mitte, p_sd), color=GRAU, linewidth=2.5,
                 linestyle="dotted", label="Prior P(θ)")
+        # Die Likelihood liegt über dem Posterior (zorder), sonst verschwindet sie
+        # bei großer Prior-SD unter ihm. Die Striche bleiben dann auf der
+        # etwas breiteren durchgezogenen Linie sichtbar.
         ax.plot(X, norm.pdf(X, DATEN_MITTE, DATEN_SD), color=TEAL, linewidth=2.5,
-                linestyle="dashed", label="Likelihood P(D | θ)")
-        ax.plot(X, norm.pdf(X, post_mitte, post_sd), color=NAVY, linewidth=2.5,
-                label="Posterior P(θ | D)")
+                linestyle="dashed", label="Likelihood P(D | θ)", zorder=4)
+        ax.plot(X, norm.pdf(X, post_mitte, post_sd), color=NAVY, linewidth=3.5,
+                label="Posterior P(θ | D)", zorder=3)
 
         ax.set_xlim(-5, 25)
         ax.set_ylim(0, Y_MAX)
@@ -299,11 +302,11 @@ app = App(app_ui, server)
 
 **Start:** Die Spitze liegt bei **6,4 Minuten**, also viel näher an den Daten als am Prior. Der Grund: Die Daten sind doppelt so genau, und Genauigkeit zählt im Quadrat. Die Daten bekommen vier Fünftel des Gewichts, der Prior ein Fünftel. Von 6 aus ist das ein Fünftel des Wegs zur 8: 6 + 0,4 = 6,4.
 
-Der Posterior ist außerdem **schmaler als beide Zutaten** (SD 0,9 statt 2 und 1). Zwei Quellen zusammen wissen mehr als jede allein.
-
-**Unsicherer Prior:** Bei SD 10 liegt der Posterior fast genau auf der Likelihood. Ein Prior, der sich auf nichts festlegt, überlässt den Daten das Wort.
 Zum Nachrechnen mit der Tabelle aus der Theorie: Bei 6,4 ist der Prior 0,145 hoch, die relative Likelihood 0,923. Das Produkt 0,134 ist größer als bei 6 (0,121) und bei 8 (0,027).
 
+Der Posterior ist außerdem **schmaler als beide Zutaten** (SD 0,9 statt 2 und 1). Zwei Quellen zusammen wissen mehr als jede allein.
+
+**Unsicherer Prior:** Bei SD 10 liegt der Posterior fast genau auf der Likelihood. Du siehst die gestrichelte Likelihood dann direkt auf der durchgezogenen Posterior-Kurve. Ein Prior, der sich auf nichts festlegt, überlässt den Daten das Wort.
 
 **Sicherer Prior:** Bei SD 1 sind Prior und Daten gleich genau. Der Posterior landet genau in der Mitte, bei 7,0.
 
