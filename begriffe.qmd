@@ -32,7 +32,7 @@ Zwei Rechenregeln aus dem Workshop:
 
 **Evidenz im Diagnose-Beispiel:** Ein Alarm ist entweder echt oder ein Fehlalarm. Beide Anteile werden addiert.
 
-$$P(\text{Alarm}) = 0{,}95 \cdot 0{,}03 + 0{,}08 \cdot 0{,}97 = 0{,}1061$$
+$$P(\text{Alarm}) = \text{0,95} \cdot \text{0,03} + \text{0,08} \cdot \text{0,97} = \text{0,1061}$$
 
 **Vorhersage:** Die Unsicherheit über den Durchschnitt und die Schwankung der einzelnen Fahrten kommen zusammen.
 

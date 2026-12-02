@@ -263,7 +263,7 @@ app = App(app_ui, server)
 
 **Erst schätzen:** Nein. 4,6 bis 8,2 Minuten gilt für den Durchschnitt. Für eine einzelne Fahrt reicht der Bereich von **1,7 bis 11,1 Minuten**. Er ist mehr als doppelt so breit.
 
-**Nachrechnen:** $\sqrt{0{,}9^2 + 2{,}2^2} = \sqrt{0{,}81 + 4{,}84} \approx 2{,}4$. Der größere Teil kommt von der Schwankung der einzelnen Fahrten.
+**Nachrechnen:** $\sqrt{\text{0,9}^2 + \text{2,2}^2} = \sqrt{\text{0,81} \: + \: \text{4,84}} \approx \text{2,4}$. Der größere Teil kommt von der Schwankung der einzelnen Fahrten.
 
 **Viel Wissen:** Auch wenn du den Durchschnitt fast genau kennst, bleibt die Vorhersage breit (SD 2,3 statt 2,4). **Mehr Daten machen den Posterior schmal, aber nicht die einzelne Fahrt berechenbar.**
 
