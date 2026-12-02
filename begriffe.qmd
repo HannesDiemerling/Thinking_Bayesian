@@ -67,7 +67,7 @@ $P(D)$: wie wahrscheinlich die Daten insgesamt sind, egal welcher Wert von $\the
 :::
 
 ::: {.callout-note title="Begriff: Glaubwürdigkeitsintervall (95 %)"}
-Der Bereich, in dem $\theta$ mit 95 % Wahrscheinlichkeit liegt, wenn Modell und Prior stimmen. Unter der Posterior-Kurve liegen dort 95 % der Fläche. Englisch „credible interval“. Die App schneidet dafür an beiden Rändern je 2,5 % der Fläche ab. Eine Variante ist das HDI (Highest Density Interval): der schmalste Bereich, der 95 % der Fläche enthält. Bei einer symmetrischen Kurve mit einem Gipfel ist beides derselbe Bereich. Kapitel 5.
+Der Bereich, in dem $\theta$ mit 95 % Wahrscheinlichkeit liegt, wenn Modell und Prior stimmen. Unter der Posterior-Kurve liegen dort 95 % der Fläche. Englisch „credible interval“. Die App schneidet dafür an beiden Rändern je 2,5 % der Fläche ab. Eine Variante ist das HDI (Highest Density Interval): der schmalste Bereich, der 95 % der Fläche enthält. Bei einer symmetrischen Kurve mit einem Gipfel ist beides derselbe Bereich. Kapitel 5.
 :::
 
 ::: {.callout-note title="Begriff: Konfidenzintervall (95 %)"}
