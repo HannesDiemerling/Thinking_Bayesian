@@ -74,6 +74,8 @@ Der ganze Workshop dauert etwa 70&nbsp;Minuten. Plane pro Kapitel etwa 10&nbsp;M
 7. [Numerische Berechnung (MCMC)](chap7.qmd) [10&nbsp;min]{.ws-pill}
 :::
 
+Zum Schluss wartet [„Abschluss: Alles zusammen“](abschluss.qmd). Dort spielst du den ganzen Workshop in etwa 5&nbsp;Minuten noch einmal durch, mit neuen Beispielen und ohne Punkte.
+
 ## Fragen und Rückmeldungen
 
 Deine Rückmeldung hilft, diesen Workshop zu verbessern. Bei Fragen oder Anregungen wende dich an die Kursleitung oder nutze die [Kontaktseite von [Beyond p-values]{.text-nowrap}](https://hannesdiemerling.github.io/Frequent-Reformation/kontakt/).
