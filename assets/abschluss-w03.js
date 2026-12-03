@@ -336,6 +336,7 @@
      ===================================================================== */
   WSP.station("w03-b", function (ctx) {
     var MAXN = 15, ZIEL = 10;
+    var REST = ["", "eine Fahrt", "zwei Fahrten", "drei Fahrten", "vier Fahrten", "fünf Fahrten"];
     var P = prior(ctx), n = 0, lauf = 0;
     var D = [], fest = 0;            // gezeigte Fahrten; fest = wie viele davon aus der festen Folge kamen
     function dm() { var q = 0, i; for (i = 0; i < D.length; i++) { q += D[i]; } return D.length ? q / D.length : 0; }
@@ -412,7 +413,8 @@
       if (n >= MAXN) { return false; }
       if (eigen == null) { D.push(FAHRTEN[fest % FAHRTEN.length]); fest++; } else { D.push(eigen); }
       n++;
-      if (n === 5) { ctx.auftrag(ctx.text("selbst")); }
+      if (n >= 5 && n < ZIEL) { ctx.auftrag(fuell(ctx.text(n === 5 ? "selbst" : "rest"), { rest: REST[ZIEL - n] })); }
+      else if (n === ZIEL) { ctx.auftrag(ctx.text("zehn")); }
       punkteNeu();
       stand(false);
       if (E.tNeu && E.punkte[n - 1]) {
@@ -1348,17 +1350,21 @@
       t.vorBogen = sv("path", { "class": "w3-f__vor-bogen" }, t.vor);
       t.vorStab = sv("line", { "class": "w3-f__vor-stab" }, t.vor);
       t.vorPunkt = sv("circle", { r: 7, "class": "w3-f__vor-punkt" }, t.vor);
-      t.vorWort = sv("text", { "text-anchor": "middle", "class": "w3-f__vor-wort" }, t.vor);
+      t.vorOben = sv("g", { "class": "w3-f__vor" });   // Beschriftung, ganz oben eingehängt (siehe unten)
+      t.vorWort = sv("text", { "text-anchor": "middle", "class": "w3-f__vor-wort" }, t.vorOben);
       t.vorWort.textContent = "dort";
       /* Standort */
       t.ich = sv("g", { "class": "w3-f__ich" }, svg);
       t.ichStab = sv("line", { "class": "w3-f__ich-stab" }, t.ich);
       t.ichHof = sv("circle", { r: 15, "class": "w3-f__ich-hof" }, t.ich);
       t.ichPunkt = sv("circle", { r: 8, "class": "w3-f__ich-punkt" }, t.ich);
-      t.ichWort = sv("text", { "text-anchor": "middle", "class": "w3-f__ich-wort" }, t.ich);
-      t.ichWort.textContent = "hier";
       t.pfeilL = sv("path", { "class": "w3-f__pfeil w3-f__pfeil--l", d: "M0 -9 L-10 0 L0 9" }, t.ich);
       t.pfeilR = sv("path", { "class": "w3-f__pfeil w3-f__pfeil--r", d: "M0 -9 L10 0 L0 9" }, t.ich);
+      /* Beschriftungen „hier“ und „dort“ über allen Linien, damit kein Stab sie durchkreuzt */
+      svg.appendChild(t.vorOben);
+      t.ichOben = sv("g", { "class": "w3-f__ich" }, svg);
+      t.ichWort = sv("text", { "text-anchor": "middle", "class": "w3-f__ich-wort" }, t.ichOben);
+      t.ichWort.textContent = "hier";
       teile = t;
       maleAlles();
     }
@@ -1409,7 +1415,7 @@
     }
     function maleVorschlag(s, anteil) {
       if (!teile) { return; }
-      if (!s) { teile.vor.setAttribute("class", "w3-f__vor"); return; }
+      if (!s) { teile.vor.setAttribute("class", "w3-f__vor"); teile.vorOben.setAttribute("class", "w3-f__vor"); return; }
       var px = X(s.dort), py = Y(hoehe(s.dort)), qx = X(s.hier), qy = Y(hoehe(s.hier));
       var oben = Math.max(8, Math.min(py, qy) - 44);
       teile.vorBogen.setAttribute("d", "M" + qx + " " + (qy - 30) + " Q" + ((px + qx) / 2) + " " + (oben - 30) + " " + px + " " + (py - 30));
@@ -1417,7 +1423,7 @@
       teile.vorStab.setAttribute("y1", H - pb); teile.vorStab.setAttribute("y2", H - pb - (H - pb - py) * anteil);
       teile.vorPunkt.setAttribute("cx", px); teile.vorPunkt.setAttribute("cy", py);
       teile.vorWort.setAttribute("x", begrenzen(px, 18, B - 18)); teile.vorWort.setAttribute("y", py - 16);
-      teile.vor.setAttribute("class", "w3-f__vor w3-f__vor--da");
+      teile.vor.setAttribute("class", "w3-f__vor w3-f__vor--da"); teile.vorOben.setAttribute("class", "w3-f__vor w3-f__vor--da");
     }
     function maleZahlen() {
       aN.textContent = ganz(n);

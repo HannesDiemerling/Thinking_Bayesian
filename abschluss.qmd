@@ -51,7 +51,7 @@ Deine Kurve nimmst du mit in die nächsten Stationen.
 **Fahrt für Fahrt**
 
 :::: {.wsp-auftrag}
-Hol die Testfahrten herein, eine nach der anderen. Wohin wandert die dunkle Kurve, und was passiert mit dem Gewicht deines Vorwissens?
+Hol zehn Testfahrten herein, eine nach der anderen. Wohin wandert die dunkle Kurve, und was passiert mit dem Gewicht deines Vorwissens?
 ::::
 
 :::: {.wsp-einsicht}
@@ -67,7 +67,15 @@ Die gestrichelte Kurve ist die Likelihood. Sie zeigt, wie gut jedes θ zu den Fa
 ::::
 
 :::: {.wsp-text data-name="selbst"}
-Das waren die fünf Fahrten aus dem Workshop. Hol weitere, oder setz selbst eine: Klick auf die Stelle der Achse, an der sie landen soll.
+Das waren die fünf Fahrten aus dem Workshop. Noch {rest} bis zehn: Achte darauf, wie der Anteil „Vorwissen“ schrumpft. Hol weitere, oder klick auf die Achse und setz selbst eine.
+::::
+
+:::: {.wsp-text data-name="rest"}
+Noch {rest} bis zehn. Achte darauf, wie der Anteil „Vorwissen“ in der Tafel schrumpft. Hol weitere, oder klick auf die Achse und setz selbst eine.
+::::
+
+:::: {.wsp-text data-name="zehn"}
+Zehn Fahrten. Vergleich den Anteil „Vorwissen“ mit dem Anfang. Hol weitere, oder klick auf die Achse und setz selbst eine.
 ::::
 
 :::: {.wsp-text data-name="start"}

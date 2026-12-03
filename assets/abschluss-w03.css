@@ -642,3 +642,10 @@
 .w3-f__svg .w3-f__vor-wort,
 .w3-f__svg .w3-f__kurvenwort,
 .w3-f__svg .w3-f__histowort { paint-order: stroke; stroke: #fff; stroke-width: 4px; stroke-linejoin: round; }
+.w3-f__svg .w3-f__ich-wort,
+.w3-f__svg .w3-f__vor-wort { stroke-width: 7px; }
+
+/* Station G (Kurven): Nummer-Plakette unten rechts hält Abstand zur letzten Textzeile */
+@media (min-width: 761px) {
+  .wsa-wahl .wsa-wahl__text { padding-right: 1.95rem; }
+}
