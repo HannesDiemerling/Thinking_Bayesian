@@ -5,7 +5,6 @@ title: "Abschluss: Alles zusammen"
 # die Kurven-Bühne; ohne JavaScript und im Druck bleibt die Liste stehen.
 # data-kurven: "rolle typ werte [bewegt] [unsichtbar]; …", Antworten mit data-ziel.
 # Schreibweise: Hub-Repo, Feedback/Workshop-Geruest.md, Abschnitt „Abschlussaufgabe“.
-toc: false
 ---
 
 ::: {.ws-meta}
