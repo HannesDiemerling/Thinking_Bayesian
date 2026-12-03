@@ -1,0 +1,644 @@
+/* Abschluss-Parcours Workshop 03: Aussehen der Stationen A, B, C und E (Skript: abschluss-w03.js).
+   Farbrollen wie in den Apps der Kapitel: Prior grau gepunktet, Likelihood Teal gestrichelt,
+   Posterior Navy mit Fläche, Vorhersage Coral. */
+
+/* ---------- Aufteilung: Grafik links, Tafel rechts ---------- */
+.w3-st {
+  --w3-grau: var(--wsa-grau, #8A94A6);
+  --w3-navy: var(--bp-navy, #2A3F66);
+  --w3-teal: var(--bp-teal, #4FA8A0);
+  --w3-coral: var(--bp-coral, #E27C5C);
+  --w3-sand: var(--bp-sand, #E8C9A4);
+  --w3-ink: var(--bp-ink, #1B2436);
+  --w3-leise: var(--ws-muted, #5b6577);
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 264px;
+  gap: 16px;
+  height: 100%;
+  min-height: 0;
+  box-sizing: border-box;
+}
+.w3-bild { display: flex; flex-direction: column; min-width: 0; min-height: 0; }
+.w3-flaeche { position: relative; flex: 1 1 auto; min-height: 0; }
+.w3-flaeche > svg { display: block; overflow: visible; }
+.w3-svg text { font-family: inherit; }
+/* Waagerechtes Ziehen gehört der Grafik, senkrechtes Wischen blättert weiter die Seite */
+.w3-svg { touch-action: pan-y; }
+
+.w3-legende {
+  flex: none; display: flex; flex-wrap: wrap; gap: 2px 16px; align-items: center;
+  min-height: 22px; padding: 0 4px 2px; font-size: 12.5px; line-height: 1.3; color: var(--w3-ink);
+}
+.w3-leg { display: inline-flex; align-items: center; gap: 6px; white-space: nowrap; transition: opacity 400ms var(--ws-ease, ease); }
+.w3-leg svg { flex: none; overflow: visible; }
+
+.w3-tafel {
+  display: flex; flex-direction: column; gap: 8px; min-height: 0; box-sizing: border-box;
+  padding: 12px 14px; overflow: hidden; align-self: start; max-height: 100%;
+}
+.w3-tafel > * { margin: 0; flex: none; }
+.w3-kz { display: flex; justify-content: space-between; align-items: baseline; gap: 8px; }
+.w3-kz .wsp-kennzahl__wert { font-variant-numeric: tabular-nums; white-space: nowrap; text-align: right; }
+.w3-satz { font-size: 13.5px; line-height: 1.4; color: var(--w3-ink); }
+.w3-satz--3 { min-height: 4.2em; }
+.w3-satz--5 { min-height: 7em; }
+.w3-klein { font-size: 12.5px; line-height: 1.4; color: var(--w3-leise); }
+.w3-klein--leise { font-style: normal; opacity: 0.9; }
+.w3-knoepfe { display: flex; flex-wrap: wrap; gap: 8px; }
+.w3-knoepfe .wsp-knopf[disabled] { opacity: 0.45; cursor: default; }
+
+/* ---------- Achse und Kurven ---------- */
+.w3-achse__linie { stroke: var(--w3-ink); stroke-width: 1.5; fill: none; stroke-linecap: round; }
+.w3-achse__strich { stroke: var(--w3-ink); stroke-width: 1.2; }
+.w3-achse__zahl { font-size: 12.5px; fill: var(--w3-ink); font-variant-numeric: tabular-nums; }
+.w3-achse__titel { font-size: 12.5px; fill: var(--w3-leise); }
+
+.w3-k { fill: none; stroke-linecap: round; stroke-linejoin: round; }
+.w3-k-prior { stroke: var(--w3-grau); stroke-width: 2.6; stroke-dasharray: 0.1 6; }
+.w3-k-prior--zweit { stroke: var(--w3-coral); }
+.w3-k--duenn { stroke-width: 2.2; }
+.w3-k-lik { stroke: var(--w3-teal); stroke-width: 2.6; stroke-dasharray: 9 6; stroke-linecap: butt; }
+.w3-k-post { stroke: var(--w3-navy); stroke-width: 3.2; }
+.w3-k-zweit { stroke: var(--w3-coral); stroke-width: 3.2; }
+.w3-k-pred { stroke: var(--w3-coral); stroke-width: 3; }
+.w3-k-mein { stroke: var(--w3-navy); stroke-width: 3.2; }
+.w3-k-herst { stroke: var(--w3-grau); stroke-width: 2.4; stroke-dasharray: 0.1 6; }
+.w3-f-post { fill: var(--w3-navy); opacity: 0.16; }
+.w3-f-zweit { fill: var(--w3-coral); opacity: 0.14; }
+.w3-f-mein { fill: var(--w3-navy); opacity: 0.08; }
+.w3-f-mein--kern { opacity: 0.12; }
+.w3-lot { stroke: var(--w3-navy); stroke-width: 1.2; stroke-dasharray: 3 4; opacity: 0.55; }
+.w3-lot--zweit { stroke: var(--w3-coral); }
+.w3-breite { stroke: var(--w3-navy); stroke-width: 1.4; opacity: 0.6; }
+.w3-klammer { fill: none; stroke: var(--w3-ink); stroke-width: 1.6; stroke-linejoin: round; stroke-linecap: round; }
+.w3-marke { font-size: 13px; fill: var(--w3-ink); font-variant-numeric: tabular-nums; pointer-events: none; }
+.w3-marke--fett { font-weight: 700; fill: var(--w3-navy); }
+.w3-marke--hell { fill: var(--w3-navy); font-size: 12.5px; transition: opacity 200ms; }
+.w3-marke--neu { opacity: 0; font-weight: 700; fill: var(--w3-teal); paint-order: stroke; stroke: #fff; stroke-width: 3px; stroke-linejoin: round; }
+.w3-marke--an { animation: w3-neu 1900ms var(--ws-ease, ease) 380ms both; }
+@keyframes w3-neu { 0% { opacity: 0; transform: translateY(6px); } 15%, 70% { opacity: 1; transform: none; } 100% { opacity: 0; transform: none; } }
+.w3-blende { transition: opacity 700ms var(--ws-ease, ease); }
+.w3-mini .w3-k { stroke-width: 2.4; }
+.w3-mini .w3-achse__linie { stroke-width: 1.2; }
+
+/* ---------- Punkte: Fahrten und Morgen ---------- */
+.w3-punkt { fill: var(--w3-teal); stroke: #fff; stroke-width: 1.5; }
+.w3-punkt--klein { stroke-width: 0; opacity: 0.6; transition: opacity 350ms var(--ws-ease, ease); }
+.w3-legende .w3-punkt--klein { opacity: 0.7; }
+.w3-punkt--morgen { fill: var(--w3-coral); stroke: var(--w3-coral); stroke-width: 1.5; transition: fill 160ms; }
+.w3-punkt--aussen { fill: #fff; }
+.w3-faellt { animation: w3-fall 620ms cubic-bezier(0.5, 0, 0.9, 0.6) backwards; }
+@keyframes w3-fall {
+  0% { transform: translateY(var(--w3-fall, -240px)); opacity: 0; }
+  12% { opacity: 1; }
+  62% { transform: translateY(0); animation-timing-function: cubic-bezier(0.2, 0.7, 0.4, 1); }
+  78% { transform: translateY(-9px); animation-timing-function: cubic-bezier(0.6, 0, 0.9, 0.6); }
+  100% { transform: translateY(0); opacity: 1; }
+}
+
+/* Station B: eigene Fahrt setzen */
+.w3-setzfeld { fill: transparent; cursor: copy; }
+.w3-geist { opacity: 0; pointer-events: none; transition: opacity 150ms; }
+.w3-geist__punkt { fill: #fff; stroke: var(--w3-teal); stroke-width: 2; stroke-dasharray: 3 2.5; }
+.w3-geist__lot { stroke: var(--w3-teal); stroke-width: 1.2; stroke-dasharray: 2 4; opacity: 0.7; }
+.w3-geist__text { fill: var(--w3-teal); font-weight: 700; paint-order: stroke; stroke: #fff; stroke-width: 3px; stroke-linejoin: round; }
+
+/* ---------- Griffe ---------- */
+.w3-griff { cursor: grab; touch-action: none; outline: none; }
+.w3-zieht .w3-griff, .w3-griff:active { cursor: grabbing; }
+.w3-griff__feld { fill: transparent; stroke: none; }
+.w3-griff__knopf { fill: #fff; stroke: var(--w3-navy); stroke-width: 2.4; filter: drop-shadow(0 1px 2px rgba(27, 36, 54, 0.25)); }
+.w3-griff__pfeil { fill: none; stroke: var(--w3-navy); stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; pointer-events: none; }
+.w3-griff__puls { fill: none; stroke: var(--w3-coral); stroke-width: 2; opacity: 0; pointer-events: none; transform-box: fill-box; transform-origin: center; }
+.w3-griff:hover .w3-griff__knopf { stroke: var(--w3-coral); }
+.w3-griff:focus-visible .w3-griff__knopf { stroke: var(--w3-coral); stroke-width: 3.4; }
+.w3-wink .w3-griff__puls { animation: w3-puls 1.8s ease-out infinite; }
+.w3-wink .w3-griff--flanke .w3-griff__puls { animation-delay: 0.9s; }
+@keyframes w3-puls {
+  0% { transform: scale(0.7); opacity: 0.9; }
+  70% { transform: scale(1.5); opacity: 0; }
+  100% { transform: scale(1.5); opacity: 0; }
+}
+/* Bereich in Station E */
+.w3-band { fill: var(--w3-sand); opacity: 0.38; }
+.w3-band__kante { stroke: var(--w3-navy); stroke-width: 2; }
+.w3-wink .w3-griff--band .w3-griff__knopf { animation: w3-nick 1.8s var(--ws-ease, ease) infinite; }
+@keyframes w3-nick { 0%, 60%, 100% { transform: translateX(0); } 20% { transform: translateX(-4px); } 40% { transform: translateX(4px); } }
+
+/* ---------- Station B: Gewicht ---------- */
+.w3-gewicht__kopf { display: flex; justify-content: space-between; font-size: 12.5px; color: var(--w3-ink); margin-bottom: 4px; }
+.w3-gewicht__kopf b { font-variant-numeric: tabular-nums; display: inline-block; min-width: 2.9em; text-align: right; }
+.w3-gewicht__bahn { position: relative; height: 12px; border-radius: 6px; background: var(--w3-teal); overflow: hidden; }
+.w3-gewicht__prior { position: absolute; inset: 0; background: var(--w3-grau); transform-origin: left center; transform: scaleX(1); }
+
+/* ---------- Station E: zwei Unsicherheiten ---------- */
+.w3-zwei { display: grid; gap: 5px; font-size: 12.5px; color: var(--w3-ink); }
+.w3-zwei__kopf { color: var(--w3-leise); display: flex; justify-content: space-between; gap: 8px; }
+.w3-zwei__z em { font-style: normal; font-weight: 700; font-variant-numeric: tabular-nums; }
+.w3-zwei__z { display: grid; grid-template-columns: 1fr auto; column-gap: 8px; row-gap: 2px; align-items: baseline; transition: opacity 600ms var(--ws-ease, ease); }
+.w3-zwei__z b { font-variant-numeric: tabular-nums; white-space: nowrap; }
+.w3-zwei__z i { grid-column: 1 / 3; display: block; height: 6px; border-radius: 3px; background: rgba(27, 36, 54, 0.07); overflow: hidden; }
+.w3-zwei__z u { display: block; height: 100%; border-radius: 3px; transform-origin: left center; transition: transform 600ms var(--ws-ease, ease); text-decoration: none; }
+.w3-zwei__z--post u { background: var(--w3-navy); }
+.w3-zwei__z--fahrt u { background: var(--w3-grau); }
+.w3-zwei__z--pred u { background: var(--w3-coral); }
+.w3-zwei:not(.w3-zwei--offen) .w3-zwei__z--fahrt, .w3-zwei:not(.w3-zwei--offen) .w3-zwei__z--pred { opacity: 0.18; }
+.w3-zwei:not(.w3-zwei--offen) .w3-zwei__z--fahrt b, .w3-zwei:not(.w3-zwei--offen) .w3-zwei__z--pred b { visibility: hidden; }
+
+/* Station B hat die vollste Tafel: bei niedriger Bühne enger setzen */
+.w3-b .w3-tafel { gap: 6px; padding: 10px 14px; }
+.w3-b .w3-satz { font-size: 13px; line-height: 1.35; }
+.w3-b .w3-klein { font-size: 12px; line-height: 1.35; }
+.w3-b .w3-knoepfe .wsp-knopf { padding-top: 6px; padding-bottom: 6px; min-height: 0; }
+
+/* ---------- Station C: Wahl des zweiten Kopfs ---------- */
+.w3-wahl { display: grid; grid-template-columns: 1fr; gap: 6px; }
+.w3-chip {
+  display: flex; justify-content: space-between; align-items: baseline; gap: 8px; width: 100%;
+  font: inherit; font-size: 13px; text-align: left; cursor: pointer; padding: 6px 12px;
+}
+.w3-chip span { font-size: 12px; color: var(--w3-leise); font-variant-numeric: tabular-nums; white-space: nowrap; }
+.w3-chip--an { border-color: var(--w3-coral); box-shadow: inset 0 0 0 1.5px var(--w3-coral); background: #fff; }
+.w3-urteil { min-height: 30px; display: flex; align-items: center; }
+
+/* ---------- Handy: alles untereinander ---------- */
+@media (max-width: 760px) {
+  .w3-st { grid-template-columns: minmax(0, 1fr); height: auto; gap: 10px; }
+  .w3-flaeche { flex: none; height: 270px; }
+  .w3-tafel { overflow: visible; }
+  .w3-satz--3 { min-height: 4.2em; }
+  .w3-wahl { grid-template-columns: 1fr; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .w3-marke--an { animation: none; opacity: 1; }
+  .w3-faellt, .w3-wink .w3-griff__puls, .w3-wink .w3-griff--band .w3-griff__knopf { animation: none; }
+  .w3-blende, .w3-punkt--klein, .w3-leg, .w3-zwei__z, .w3-zwei__z u { transition: none; }
+}
+
+/* Abschluss-Parcours Workshop 03: Aussehen der Stationen D ("Alarm!") und F ("Spaziergang im Nebel").
+   Klassen mit Vorsilbe .w3-d und .w3-f. Farben nur aus den Tokens. */
+
+/* =====================================================================
+   Station D: Alarm!
+   ===================================================================== */
+.w3-d {
+  display: flex;
+  align-items: stretch;
+  gap: 16px;
+  height: 100%;
+  min-height: 0;
+  color: var(--bp-ink);
+}
+.w3-d__feld {
+  flex: 1 1 auto;
+  min-width: 0;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+.w3-d__leinwand {
+  flex: 1 1 auto;
+  min-height: 0;
+  position: relative;
+  overflow: hidden;
+}
+.w3-d__canvas {
+  position: absolute;
+  left: 0;
+  top: 0;
+  display: block;
+}
+.w3-d__legende {
+  flex: none;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 2px 18px;
+  margin: 0;
+  font-size: 13px;
+  line-height: 20px;
+}
+.w3-d__leg {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  white-space: nowrap;
+}
+.w3-d__leg-zahl {
+  display: inline-block;
+  min-width: 2.6ch;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  text-align: left;
+}
+.w3-d__form {
+  flex: none;
+  width: 12px;
+  height: 12px;
+  border-radius: 3px;
+  box-sizing: border-box;
+}
+.w3-d__form--0 { background: var(--bp-sand); opacity: 0.55; }
+.w3-d__form--1 { background: #fff; border: 2px solid var(--bp-coral); }
+.w3-d__form--2 { background: var(--bp-coral); }
+.w3-d__form--3 { background: var(--bp-navy); border-radius: 50%; }
+
+.w3-d__hinweis {
+  flex: none;
+  box-sizing: border-box;
+  height: 40px;
+  margin: 0 auto;
+  max-width: 40em;
+  overflow: hidden;
+  font-size: 13.5px;
+  line-height: 20px;
+  text-align: center;
+  color: var(--ws-muted);
+}
+.w3-d--ziel .w3-d__hinweis,
+.w3-d__hinweis[data-name="d-grenze"] { color: var(--bp-ink); }
+
+.w3-d__seite {
+  flex: 0 0 264px;
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 6px;
+  min-height: 0;
+  padding: 10px 14px;
+}
+.w3-d__gross { display: flex; flex-direction: column; }
+.w3-d__gross-vor { font-size: 13px; line-height: 18px; color: var(--ws-muted); }
+.w3-d__gross-zeile { display: flex; align-items: baseline; gap: 8px; }
+.w3-d .w3-d__gross-zahl {
+  display: inline-block;
+  min-width: 2.2ch;
+  font-size: 44px;
+  line-height: 46px;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  font-variant-numeric: tabular-nums;
+  color: var(--bp-coral);
+  transition: color 300ms var(--ws-ease);
+}
+.w3-d--ziel .w3-d__gross-zahl { color: var(--wsa-passt-marke, #3A7376); }
+.w3-d__gross-nach { font-size: 20px; font-weight: 700; }
+
+.w3-d__balken { position: relative; padding-top: 16px; }
+.w3-d__balken-bahn {
+  display: block;
+  height: 10px;
+  border-radius: 5px;
+  overflow: hidden;
+  background: #fff;
+  box-shadow: inset 0 0 0 2px var(--bp-coral);
+}
+.w3-d__balken-voll {
+  display: block;
+  height: 100%;
+  background: var(--bp-coral);
+  transform-origin: 0 50%;
+  transform: scaleX(0);
+  transition: transform 260ms var(--ws-ease);
+}
+.w3-d__balken-ziel {
+  position: absolute;
+  left: 90%;
+  top: 13px;
+  width: 2px;
+  height: 16px;
+  background: var(--bp-ink);
+  border-radius: 1px;
+}
+.w3-d__balken-zielwort {
+  position: absolute;
+  right: -10px;
+  bottom: 100%;
+  font-size: 11px;
+  line-height: 13px;
+  font-weight: 600;
+  white-space: nowrap;
+  color: var(--bp-ink);
+}
+.w3-d__klein {
+  margin: 0;
+  font-size: 12.5px;
+  line-height: 18px;
+  color: var(--ws-muted);
+  font-variant-numeric: tabular-nums;
+}
+.w3-d__klein strong { color: var(--bp-ink); }
+.w3-d__gruppe {
+  margin: 4px 0 -2px;
+  font-size: 11px;
+  line-height: 14px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--ws-muted);
+}
+.w3-d__mini .w3-d__m0 { fill: var(--bp-sand); opacity: 0.55; }
+.w3-d__mini .w3-d__m1 { fill: #fff; stroke: var(--bp-coral); stroke-width: 1.5; }
+.w3-d__mini .w3-d__m2 { fill: var(--bp-coral); }
+.w3-d__mini .w3-d__m3 { fill: var(--bp-navy); }
+
+@media (max-width: 760px) {
+  .w3-d { flex-direction: column; height: auto; gap: 12px; }
+  .w3-d__leinwand { flex: none; height: 216px; }
+  .w3-d__seite { flex: none; order: -1; }
+  .w3-d__hinweis { height: 60px; }
+  .w3-d__legende { justify-content: flex-start; gap: 2px 14px; }
+}
+
+/* =====================================================================
+   Station F: Spaziergang im Nebel
+   ===================================================================== */
+.w3-f {
+  display: flex;
+  align-items: stretch;
+  gap: 16px;
+  height: 100%;
+  min-height: 0;
+  color: var(--bp-ink);
+}
+.w3-f__bild {
+  flex: 1 1 auto;
+  min-width: 0;
+  min-height: 0;
+  position: relative;
+  overflow: hidden;
+  border-radius: var(--ws-r-sm);
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+  touch-action: manipulation;
+  user-select: none;
+  -webkit-user-select: none;
+}
+.w3-f[data-phase="lauf"] .w3-f__bild,
+.w3-f[data-phase="fertig"] .w3-f__bild { cursor: default; }
+.w3-f__svg { position: absolute; left: 0; top: 0; display: block; }
+.w3-f__svg text { font-size: 12.5px; fill: var(--bp-ink); font-variant-numeric: tabular-nums; }
+
+/* Nebel */
+.w3-f__nebel { transition: opacity 1400ms var(--ws-ease); }
+.w3-f__nebel-a { stop-color: var(--bp-navy); stop-opacity: 0.3; }
+.w3-f__nebel-b { stop-color: var(--bp-navy); stop-opacity: 0.16; }
+.w3-f__wolke-a { stop-color: #fff; stop-opacity: 0.7; }
+.w3-f__wolke-b { stop-color: #fff; stop-opacity: 0; }
+.w3-f__wolke { animation: w3f-zieh 26s ease-in-out infinite alternate; }
+.w3-f__wolke--1 { animation-duration: 34s; animation-direction: alternate-reverse; }
+.w3-f__wolke--2 { animation-duration: 42s; }
+@keyframes w3f-zieh { from { transform: translateX(-22px); } to { transform: translateX(22px); } }
+.w3-f[data-phase="fertig"] .w3-f__nebel { opacity: 0; }
+.w3-f[data-phase="fertig"] .w3-f__wolke { animation-play-state: paused; }
+
+/* Achse */
+.w3-f__achse line { stroke: var(--bp-ink); stroke-width: 1.5; }
+.w3-f__svg .w3-f__achstitel { font-size: 12.5px; fill: var(--ws-muted); }
+
+/* Histogramm und exakte Kurve */
+.w3-f__histo rect { fill: var(--bp-teal); opacity: 0.78; }
+.w3-f__kurve {
+  fill: none;
+  stroke: var(--bp-navy);
+  stroke-width: 3;
+  stroke-linejoin: round;
+  stroke-linecap: round;
+}
+.w3-f__huegel { fill: var(--bp-navy); opacity: 0.1; }
+
+.w3-f__svg .w3-f__kurvenwort,
+.w3-f__svg .w3-f__histowort { font-weight: 700; opacity: 0; }
+.w3-f__svg .w3-f__kurvenwort { fill: var(--bp-navy); }
+.w3-f__svg .w3-f__histowort { fill: var(--wsa-passt-marke, #3A7376); }
+.w3-f[data-phase="fertig"] .w3-f__kurvenwort { opacity: 1; transition: opacity 500ms linear 700ms; }
+.w3-f[data-phase="lauf"] .w3-f__histowort,
+.w3-f[data-phase="fertig"] .w3-f__histowort { opacity: 1; transition: opacity 500ms linear 600ms; }
+
+/* gemessene Höhen: kleine Punkte, die im Nebel stehen bleiben */
+.w3-f__spur circle { fill: var(--bp-navy); opacity: 0.38; }
+.w3-f[data-phase="lauf"] .w3-f__spur,
+.w3-f[data-phase="fertig"] .w3-f__spur { opacity: 0; transition: opacity 400ms linear; }
+
+/* Vorschlag ("dort") */
+.w3-f__vor { opacity: 0; pointer-events: none; }
+.w3-f__vor--da { opacity: 1; }
+.w3-f__vor-bogen { fill: none; stroke: var(--bp-coral); stroke-width: 2; stroke-dasharray: 2 6; stroke-linecap: round; }
+.w3-f__vor-stab { stroke: var(--bp-coral); stroke-width: 2; stroke-dasharray: 3 4; }
+.w3-f__vor-punkt { fill: #fff; stroke: var(--bp-coral); stroke-width: 3; }
+.w3-f__svg .w3-f__vor-wort { fill: var(--bp-ink); font-weight: 700; }
+
+/* Standort ("hier") */
+.w3-f__ich { pointer-events: none; }
+.w3-f__ich-stab { stroke: var(--bp-navy); stroke-width: 2; }
+.w3-f__ich-punkt { fill: var(--bp-navy); stroke: #fff; stroke-width: 3; }
+.w3-f__ich-hof { fill: var(--bp-navy); opacity: 0; transform-box: fill-box; transform-origin: 50% 50%; }
+.w3-f__ich--neu .w3-f__ich-hof { animation: w3f-hof 600ms var(--ws-ease) 1; }
+@keyframes w3f-hof { from { opacity: 0.35; transform: scale(0.5); } to { opacity: 0; transform: scale(1.6); } }
+.w3-f__svg .w3-f__ich-wort { fill: var(--bp-navy); font-weight: 700; }
+.w3-f[data-phase="lauf"] .w3-f__ich-wort,
+.w3-f[data-phase="fertig"] .w3-f__ich-wort { opacity: 0; }
+.w3-f__pfeil {
+  fill: none;
+  stroke: var(--bp-coral);
+  stroke-width: 3;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  opacity: 0;
+}
+.w3-f--neu .w3-f__pfeil { opacity: 1; animation: w3f-wink 1300ms ease-in-out infinite; }
+.w3-f--neu .w3-f__pfeil--r { animation-name: w3f-wink-r; }
+@keyframes w3f-wink { 0%, 100% { translate: 0 0; opacity: 0.9; } 50% { translate: -7px 0; opacity: 0.45; } }
+@keyframes w3f-wink-r { 0%, 100% { translate: 0 0; opacity: 0.9; } 50% { translate: 7px 0; opacity: 0.45; } }
+
+/* Spalte rechts */
+.w3-f__seite {
+  flex: 0 0 272px;
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  min-height: 0;
+  padding: 10px 14px;
+}
+.w3-f__kopf { display: grid; grid-template-columns: 1.25fr 1fr 1fr; gap: 6px; }
+.w3-f__kopf .wsp-kennzahl { min-width: 0; }
+.w3-f__kopf .wsp-kennzahl__wert { font-variant-numeric: tabular-nums; white-space: nowrap; }
+.w3-f__exakt {
+  margin: 0;
+  font-size: 12px;
+  line-height: 16px;
+  color: var(--ws-muted);
+  display: none;
+}
+.w3-f[data-phase="fertig"] .w3-f__exakt { display: block; }
+
+.w3-f__waage { visibility: hidden; }
+.w3-f__waage--da { visibility: visible; }
+.w3-f[data-phase="hand"] .w3-f__kopf .wsp-kennzahl:nth-child(n+2) { visibility: hidden; }
+.w3-f__waage-titel {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  margin: 0 0 4px;
+  font-size: 13px;
+  line-height: 18px;
+}
+.w3-f__waage-wert { font-weight: 800; font-variant-numeric: tabular-nums; }
+.w3-f__chance {
+  position: relative;
+  height: 24px;
+  margin-bottom: 18px;
+  border-radius: 6px;
+  background: var(--wsa-nicht-grund, #F8EEE2);
+  box-shadow: inset 0 0 0 1.5px var(--wsa-nicht-rand, #C9A77C);
+}
+.w3-f__chance-voll {
+  position: absolute;
+  inset: 0;
+  border-radius: 6px;
+  background: var(--bp-teal);
+  transform-origin: 0 50%;
+  transform: scaleX(0);
+  transition: transform 300ms var(--ws-ease);
+}
+.w3-f__chance-ja,
+.w3-f__chance-nein {
+  position: absolute;
+  top: 0;
+  font-size: 11.5px;
+  line-height: 24px;
+  font-weight: 700;
+  opacity: 0;
+}
+.w3-f__chance-ja { left: 7px; color: #fff; }
+.w3-f__chance-nein { right: 7px; color: var(--wsa-nicht-text, #6B4F30); }
+.w3-f__waage--da .w3-f__chance-nein { opacity: 1; }
+.w3-f__waage--viel .w3-f__chance-ja { opacity: 1; }
+.w3-f__waage--fast .w3-f__chance-nein { opacity: 0; }
+.w3-f__nadel {
+  position: absolute;
+  top: -5px;
+  bottom: -5px;
+  width: 3px;
+  margin-left: -1.5px;
+  border-radius: 2px;
+  background: var(--bp-ink);
+  opacity: 0;
+  transform: translateY(-14px);
+}
+.w3-f__waage--nadel .w3-f__nadel {
+  opacity: 1;
+  transform: none;
+  transition: transform 420ms var(--wsa-feder, cubic-bezier(0.34, 1.56, 0.64, 1)), opacity 120ms linear;
+}
+.w3-f__nadel-wort {
+  position: absolute;
+  top: 100%;
+  left: -2px;
+  font-size: 11.5px;
+  line-height: 15px;
+  font-weight: 700;
+  white-space: nowrap;
+  font-variant-numeric: tabular-nums;
+}
+.w3-f__nadel-wort::before { content: "Zufallszahl "; font-weight: 400; color: var(--ws-muted); }
+.w3-f__nadel--rechts .w3-f__nadel-wort { left: auto; right: -2px; }
+
+.w3-f__urteil { margin: 0; height: 26px; }
+.w3-f__marke {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  height: 26px;
+  padding: 0 10px 0 8px;
+  border-radius: 13px;
+  font-size: 13px;
+  font-weight: 700;
+  animation: w3f-marke 360ms var(--wsa-feder, cubic-bezier(0.34, 1.56, 0.64, 1)) 1;
+}
+@keyframes w3f-marke { from { transform: scale(0.8); opacity: 0; } to { transform: none; opacity: 1; } }
+.w3-f__marke svg { fill: none; stroke: currentColor; stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round; }
+.w3-f__marke--geht { background: var(--wsa-passt-grund, #EAF5F4); color: var(--wsa-passt-text, #2F6366); box-shadow: inset 0 0 0 1.5px var(--wsa-passt-rand, #4FA8A0); }
+.w3-f__marke--bleibt { background: var(--wsa-nicht-grund, #F8EEE2); color: var(--wsa-nicht-text, #6B4F30); box-shadow: inset 0 0 0 1.5px var(--wsa-nicht-rand, #C9A77C); }
+
+.w3-f__grund {
+  flex: 1 1 68px;
+  min-height: 51px;
+  margin: 0;
+  overflow: hidden;
+  font-size: 13px;
+  line-height: 17px;
+}
+.w3-f__knoepfe { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; }
+.w3-f .w3-f__richtung,
+.w3-f .w3-f__lauf {
+  min-width: 0;
+  padding-left: 6px;
+  padding-right: 6px;
+  font-size: 13px;
+  white-space: nowrap;
+}
+.w3-f .w3-f__lauf { width: 100%; }
+.w3-f--bereit .w3-f__lauf { animation: w3f-bereit 1600ms ease-in-out 3; }
+@keyframes w3f-bereit { 0%, 100% { transform: none; } 50% { transform: scale(1.035); } }
+.w3-f__mini-b { fill: var(--bp-teal); opacity: 0.8; }
+.w3-f__mini-k { fill: none; stroke: var(--bp-navy); stroke-width: 2; }
+.w3-f__mini-a { stroke: var(--bp-ink); stroke-width: 1; }
+
+@media (max-width: 760px) {
+  .w3-f { flex-direction: column; height: auto; gap: 12px; }
+  .w3-f__bild { flex: none; height: 270px; }
+  .w3-f__seite { flex: none; }
+  .w3-f__grund { flex: none; height: 86px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .w3-f__wolke, .w3-f--neu .w3-f__pfeil, .w3-f--bereit .w3-f__lauf, .w3-f__marke, .w3-f__ich--neu .w3-f__ich-hof { animation: none; }
+  .w3-f__nebel, .w3-f__chance-voll, .w3-d__balken-voll, .w3-d__gross-zahl,
+  .w3-f[data-phase="fertig"] .w3-f__kurve, .w3-f__waage--nadel .w3-f__nadel { transition: none; }
+}
+
+/* Die Waage gehört zu den eigenen Schritten: beim Lauf allein und danach ausgeblendet */
+.w3-f[data-phase="lauf"] .w3-f__waage,
+.w3-f[data-phase="fertig"] .w3-f__waage,
+.w3-f[data-phase="lauf"] .w3-f__urteil,
+.w3-f[data-phase="fertig"] .w3-f__urteil { display: none; }
+
+/* Handy: die Höhe ist frei, deshalb bleibt der Platz der Waage auch beim Lauf erhalten (nichts rückt nach oben) */
+@media (max-width: 760px) {
+  .w3-f[data-phase="lauf"] .w3-f__waage,
+  .w3-f[data-phase="fertig"] .w3-f__waage { display: block; visibility: hidden; }
+  .w3-f[data-phase="lauf"] .w3-f__urteil,
+  .w3-f[data-phase="fertig"] .w3-f__urteil { display: block; visibility: hidden; }
+  .w3-f__exakt { display: block; visibility: hidden; }
+  .w3-f[data-phase="fertig"] .w3-f__exakt { visibility: visible; }
+}
+
+/* Kennzahlen der Station F: Name über dem Wert, drei feste Spalten */
+.w3-f .w3-f__kopf .wsp-kennzahl {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: flex-start;
+  gap: 0;
+  margin: 0;
+  padding: 0;
+  background: none;
+  border: 0;
+  box-shadow: none;
+}
+.w3-f .w3-f__kopf .wsp-kennzahl__name { font-size: 12px; line-height: 16px; color: var(--ws-muted); }
+.w3-f .w3-f__kopf .wsp-kennzahl__wert { font-size: 18px; line-height: 24px; font-weight: 800; min-width: 0; text-align: left; }
+/* Fokus im Bild: Ring nach innen, damit er nicht am Rand der Bühne abgeschnitten wird */
+.w3-f .w3-f__bild:focus { outline: none; }
+.w3-f .w3-f__bild:focus-visible { outline: none; box-shadow: inset 0 0 0 3px var(--bp-navy); }
+
+/* Station F: Beschriftungen "hier" und "dort" bleiben über Balken und Kurve lesbar */
+.w3-f__svg .w3-f__ich-wort,
+.w3-f__svg .w3-f__vor-wort,
+.w3-f__svg .w3-f__kurvenwort,
+.w3-f__svg .w3-f__histowort { paint-order: stroke; stroke: #fff; stroke-width: 4px; stroke-linejoin: round; }
