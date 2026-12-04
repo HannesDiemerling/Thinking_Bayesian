@@ -6,7 +6,7 @@ body-classes: bp-ohne-tips
 
 Hier findest du alle Formeln, Zeichen und Fachbegriffe dieses Workshops zum Nachschlagen. Die Seite erreichst du von jedem Kapitel aus über den letzten Eintrag der Kapitelliste, „Begriffe und Formeln“.
 
-**Alle Begriffe der drei Workshops** stehen im [Glossar von [Beyond p-values]{.text-nowrap} ↗](https://hannesdiemerling.github.io/Frequent-Reformation/glossar/){target="_blank" rel="noopener"} (öffnet in neuem Tab). Dieselben Erklärungen erscheinen in den Kapiteln, wenn du auf einen unterstrichenen Begriff zeigst oder tippst. Jeder Kasten unten verweist auf seinen Eintrag dort.
+**Alle Begriffe der drei Workshops** stehen im [Glossar von [Beyond p-values]{.text-nowrap} ↗](https://hannesdiemerling.github.io/Frequent-Reformation/glossar/){target="_blank" rel="noopener"} (öffnet in neuem Tab). Die Erklärungen aus dem Glossar erscheinen auch in den Kapiteln, wenn du auf einen unterstrichenen Begriff zeigst oder tippst. Jeder Kasten unten verweist auf seinen Eintrag dort.
 
 ## Die Formel auf einen Blick
 

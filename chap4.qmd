@@ -240,6 +240,11 @@ def log_lik(theta):
 
 LOG_LIK_MAX = log_lik(DATEN.mean())            # am Mittelwert der Daten ist sie am größten
 
+def de_rel(x):
+    """Relative Likelihood mit drei Nachkommastellen. Unter 0,0005 stünde dort 0,000,
+    das klänge nach „unmöglich“: dann „unter 0,001“."""
+    return "unter 0,001" if x < 0.0005 else de(x, 3)
+
 app_ui = ui.page_fluid(
     ui.tags.style(APP_CSS),
     ui.tags.script(APP_JS),
@@ -303,7 +308,7 @@ def server(input, output, session):
                    label="Bester Wert (1,0)")
         # Die Höhe des Balkens steht als Zahl in der Legende, an fester Stelle.
         # So ist auch ein fast unsichtbarer Balken ablesbar (0,011 bei θ = 3).
-        ax.plot([], [], " ", label=f"Höhe des Balkens: {de(rel, 3)}")
+        ax.plot([], [], " ", label=f"Höhe des Balkens: {de_rel(rel)}")
 
         ax.set_xlim(-1, 1)
         ax.set_ylim(0, 1.08)
@@ -333,7 +338,7 @@ def server(input, output, session):
             ui.tags.p("Deine Annahme: θ = ",
                       ui.tags.span(de(theta), class_="ws-zahl"), " Minuten"),
             ui.tags.p(ui.tags.strong("Relative Likelihood: ",
-                                     ui.tags.span(de(rel, 3), class_="ws-zahl"))),
+                                     ui.tags.span(de_rel(rel), class_="ws-zahl"))),
             ui.tags.p("Daten D: 3, 7, 5, 9, 6 Minuten"),
             ui.tags.p("1,000 = der Wert, der am besten passt", class_="ws-klein"),
             class_="ws-info",
@@ -345,7 +350,7 @@ app = App(app_ui, server)
 ::: {.callout-note collapse="true" title="Auflösung"}
 | Annahme $\theta$ | Relative Likelihood |
 |---|---|
-| 2 | 0,000 |
+| 2 | unter 0,001 |
 | 3 | 0,011 |
 | 4 | 0,135 |
 | 5 | 0,607 |
@@ -353,7 +358,7 @@ app = App(app_ui, server)
 | 7 | 0,607 |
 | 8 | 0,135 |
 
-**Schlechte Annahme:** Bei $\theta = 4$ zeigt die App 0,135, weit unter dem besten Wert 1,000. Im ersten Bild liegt die Glockenkurve links von den meisten Punkten. Beim Messwert 9 ist sie fast am Boden, beim Messwert 7 schon niedrig. Ein Produkt mit so kleinen Faktoren wird klein. Rückt die Annahme weiter weg, schrumpft es schnell: Bei $\theta = 2$ zeigt die App nur noch 0,000.
+**Schlechte Annahme:** Bei $\theta = 4$ zeigt die App 0,135, weit unter dem besten Wert 1,000. Im ersten Bild liegt die Glockenkurve links von den meisten Punkten. Beim Messwert 9 ist sie fast am Boden, beim Messwert 7 schon niedrig. Ein Produkt mit so kleinen Faktoren wird klein. Rückt die Annahme weiter weg, schrumpft es schnell: Bei $\theta = 2$ zeigt die App nur noch „unter 0,001“. Genau sind es etwa 0,0003: sehr wenig, aber nicht null.
 
 **Suchen:** Am höchsten ist der Balken bei $\theta = 6$. Das ist genau der **Mittelwert** der fünf Messwerte: (3 + 7 + 5 + 9 + 6) / 5 = 6.
 

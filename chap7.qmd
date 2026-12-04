@@ -435,7 +435,7 @@ Du bist am Ende des Workshops. Der ganze Weg in sieben Sätzen:
 2. Das **Bayes-Theorem** sagt, wie aus Vorwissen und Daten neues Wissen wird.
 3. Der **Prior** ist dein Vorwissen als Kurve: bei SmartRail Mitte&nbsp;8&nbsp;Minuten, SD&nbsp;2.
 4. Die **Likelihood** sagt, wie gut die Daten zu jedem möglichen Wert passen: bei fünf Testfahrten am besten zu 6&nbsp;Minuten.
-5. Der **Posterior** verbindet beides zu Mitte&nbsp;6,4&nbsp;Minuten und liefert ein Intervall, in dem der Wert mit 95&nbsp;% Wahrscheinlichkeit liegt.
+5. Der **Posterior** verbindet beides zu Mitte&nbsp;6,4&nbsp;Minuten und liefert ein Intervall, in dem der Wert mit 95&nbsp;% Wahrscheinlichkeit liegt, wenn Modell und Prior stimmen.
 6. Eine **Vorhersage** für die einzelne Fahrt ist breiter als die Schätzung des Durchschnitts.
 7. Gibt es keine Formel, zieht **MCMC** Stichproben aus dem Posterior.
 
@@ -449,7 +449,7 @@ Ein möglicher Text: „Der Prior ist, was ich vor den Daten glaube: Der Herstel
 
 ## Wie es weitergeht
 
-Alle Begriffe und Zeichen des Workshops stehen unter [Begriffe und Formeln](begriffe.qmd). Wie eine vollständige bayesianische Auswertung in der Forschung aussieht, zeigt die Seite [Bayesianische Datenanalyse](https://hannesdiemerling.github.io/Frequent-Reformation/methoden/bayesian/) im Hub „[Beyond p-values]{.text-nowrap}“. Dort findest du auch die beiden anderen Workshops und weitere Methoden und Ressourcen. Vorher kannst du im [Abschluss](abschluss.qmd) den ganzen Workshop noch einmal durchspielen, mit neuen Beispielen und in etwa 12 bis 15&nbsp;Minuten.
+Alle Begriffe und Zeichen des Workshops stehen unter [Begriffe und Formeln](begriffe.qmd). Wie eine vollständige bayesianische Auswertung in der Forschung aussieht, zeigt die Seite [Bayesianische Datenanalyse](https://hannesdiemerling.github.io/Frequent-Reformation/methoden/bayesian/) im Hub „[Beyond p-values]{.text-nowrap}“. Dort findest du auch die beiden anderen Workshops und weitere Methoden und Ressourcen. Vorher kannst du im [Abschluss](abschluss.qmd) den ganzen Workshop noch einmal durchspielen, mit bekannten und neuen Beispielen und in etwa 12 bis 15&nbsp;Minuten.
 
 <nav class="workshop-nav" aria-label="Kapitelnavigation">
   <a class="wnav-prev" href="chap6.html"><span class="wnav-dir">Zurück</span><span class="wnav-sub">6&nbsp;·&nbsp;Vorhersagen</span></a>

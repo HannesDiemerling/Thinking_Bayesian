@@ -47,8 +47,8 @@ In einem Satz: **Posterior = Likelihood mal Prior, geteilt durch die Evidenz.** 
 SmartRail hat ein Diagnosemodul. Es soll Weichenstörungen auf der Strecke erkennen und die Leitstelle warnen. Du sitzt in der Leitstelle, und der Alarm geht los. Drei Zahlen kennst du aus den Unterlagen:
 
 - **Störungen sind selten.** An 3&nbsp;% aller Betriebstage gibt es wirklich eine Weichenstörung. Das ist der Prior.
-- **Das Modul ist aufmerksam.** Liegt eine Störung vor, schlägt es in 95&nbsp;% der Fälle an. Das ist die Likelihood, hier auch Erkennungsrate genannt.
-- **Das Modul irrt sich manchmal.** An störungsfreien Tagen gibt es in 8&nbsp;% der Fälle trotzdem Alarm. Das ist die Fehlalarmrate.
+- **Das Modul ist aufmerksam.** Liegt eine Störung vor, schlägt es in 95&nbsp;% der Fälle an. Das ist die Likelihood bei einer Störung, hier auch Erkennungsrate genannt.
+- **Das Modul irrt sich manchmal.** An störungsfreien Tagen gibt es in 8&nbsp;% der Fälle trotzdem Alarm. Das ist die Fehlalarmrate. Auch sie ist eine Likelihood: die Wahrscheinlichkeit des Alarms, wenn keine Störung vorliegt.
 
 Die Evidenz steht nicht in den Unterlagen. Sie ergibt sich aus den drei Zahlen: Ein Alarm kommt entweder von einer echten Störung oder von einem Fehlalarm. Wie man das rechnet, zeigt die Auflösung.
 

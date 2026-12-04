@@ -78,8 +78,20 @@ Noch {rest} bis zehn. Achte darauf, wie der Anteil „Vorwissen“ in der Tafel 
 Zehn Fahrten. Vergleich den Anteil „Vorwissen“ mit dem Anfang. Hol weitere, oder klick auf die Achse und setz selbst eine.
 ::::
 
+:::: {.wsp-text data-name="mehr"}
+Jetzt {n}&nbsp;Fahrten. Vergleich den Anteil „Vorwissen“ mit dem Anfang. Bis 15 kannst du weitere holen oder selbst setzen.
+::::
+
+:::: {.wsp-text data-name="voll"}
+Jetzt 15&nbsp;Fahrten, mehr passen nicht ins Bild. Vergleich den Anteil „Vorwissen“ mit dem Anfang. Mit „Von vorn“ beginnst du neu.
+::::
+
 :::: {.wsp-text data-name="start"}
 Noch keine Fahrt: Der Posterior ist dein Prior aus der ersten Station.
+::::
+
+:::: {.wsp-text data-name="start-workshop"}
+Noch keine Fahrt: Der Posterior ist der Prior des Workshops (Mitte&nbsp;8, SD&nbsp;2).
 ::::
 
 :::: {.wsp-text data-name="intervall"}
@@ -166,8 +178,12 @@ Die Vorhersage für eine einzelne Fahrt ist breiter als der Posterior für den D
 Die dunkle Kurve ist dein Posterior nach fünf Fahrten: dein Wissen über den Durchschnitt. Gewettet wird auf eine einzelne Fahrt.
 ::::
 
+:::: {.wsp-text data-name="vorher-workshop"}
+Die dunkle Kurve ist der Posterior nach fünf Fahrten, ausgehend vom Prior des Workshops (Mitte&nbsp;8, SD&nbsp;2): das Wissen über den Durchschnitt. Gewettet wird auf eine einzelne Fahrt.
+::::
+
 :::: {.wsp-text data-name="nachher"}
-Jeder Punkt ist ein möglicher Morgen aus deiner Vorhersage. Ihre Breite entsteht aus beiden Breiten, gerechnet wird mit den Quadraten. Die 95-%-Bereiche gelten, wenn Modell und Prior stimmen.
+Jeder Punkt ist ein möglicher Morgen aus deiner Vorhersage. Ihre Breite entsteht aus beiden Breiten, gerechnet wird mit den Quadraten der ungerundeten Werte. Die 95-%-Bereiche gelten, wenn Modell und Prior stimmen.
 ::::
 
 :::: {.wsp-text data-name="ziehen"}

@@ -9,7 +9,7 @@ pagetitle: "Start"
 
 Lerne Schritt für Schritt, wie du eine Überzeugung mit neuen Daten aktualisierst.
 
-[7 Kapitel]{.ws-pill} [ca. 70&nbsp;min]{.ws-pill} [im eigenen Tempo]{.ws-pill}
+[7 Kapitel]{.ws-pill} [ca. 70&nbsp;min]{.ws-pill} [Im eigenen Tempo]{.ws-pill}
 
 [Kapitel&nbsp;1 starten](chap1.qmd){.ws-btn}
 :::
@@ -62,7 +62,7 @@ Probiere die Apps aktiv aus: Bewege die Regler und beobachte, wie sich die Kurve
 
 ## Die Kapitel
 
-Der ganze Workshop dauert etwa 70&nbsp;Minuten. Plane pro Kapitel etwa 10&nbsp;Minuten ein. Arbeite die Kapitel am besten der Reihe nach durch.
+Die sieben Kapitel dauern zusammen etwa 70&nbsp;Minuten. Plane pro Kapitel etwa 10&nbsp;Minuten ein. Arbeite die Kapitel am besten der Reihe nach durch.
 
 ::: {.ws-chapters}
 1. [Wahrscheinlichkeitsbegriffe](chap1.qmd) [10&nbsp;min]{.ws-pill}
@@ -74,7 +74,7 @@ Der ganze Workshop dauert etwa 70&nbsp;Minuten. Plane pro Kapitel etwa 10&nbsp;M
 7. [Numerische Berechnung (MCMC)](chap7.qmd) [10&nbsp;min]{.ws-pill}
 :::
 
-Zum Schluss wartet [„Abschluss: Alles zusammen“](abschluss.qmd). Dort arbeitest du als Teil des Projektteams einen Fall durch: ein Parcours aus kleinen Experimenten zum Ausprobieren, etwa 12 bis 15&nbsp;Minuten, mit neuen Beispielen und ohne Punkte.
+Zum Schluss wartet [„Abschluss: Alles zusammen“](abschluss.qmd). Dort arbeitest du als Teil des Projektteams einen Fall durch: ein Parcours aus kleinen Experimenten zum Ausprobieren, etwa 12 bis 15&nbsp;Minuten, mit bekannten und neuen Beispielen und ohne Punkte.
 
 Spickzettel zu diesem Workshop: [ansehen ↗](https://hannesdiemerling.github.io/Frequent-Reformation/cheatsheets/workshop-03-denke-bayesianisch.html){target="_blank" rel="noopener"} · [PDF ↗](https://hannesdiemerling.github.io/Frequent-Reformation/cheatsheets/workshop-03-denke-bayesianisch.pdf){target="_blank" rel="noopener"}
 

@@ -32,6 +32,8 @@
     var p = ctx.merken && ctx.merken.w3prior;
     return p ? { m: p.m, sd: p.sd } : { m: HERSTELLER.m, sd: HERSTELLER.sd };
   }
+  // Gibt es einen Prior aus der ersten Station? Ohne ihn (Direktsprung) gilt der des Workshops.
+  function eigenerPrior(ctx) { return !!(ctx.merken && ctx.merken.w3prior); }
   function z1(x) { return h.zahl(x, 1); }
   function runde(x, s) { return Math.round(x / s) * s; }
   function fuell(html, werte) {
@@ -220,7 +222,7 @@
     function zahlen() {
       kMitte.setze(z1(Z.m) + "&nbsp;min");
       kSd.setze(z1(Z.sd) + "&nbsp;min");
-      lesart.innerHTML = fuell(ctx.text("lesart"), { von: h.zahl(Z.m - 2 * Z.sd, 0), bis: h.zahl(Z.m + 2 * Z.sd, 0) });
+      lesart.innerHTML = fuell(ctx.text("lesart"), { von: z1(Z.m - 2 * Z.sd), bis: z1(Z.m + 2 * Z.sd) });
     }
     function setze(m, sd, sofort) {
       Z.m = h.begrenzen(runde(m, 0.1), M_MIN, M_MAX);
@@ -313,15 +315,15 @@
       zeig: function () {
         // Erst wandert der Gipfel (Mitte), dann die Flanke: weit heißt unsicher, eng heißt
         // festgelegt. Hat man selbst schon eingestellt, endet die Vorführung wieder bei der eigenen
-        // Kurve; sonst bei einem Beispiel-Prior (Mitte 6,5, SD 1,5), der in die nächsten Stationen geht.
+        // Kurve; sonst beim Prior des Workshops (Mitte 8, SD 2), der in die nächsten Stationen geht.
         var id = ++lauf, eigen = bewegt.m || bewegt.sd, m = Z.m, sd = Z.sd;
         var schritte, mZeig;
         if (eigen) {
           mZeig = m <= 6.5 ? m + 2 : m - 2;
           schritte = [[mZeig, sd], [mZeig, SD_MAX], [mZeig, SD_MIN], [m, sd]];
         } else {
-          mZeig = Math.abs(m - 6.5) >= 1 ? 6.5 : 8.5;
-          schritte = [[mZeig, sd], [mZeig, SD_MAX], [6.5, 1.5]];
+          mZeig = Math.abs(m - HERSTELLER.m) >= 1 ? HERSTELLER.m : 5.5;
+          schritte = [[mZeig, sd], [mZeig, SD_MAX], [HERSTELLER.m, HERSTELLER.sd]];
         }
         anfassen();
         (function schritt(k) {
@@ -352,12 +354,13 @@
     var D = [], fest = 0;            // gezeigte Fahrten; fest = wie viele davon aus der festen Folge kamen
     function dm() { var q = 0, i; for (i = 0; i < D.length; i++) { q += D[i]; } return D.length ? q / D.length : 0; }
     var G = geruest(ctx, "w3-b");
-    legende(G.bild, [
+    var legB = [
       { klasse: "w3-k w3-k-prior", name: "Dein Prior" },
       { klasse: "w3-k w3-k-lik", name: "Likelihood" },
       { klasse: "w3-k w3-k-post", name: "Posterior" },
       { klasse: "w3-punkt", name: "Fahrt", punkt: true }
-    ]);
+    ];
+    legende(G.bild, legB);
     G.bild.appendChild(G.fl);
 
     var kN = kennzahl(G.tafel, "Fahrten");
@@ -415,7 +418,9 @@
       kPost.setze(z1(po.m) + "&nbsp;min, SD&nbsp;" + h.zahl(po.sd, 2));
       gewZp.textContent = h.zahl(po.gewicht * 100, 0) + " %";
       gewZd.textContent = h.zahl(100 - po.gewicht * 100, 0) + " %";
-      satz.innerHTML = n ? fuell(ctx.text("intervall"), { von: z1(po.m - 1.96 * po.sd), bis: z1(po.m + 1.96 * po.sd) }) : ctx.text("start");
+      var eigen = eigenerPrior(ctx);
+      satz.innerHTML = n ? fuell(ctx.text("intervall"), { von: z1(po.m - 1.96 * po.sd), bis: z1(po.m + 1.96 * po.sd) }) : ctx.text(eigen ? "start" : "start-workshop");
+      if (legB[0].el && legB[0].el.lastChild) { legB[0].el.lastChild.textContent = eigen ? "Dein Prior" : "Prior des Workshops"; }
       kWeiter.disabled = n >= MAXN;
       kNeu.disabled = n === 0;
       if (W) { W.zu(z, sofort); }
@@ -426,6 +431,7 @@
       n++;
       if (n >= 5 && n < ZIEL) { ctx.auftrag(fuell(ctx.text(n === 5 ? "selbst" : "rest"), { rest: REST[ZIEL - n] })); }
       else if (n === ZIEL) { ctx.auftrag(ctx.text("zehn")); }
+      else if (n > ZIEL) { ctx.auftrag(fuell(ctx.text(n >= MAXN ? "voll" : "mehr"), { n: n })); }
       punkteNeu();
       stand(false);
       if (E.tNeu && E.punkte[n - 1]) {
@@ -483,16 +489,18 @@
     return {
       zeig: function () {
         var id = ++lauf;
+        // Die Vorführung holt Fahrten bis zur zehnten (wie der Auftrag), war man schon
+        // darüber, genau eine weitere. Bis 15 geht es nur von Hand.
         (function schritt() {
           if (id !== lauf || !ctx.aktiv()) { return; }
           if (!naechste()) { ctx.erreicht(); return; }
-          if (n >= MAXN) { ctx.erreicht(); return; }
+          if (n >= ZIEL) { ctx.erreicht(); return; }
           h.spaeter(520, schritt);
         })();
       },
       zeigen: function () {
         var p = prior(ctx);
-        if (p.m !== P.m || p.sd !== P.sd) { P = p; stand(true); male(); }
+        if (p.m !== P.m || p.sd !== P.sd) { P = p; stand(true); male(); } else { stand(true); }
       },
       verlassen: function () { lauf++; },
       bild: function () {
@@ -681,7 +689,7 @@
     zeile.appendChild(kLos);
     // Zwei Unsicherheiten ergeben die Vorhersage: drei Balken, Länge = SD
     var zwei = h.el("div", "w3-zwei");
-    zwei.innerHTML = '<div class="w3-zwei__kopf"><span>Breite (SD)</span><span>95‑%‑Bereich, min</span></div>' +
+    zwei.innerHTML = '<div class="w3-zwei__kopf"><span>Breite (SD, gerundet)</span><span>95‑%‑Bereich, min</span></div>' +
       '<div class="w3-zwei__z w3-zwei__z--post"><span>Durchschnitt θ: <em></em></span><b></b><i><u></u></i></div>' +
       '<div class="w3-zwei__z w3-zwei__z--fahrt"><span>Schwankung je Fahrt: <em></em></span><b></b><i><u></u></i></div>' +
       '<div class="w3-zwei__z w3-zwei__z--pred"><span>Fahrt morgen: <em></em></span><b></b><i><u></u></i></div>';
@@ -747,7 +755,9 @@
       balken(zz[1], "", sf);
       balken(zz[2], z1(po.m - 1.96 * sp) + " bis " + z1(po.m + 1.96 * sp), sp);
       zwei.classList.toggle("w3-zwei--offen", gefallen);
-      satz.innerHTML = gefallen ? ctx.text("nachher") : ctx.text("vorher");
+      // Gedämpfte Zeilen (noch ohne Werte) sind auch für Vorleseprogramme noch nicht da
+      [zz[1], zz[2]].forEach(function (z) { if (gefallen) { z.removeAttribute("aria-hidden"); } else { z.setAttribute("aria-hidden", "true"); } });
+      satz.innerHTML = gefallen ? ctx.text("nachher") : ctx.text(eigenerPrior(ctx) ? "vorher" : "vorher-workshop");
       (kLos.querySelector(".wsp-knopf__text") || kLos).textContent = gefallen ? "Noch einmal fallen lassen" : "30 Morgen fallen lassen";
       kLos.disabled = faellt;
       if (leg[1].el) { leg[1].el.style.opacity = gefallen ? "1" : "0.35"; }
@@ -857,7 +867,7 @@
       },
       zeigen: function () {
         var p = prior(ctx);
-        if (p.m !== P.m || p.sd !== P.sd) { P = p; rechne(); texte(); male(); }
+        if (p.m !== P.m || p.sd !== P.sd) { P = p; rechne(); texte(); male(); } else { texte(); }
       },
       verlassen: function () { lauf++; },
       bild: function () {
