@@ -94,13 +94,12 @@ from scipy.stats import norm
 # ---------------------------------------------------------------
 # Gemeinsamer Kopf aller Workshop-Apps (siehe App-Vorlage.md)
 # ---------------------------------------------------------------
-# Farben des Hubs mit festen Rollen
-NAVY  = "#2A3F66"   # das Neue, die Hauptreihe (SmartRail)
-GRAU  = "#8A94A6"   # das Alte, die Vergleichsreihe
-CORAL = "#E27C5C"   # Hervorhebung: aktueller Wert, Schwelle
-TEAL  = "#4FA8A0"   # zweite Hervorhebung, Hilfslinien
-SAND  = "#E8C9A4"   # Flächen, Bereiche
-INK   = "#1B2436"   # Text, Achsen
+# Farben des Hubs mit festen Rollen, je Schema ein Satz (siehe farben())
+HELL = dict(NAVY="#2A3F66", GRAU="#8A94A6", CORAL="#E27C5C", TEAL="#4FA8A0",
+            SAND="#E8C9A4", INK="#1B2436", GRUND="#FFFFFF")
+DUNKEL = dict(NAVY="#9DB4E8", GRAU="#A3ACBC", CORAL="#EE8C6C", TEAL="#5FBDB4",
+              SAND="#C9AE8A", INK="#D5D8DF", GRUND="#222B42")
+globals().update(HELL)
 
 PLOT_H = "270px"    # feste Höhe jedes Plots, in jeder Fensterbreite
 
@@ -112,6 +111,18 @@ plt.rcParams.update({
     "axes.edgecolor": INK, "axes.labelcolor": INK, "text.color": INK,
     "xtick.color": INK, "ytick.color": INK,
 })
+
+def farben(input):
+    """Erste Zeile jeder Funktion mit @render.plot: liest das Schema der Seite
+    und stellt Farbnamen und matplotlib darauf ein. Wechselt das Schema,
+    zeichnet Shiny den Plot neu. Achsen und Layout bleiben."""
+    f = DUNKEL if input.ws_dunkel() else HELL
+    globals().update(f)
+    plt.rcParams.update({
+        "figure.facecolor": f["GRUND"], "axes.facecolor": f["GRUND"], "savefig.facecolor": f["GRUND"],
+        "axes.edgecolor": f["INK"], "axes.labelcolor": f["INK"], "text.color": f["INK"],
+        "xtick.color": f["INK"], "ytick.color": f["INK"],
+    })
 
 def de(x, n=1):
     """Zahl mit Dezimalkomma: de(2.5) ergibt 2,5"""
@@ -174,6 +185,49 @@ h5 { font-size: 1rem; font-weight: 700; margin-bottom: .75rem; }
 .ws-info .ws-klein { font-size: .82rem; color: #5b6577; margin-top: 8px; }
 .shiny-html-output.recalculating, .shiny-plot-output.recalculating { opacity: 1; }
 :focus-visible { outline: 3px solid #E27C5C; outline-offset: 2px; }
+/* Dunkles Schema der Seite (APP_JS setzt data-ws-schema am <html> der App). Nur Farben, keine Maße. */
+@media screen {
+  html[data-ws-schema="dunkel"], html[data-ws-schema="dunkel"] body { background: #222B42; }
+  html[data-ws-schema="dunkel"] body { color: #C5C8D0; }
+  html[data-ws-schema="dunkel"] .card, html[data-ws-schema="dunkel"] .card-body { background: #222B42; color: #C5C8D0; }
+  html[data-ws-schema="dunkel"] h5, html[data-ws-schema="dunkel"] .control-label { color: #E6E8EE; }
+  html[data-ws-schema="dunkel"] .irs--shiny .irs-bar,
+  html[data-ws-schema="dunkel"] .irs--shiny .irs-handle { background: #9DB4E8; border-color: #9DB4E8; }
+  html[data-ws-schema="dunkel"] .irs--shiny .irs-single { background: #9DB4E8; color: #1B2436; }
+  html[data-ws-schema="dunkel"] .irs--shiny .irs-min,
+  html[data-ws-schema="dunkel"] .irs--shiny .irs-max { background: #1A2238; color: #C5C8D0; }
+  html[data-ws-schema="dunkel"] .irs--shiny .irs-line { background: #3A4560; border-color: #3A4560; }
+  html[data-ws-schema="dunkel"] .irs--shiny .irs-grid-text { color: #9AA1B0; }
+  html[data-ws-schema="dunkel"] .ws-info { background: #1A2238; }
+  html[data-ws-schema="dunkel"] .ws-info .ws-klein { color: #9AA1B0; }
+}
+@media screen { html.ws-wechsel .shiny-plot-output img { visibility: hidden; } }
+"""
+APP_JS = """
+(function () {
+  var seite = null, letzter = null;
+  try { seite = window.parent.document.documentElement; } catch (e) {}
+  function dunkel() { return !!(seite && seite.getAttribute("data-ws-schema") === "dunkel"); }
+  function setzen() {
+    var d = dunkel(), h = document.documentElement;
+    h.setAttribute("data-ws-schema", d ? "dunkel" : "hell");
+    if (!(window.Shiny && Shiny.setInputValue)) { return false; }
+    if (d !== letzter) {
+      if (letzter !== null) { h.classList.add("ws-wechsel"); }
+      letzter = d;
+      Shiny.setInputValue("ws_dunkel", d);
+    }
+    return true;
+  }
+  setzen();
+  var warte = setInterval(function () { if (setzen()) { clearInterval(warte); } }, 50);
+  if (seite && window.MutationObserver) {
+    new MutationObserver(setzen).observe(seite, { attributes: true, attributeFilter: ["data-ws-schema"] });
+  }
+  function fertig() { document.documentElement.classList.remove("ws-wechsel"); }
+  if (window.jQuery) { jQuery(document).on("shiny:idle", fertig); }
+  document.addEventListener("shiny:idle", fertig);
+})();
 """
 # ---------------------------------------------------------------
 
@@ -204,9 +258,10 @@ DATEN = np.array([3.0, 7.0, 5.0, 9.0, 6.0])
 DATEN_MITTE = DATEN.mean()                               # 6,0 Minuten
 DATEN_SD = DATEN.std(ddof=1) / np.sqrt(len(DATEN))       # SD der Likelihood-Kurve: 1,0 Minute
 
-# Feste x-Achse für den ganzen Reglerbereich: Auch der breiteste Prior (SD 10) mit Mitte 0
-# oder 20 läuft bis zum Achsenende aus (dort unter 1 % der Achsenhöhe).
-X = np.linspace(-20, 40, 1201)
+# Feste x-Achse für den ganzen Reglerbereich, eng genug, dass sich Prior, Likelihood und
+# Posterior in der Ausgangsstellung nicht in einem schmalen Streifen drängen. Ein sehr
+# breiter Prior (SD um 10) darf dafür am Rand angeschnitten sein.
+X = np.linspace(-5, 25, 601)
 Y_MAX = 0.6     # höchste Kurve des Reglerbereichs: Posterior bei Prior-SD 1 (Dichte 0,56)
 
 def posterior(p_mitte, p_sd):
@@ -220,6 +275,7 @@ def posterior(p_mitte, p_sd):
 
 app_ui = ui.page_fluid(
     ui.tags.style(APP_CSS + HANDY_CSS),
+    ui.tags.script(APP_JS),
     ui.tags.script(KOMMA_JS),
     ui.card(
         ui.card_header("SmartRail: Aus Prior und Testfahrten wird der Posterior"),
@@ -243,6 +299,7 @@ def server(input, output, session):
 
     @render.plot
     def posterior_plot():
+        farben(input)
         p_mitte = input.prior_mean()
         p_sd = input.prior_sd()
         post_mitte, post_sd = posterior(p_mitte, p_sd)
@@ -250,8 +307,10 @@ def server(input, output, session):
 
         fig, ax = figur()
         x_int = np.linspace(lo, hi, 200)
+        # Im Dunkeln deckender, sonst hebt sich die Fläche kaum vom dunklen Grund ab
         ax.fill_between(x_int, 0, norm.pdf(x_int, post_mitte, post_sd), color=NAVY,
-                        alpha=0.25, label="95-%-Glaubwürdigkeitsintervall")
+                        alpha=0.55 if input.ws_dunkel() else 0.25,
+                        label="95-%-Glaubwürdigkeitsintervall")
         ax.plot(X, norm.pdf(X, p_mitte, p_sd), color=GRAU, linewidth=2.5,
                 linestyle="dotted", label="Prior P(θ)")
         # Die Likelihood liegt über dem Posterior (zorder), sonst verschwindet sie
@@ -262,9 +321,9 @@ def server(input, output, session):
         ax.plot(X, norm.pdf(X, post_mitte, post_sd), color=NAVY, linewidth=3.5,
                 label="Posterior P(θ | D)", zorder=3)
 
-        ax.set_xlim(-20, 40)
+        ax.set_xlim(-5, 25)
         ax.set_ylim(0, Y_MAX)
-        ax.set_xticks([-20, -10, 0, 10, 20, 30, 40])
+        ax.set_xticks([-5, 0, 5, 10, 15, 20, 25])
         ax.set_yticks([0, 0.2, 0.4, 0.6])
         ax.xaxis.set_major_formatter(FuncFormatter(lambda v, _: f"{v:.0f}".replace("-", "−")))
         ax.yaxis.set_major_formatter(FuncFormatter(lambda v, _: de(v, 1)))
