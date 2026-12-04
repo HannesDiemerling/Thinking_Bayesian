@@ -375,7 +375,7 @@ Der Posterior ist außerdem **schmaler als beide Zutaten** (SD&nbsp;0,9 statt 2 
 
 **Sicher und falsch:** Der Posterior liegt bei 13&nbsp;Minuten, obwohl keine einzige Fahrt mehr als 9&nbsp;Minuten gespart hat. Ein enger, falscher Prior verbiegt das Ergebnis. Deshalb gehört zu jeder bayesianischen Auswertung die Angabe, welcher Prior benutzt wurde und was sich mit einem anderen ändert.
 
-**Formulieren:** Zum Beispiel so: „Nach fünf Testfahrten spart SmartRail im Schnitt etwa 6,4&nbsp;Minuten. Mit 95&nbsp;% Wahrscheinlichkeit liegt die durchschnittliche Einsparung zwischen 4,6 und 8,2&nbsp;Minuten.“
+**Formulieren:** Zum Beispiel so: „Nach fünf Testfahrten spart SmartRail im Schnitt etwa 6,4&nbsp;Minuten. Wenn Modell und Prior stimmen, liegt die durchschnittliche Einsparung mit 95&nbsp;% Wahrscheinlichkeit zwischen 4,6 und 8,2&nbsp;Minuten.“
 :::
 
 ## Prüfe dich

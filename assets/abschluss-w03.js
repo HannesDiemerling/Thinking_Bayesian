@@ -4,7 +4,7 @@
    C  Zwei Köpfe        (Kapitel 5)      zwei Priors, gleiche Daten
    E  Wette auf morgen  (Kapitel 6)      Bereich wetten, 30 Morgen fallen
    Rahmen und Helfer: assets/abschluss.js (WSP, WSP.h). Texte: abschluss.qmd.
-   Zahlen (Feedback/fortschritt-thinking.md): Prior des Herstellers Mitte 8, SD 2; Fahrten 3, 7, 5, 9, 6;
+   Zahlen (Feedback/fortschritt-thinking.md): Prior des Workshops Mitte 8, SD 2; Fahrten 3, 7, 5, 9, 6;
    Streuung der Fahrten SD 2,24 (Varianz 5); Posterior 6,4 / 0,89; Vorhersage SD 2,4. */
 (function () {
   "use strict";
@@ -193,7 +193,7 @@
      A  Dein Vorwissen
      ===================================================================== */
   WSP.station("w03-a", function (ctx) {
-    // Start: eine eigene, noch unentschiedene Kurve neben der des Herstellers
+    // Start: eine eigene, noch unentschiedene Kurve neben dem Prior des Workshops
     var p0 = (ctx.merken && ctx.merken.w3prior) || { m: 5, sd: 3 };
     var Z = { m: p0.m, sd: p0.sd };      // eingestellt
     var J = { m: p0.m, sd: p0.sd };      // gezeigt (federt nach)
@@ -210,7 +210,8 @@
     var lesart = h.el("p", "w3-satz w3-satz--3", ""); G.tafel.appendChild(lesart);
     G.tafel.appendChild(h.el("p", "w3-klein", ctx.text("hersteller")));
     var zeile = h.el("div", "w3-knoepfe"); G.tafel.appendChild(zeile);
-    zeile.appendChild(h.knopf("Wie der Hersteller", { leise: true, klick: function () {
+    // Knopf „Prior des Workshops“: übernimmt Mitte 8, SD 2 (die Kurve, die die Legende so nennt)
+    zeile.appendChild(h.knopf("Prior des Workshops", { leise: true, klick: function () {
       lauf++; anfassen(); setze(HERSTELLER.m, HERSTELLER.sd); ansage();
     } }));
     G.tafel.appendChild(h.el("p", "w3-klein w3-klein--leise", ctx.text("mitnehmen")));
