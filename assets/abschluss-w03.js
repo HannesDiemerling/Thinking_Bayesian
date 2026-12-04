@@ -201,7 +201,7 @@
     var G = geruest(ctx, "w3-a w3-wink");
     legende(G.bild, [
       { klasse: "w3-k w3-k-mein", name: "Dein Prior" },
-      { klasse: "w3-k w3-k-herst", name: "Prior des Herstellers (8, SD&nbsp;2)" }
+      { klasse: "w3-k w3-k-herst", name: "Prior des Workshops (8, SD&nbsp;2)" }
     ]);
     G.bild.appendChild(G.fl);
 
