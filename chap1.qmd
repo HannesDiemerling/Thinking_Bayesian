@@ -435,7 +435,7 @@ Ehrlicherweise: Auch frequentistisch lässt sich Unsicherheit angeben, mit einem
 - [ ] Team B kennt die wahre Quote jetzt genau. Sie liegt sicher bei 80&nbsp;%.
   - Fast. Team B weiß viel mehr als Team A, aber nicht alles. Auch nach 500&nbsp;Fahrten bleibt die Kurve ein Stück breit, und mehrere Quoten um 80&nbsp;% sind noch plausibel.
 - [ ] Die Spitze der Kurve liegt bei Team B näher an der wahren Quote.
-  - Das klingt plausibel. Ohne Vorwissen liegt die Spitze aber genau auf der beobachteten Quote, bei beiden Teams also bei 80&nbsp;%. Verschieden ist die Breite.
+  - Das klingt plausibel. Mit dem flachen Prior der App liegt die Spitze aber genau auf der beobachteten Quote, bei beiden Teams also bei 80&nbsp;%. Verschieden ist die Breite.
 :::
 
 ::: {.ws-frage}

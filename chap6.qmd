@@ -228,11 +228,11 @@ $(document).on("shiny:sessioninitialized", function () {
 });
 """
 
-# Feste x-Achse, so eng, dass die Startstellung gut ablesbar ist: Die breiteste Vorhersage
-# (SD 6,7) mit Mitte 12 läuft an beiden Enden aus (dort unter 1 % der Achsenhöhe). Bei
-# kleiner Mitte und großer Schwankung wird die Vorhersage links bei −5 angeschnitten
-# (höchstens rund 6 % der Achsenhöhe); ihr 95-%-Bereich steht dann im Infofeld.
-X = np.linspace(-5, 30, 701)
+# Feste x-Achse von −10 bis 30, Teilstriche alle 5 Minuten: Die Startstellung bleibt gut
+# ablesbar, und die Kurven laufen in fast allen Stellungen aus. Nur bei kleinster Mitte und
+# größter Schwankung endet die Vorhersage links bei −10 knapp über der Achse (höchstens
+# rund 2 % der Achsenhöhe); ihr 95-%-Bereich steht dann im Infofeld.
+X = np.linspace(-10, 30, 801)
 Y_MAX = 0.85    # höchste Kurve des Reglerbereichs: Posterior mit SD 0,5 (Dichte 0,80)
 
 app_ui = ui.page_fluid(
@@ -281,9 +281,9 @@ def server(input, output, session):
         ax.axvline(0, color=INK, linestyle="dotted", linewidth=1.5,
                    label="Keine Einsparung (0 Minuten)")
 
-        ax.set_xlim(-5, 30)
+        ax.set_xlim(-10, 30)
         ax.set_ylim(0, Y_MAX)
-        ax.set_xticks([-5, 0, 5, 10, 15, 20, 25, 30])
+        ax.set_xticks([-10, -5, 0, 5, 10, 15, 20, 25, 30])
         ax.set_yticks([0, 0.2, 0.4, 0.6, 0.8])
         ax.xaxis.set_major_formatter(FuncFormatter(lambda v, _: f"{v:.0f}".replace("-", "−")))
         ax.yaxis.set_major_formatter(FuncFormatter(lambda v, _: de(v, 1)))
