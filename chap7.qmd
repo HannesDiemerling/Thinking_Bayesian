@@ -444,7 +444,7 @@ Du bist am Ende des Workshops. Der ganze Weg in sieben Sätzen:
 Am besten merkst du, was sitzt, wenn du es jemandem erklärst. Schreibe drei Sätze an eine Mitstudentin: Was sind Prior, Likelihood und Posterior? Benutze das SmartRail-Beispiel.
 
 ::: {.callout-note collapse="true" title="Musterantwort"}
-Ein möglicher Text: „Der Prior ist, was ich vor den Daten glaube: Der Hersteller verspricht 8&nbsp;Minuten Einsparung, ich halte 4 bis 12 für möglich. Die Likelihood sagt, wie gut meine fünf Testfahrten zu jedem möglichen Wert passen, am besten zu ihrem Mittelwert 6. Der Posterior verbindet beides: Ich glaube jetzt an etwa 6,4&nbsp;Minuten. Wenn Modell und Prior stimmen, liegt der Wert mit 95&nbsp;% Wahrscheinlichkeit zwischen 4,6 und 8,2.“
+Ein möglicher Text: „Der Prior ist, was ich vor den Daten glaube: Der Hersteller verspricht 8&nbsp;Minuten Einsparung, ich halte 4 bis 12 für möglich. Die Likelihood sagt, wie gut meine fünf Testfahrten zu jedem möglichen Wert passen, am besten zu ihrem Mittelwert 6. Der Posterior verbindet beides: Ich glaube jetzt an etwa 6,4&nbsp;Minuten. Wenn Modell und Prior stimmen, liegt die durchschnittliche Einsparung mit 95&nbsp;% Wahrscheinlichkeit zwischen 4,6 und 8,2&nbsp;Minuten.“
 :::
 
 ## Wie es weitergeht
