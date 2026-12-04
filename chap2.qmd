@@ -310,7 +310,7 @@ An 300 Tagen gibt es eine Störung, 95&nbsp;% davon werden erkannt: 285. An 9.70
 
 Dieselbe Rechnung als Formel: Die Evidenz ist $\text{0,95} \cdot \text{0,03} + \text{0,08} \cdot \text{0,97} = \text{0,1061}$. Der Posterior ist der erste Teil geteilt durch die Evidenz: $\text{0,95} \cdot \text{0,03} / \text{0,1061} \approx \text{0,269}$.
 
-**Fehlalarme senken:** Bei einer Fehlalarmrate von 3&nbsp;% sind 49,5&nbsp;% der Alarme echt, bei 2&nbsp;% sind es 59,5&nbsp;%. Erst ab 2&nbsp;% ist ein Alarm öfter echt als falsch.
+**Fehlalarme senken:** Bei einer Fehlalarmrate von 3&nbsp;% sind 49,5&nbsp;% der Alarme echt, bei 2&nbsp;% sind es 59,5&nbsp;%. Erst bei 2&nbsp;% oder weniger ist ein Alarm öfter echt als falsch.
 
 **Häufige Störungen:** Mit Störungen an 50&nbsp;% der Tage zeigt die App 92,2&nbsp;%. Das Modul ist dasselbe geblieben. Geändert hat sich nur der Prior.
 
@@ -331,10 +331,10 @@ Im Diagnose-Beispiel ist $\theta$ die Frage „Störung, ja oder nein?“, und $
 
 | Baustein | Mit Buchstaben | Im Diagnose-Beispiel | Wert |
 |---|---|---|---|
-| Prior | $P(\theta)$ | $P(\text{Störung})$ | 3 % |
-| Likelihood | $P(D \mid \theta)$ | $P(\text{Alarm} \mid \text{Störung})$ | 95 % |
-| Evidenz | $P(D)$ | $P(\text{Alarm})$ | 10,6 % |
-| Posterior | $P(\theta \mid D)$ | $P(\text{Störung} \mid \text{Alarm})$ | 26,9 % |
+| Prior | $P(\theta)$ | $P(\text{Störung})$ | 3&nbsp;% |
+| Likelihood | $P(D \mid \theta)$ | $P(\text{Alarm} \mid \theta)$ | 95&nbsp;% bei Störung, 8&nbsp;% ohne Störung |
+| Evidenz | $P(D)$ | $P(\text{Alarm})$ | 10,6&nbsp;% |
+| Posterior | $P(\theta \mid D)$ | $P(\text{Störung} \mid \text{Alarm})$ | 26,9&nbsp;% |
 
 In diesem Kapitel hatte $\theta$ nur **zwei mögliche Werte**: Störung oder keine Störung. Deshalb reichten zwei Balken. Ab Kapitel&nbsp;3 ist $\theta$ eine Zahl mit vielen möglichen Werten. Aus den Balken wird dann eine Kurve. Die Formel bleibt dieselbe.
 

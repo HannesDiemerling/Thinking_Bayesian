@@ -404,7 +404,7 @@ Alle sehen nach dem Laden dieselbe erste Stichprobe. Sie liefert diese Zahlen:
 
 Die nächsten vier Stichproben mit je 5&nbsp;Fahrten liefern 80&nbsp;%, 80&nbsp;%, 100&nbsp;% und 80&nbsp;%. Zusammen mit den 60&nbsp;% vom Anfang reicht die Spanne also von 60&nbsp;% bis 100&nbsp;%, bei derselben wahren Quote.
 
-Die Spitze der Kurve liegt hier immer genau auf dem Wert des Balkens. Das gilt, weil die App ohne Vorwissen startet. Mit Vorwissen läge die Spitze zwischen Vorwissen und Balken (Kapitel&nbsp;5).
+Die Spitze der Kurve liegt hier immer genau auf dem Wert des Balkens. Das gilt, weil die App mit einem flachen Prior startet, also ohne ein bestimmtes Vorwissen: Vor der ersten Fahrt gelten alle Quoten als gleich plausibel (mehr zum Prior in Kapitel&nbsp;3). Mit einem bestimmten Vorwissen läge die Spitze zwischen Vorwissen und Balken (Kapitel&nbsp;5).
 
 Der Unterschied zwischen den beiden Bildern ist ein anderer: **Der Balken zeigt nur diesen einen Wert. Die Kurve zeigt zusätzlich, welche anderen Werte noch plausibel sind.** Nach 5&nbsp;Fahrten ist fast alles zwischen 22&nbsp;% und 88&nbsp;% denkbar. Das sieht man dem Balken nicht an.
 

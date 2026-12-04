@@ -6,7 +6,7 @@ body-classes: bp-ohne-tips
 
 Hier findest du alle Formeln, Zeichen und Fachbegriffe dieses Workshops zum Nachschlagen. Die Seite erreichst du von jedem Kapitel aus über den letzten Eintrag der Kapitelliste, „Begriffe und Formeln“.
 
-**Alle Begriffe der drei Workshops** stehen im [Glossar von [Beyond p-values]{.text-nowrap} ↗](https://hannesdiemerling.github.io/Frequent-Reformation/glossar/){target="_blank" rel="noopener"} (öffnet in neuem Tab). Dieselben Erklärungen erscheinen in den Kapiteln, wenn du auf einen gepunktet unterstrichenen Begriff zeigst oder tippst. Jeder Kasten unten verweist auf seinen Eintrag dort.
+**Alle Begriffe der drei Workshops** stehen im [Glossar von [Beyond p-values]{.text-nowrap} ↗](https://hannesdiemerling.github.io/Frequent-Reformation/glossar/){target="_blank" rel="noopener"} (öffnet in neuem Tab). Dieselben Erklärungen erscheinen in den Kapiteln, wenn du auf einen unterstrichenen Begriff zeigst oder tippst. Jeder Kasten unten verweist auf seinen Eintrag dort.
 
 ## Die Formel auf einen Blick
 
@@ -54,7 +54,7 @@ $$\text{SD}_{\text{Vorhersage}} = \sqrt{\text{SD}_{\text{Posterior}}^2 + \text{S
 | 6 | Was bringt die Fahrt morgen? | Vorhersage: Mitte&nbsp;6,4&nbsp;Minuten, SD&nbsp;2,4, nächste Fahrt mit 95&nbsp;% Wahrscheinlichkeit zwischen 1,7 und 11,1 |
 | 7 | Und ohne Formel? | MCMC trifft denselben Posterior: Mitte&nbsp;6,4, SD&nbsp;0,9 |
 
-In diesen Zahlen steckt eine Vereinfachung: Die SD der Fahrten ist aus nur fünf Messwerten geschätzt und wird dann als bekannt behandelt. Eine vollständige Auswertung schätzt sie mit, und alle Intervalle werden dann etwas breiter.
+In diesen Zahlen steckt eine Vereinfachung: Die SD der Fahrten ist aus nur fünf Messwerten geschätzt und wird dann als bekannt behandelt. Eine vollständige Auswertung schätzt sie mit, und alle Intervalle werden dann breiter, bei nur fünf Fahrten deutlich.
 
 ## Begriffe von A bis Z
 
@@ -77,7 +77,7 @@ Im Glossar: [Evidenz ↗](https://hannesdiemerling.github.io/Frequent-Reformatio
 :::
 
 ::: {.callout-note title="Begriff: Glaubwürdigkeitsintervall (95 %)"}
-Der Bereich, in dem $\theta$ mit 95 % Wahrscheinlichkeit liegt, wenn Modell und Prior stimmen. Unter der Posterior-Kurve liegen dort 95 % der Fläche. Englisch „credible interval“. Die App schneidet dafür an beiden Rändern je 2,5 % der Fläche ab. Eine Variante ist das HDI (Highest Density Interval): der schmalste Bereich, der 95 % der Fläche enthält. Bei einer symmetrischen Kurve mit einem Gipfel ist beides derselbe Bereich. Kapitel&nbsp;5.
+Der Bereich, in dem $\theta$ mit 95&nbsp;% Wahrscheinlichkeit liegt, wenn Modell und Prior stimmen. Unter der Posterior-Kurve liegen dort 95&nbsp;% der Fläche. Englisch „credible interval“. Die App schneidet dafür an beiden Rändern je 2,5&nbsp;% der Fläche ab. Eine Variante ist das HDI (Highest Density Interval): der schmalste Bereich, der 95&nbsp;% der Fläche enthält. Bei einer symmetrischen Kurve mit einem Gipfel ist beides derselbe Bereich. Kapitel&nbsp;5.
 
 Im Glossar: [Glaubwürdigkeitsintervall ↗](https://hannesdiemerling.github.io/Frequent-Reformation/glossar/#glaubwuerdigkeitsintervall){target="_blank" rel="noopener"}.
 :::
@@ -127,11 +127,11 @@ Im Glossar: [Posterior ↗](https://hannesdiemerling.github.io/Frequent-Reformat
 ::: {.callout-note title="Begriff: Posterior-prädiktive Verteilung"}
 $P(\tilde{y} \mid D)$: welche Werte du für eine neue Messung $\tilde{y}$ erwartest, nachdem du die Daten kennst. Kurz: die Vorhersage-Kurve. Kapitel&nbsp;6.
 
-Im Glossar: [Posterior-Predictive ↗](https://hannesdiemerling.github.io/Frequent-Reformation/glossar/#posterior-predictive){target="_blank" rel="noopener"}.
+Im Glossar: [posterior-prädiktive Verteilung ↗](https://hannesdiemerling.github.io/Frequent-Reformation/glossar/#posterior-predictive){target="_blank" rel="noopener"}.
 :::
 
 ::: {.callout-note title="Begriff: Prior"}
-$P(\theta)$: dein Wissen über $\theta$, bevor du die neuen Daten kennst. Ein flacher Prior hält alle Werte für gleich plausibel, ein schwach informativer schließt nur unsinnige Werte aus, ein informativer legt sich auf einen engeren Bereich fest. Kapitel&nbsp;3.
+$P(\theta)$: dein Wissen über $\theta$, bevor du die neuen Daten kennst. Ein flacher Prior hält alle Werte für gleich plausibel, ein schwach informativer macht unsinnige Werte sehr unwahrscheinlich und lässt den Rest offen, ein informativer legt sich auf einen engeren Bereich fest. Kapitel&nbsp;3.
 
 Im Glossar: [Prior ↗](https://hannesdiemerling.github.io/Frequent-Reformation/glossar/#prior){target="_blank" rel="noopener"}.
 :::
@@ -174,7 +174,7 @@ Im Glossar: [Wissens-Unsicherheit ↗](https://hannesdiemerling.github.io/Freque
 
 ## Mehr Begriffe
 
-Weitere Begriffe, etwa p-Wert und Effektgröße aus den anderen Workshops, erklärt das [Glossar von [Beyond p-values]{.text-nowrap}](https://hannesdiemerling.github.io/Frequent-Reformation/glossar/). Dort steht auch der [Bayes-Faktor](https://hannesdiemerling.github.io/Frequent-Reformation/glossar/#bayes-faktor), der in keinem der drei Workshops vorkommt. Wie er in einer bayesianischen Auswertung genutzt wird, zeigt die Seite [Bayesianische Datenanalyse](https://hannesdiemerling.github.io/Frequent-Reformation/methoden/bayesian/).
+Weitere Begriffe, etwa p-Wert und Effektgröße aus den anderen Workshops, erklärt das [Glossar von [Beyond p-values]{.text-nowrap} ↗](https://hannesdiemerling.github.io/Frequent-Reformation/glossar/){target="_blank" rel="noopener"}. Dort steht auch der [Bayes-Faktor ↗](https://hannesdiemerling.github.io/Frequent-Reformation/glossar/#bayes-faktor){target="_blank" rel="noopener"}, der in keinem der drei Workshops vorkommt. Wie er in einer bayesianischen Auswertung genutzt wird, zeigt die Seite [Bayesianische Datenanalyse](https://hannesdiemerling.github.io/Frequent-Reformation/methoden/bayesian/).
 
 <nav class="workshop-nav" aria-label="Kapitelnavigation">
   <a class="wnav-prev" href="index.html"><span class="wnav-dir">Zurück</span><span class="wnav-sub">Start</span></a>

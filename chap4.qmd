@@ -43,7 +43,7 @@ Du hast bei fünf Testfahrten gemessen, wie viele Minuten Verspätung SmartRail 
 
 Gesucht ist $\theta$, die **durchschnittliche** Einsparung über alle Fahrten. Einzelne Fahrten weichen davon ab, mal nach oben, mal nach unten. Wir nehmen an: Sie streuen glockenförmig um $\theta$, mit einer SD von rund 2,2&nbsp;Minuten. So stark streuen auch die fünf Messwerte.
 
-Das ist eine Vereinfachung: Aus fünf Fahrten kennt man die Streuung nur ungefähr. Eine vollständige Auswertung schätzt sie mit, und alle Intervalle werden dann etwas breiter.
+Das ist eine Vereinfachung: Aus fünf Fahrten kennt man die Streuung nur ungefähr. Eine vollständige Auswertung schätzt sie mit, und alle Intervalle werden dann breiter, bei nur fünf Fahrten deutlich.
 
 Jetzt probierst du Annahmen durch. Für jede Annahme rechnet die App so:
 

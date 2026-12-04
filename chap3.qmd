@@ -48,7 +48,7 @@ Die Höhe der Kurve heißt Wahrscheinlichkeitsdichte, kurz **Dichte**. Wo die Ku
 ### Drei Arten von Priors
 
 - **Flacher Prior:** Alle Werte gelten als gleich plausibel. Das klingt neutral, ist es aber nicht. Ein flacher Prior behauptet zum Beispiel, 30&nbsp;Minuten Einsparung seien so plausibel wie 3.
-- **Schwach informativer Prior:** Er schließt nur unsinnige Werte aus und lässt den Rest offen.
+- **Schwach informativer Prior:** Er macht unsinnige Werte sehr unwahrscheinlich und lässt den Rest offen.
 - **Informativer Prior:** Er nutzt Wissen aus früheren Studien oder Simulationen und legt sich auf einen engeren Bereich fest.
 
 **Ist ein Prior nicht subjektiv?** Ja, und das ist gewollt. Annahmen stecken in jeder Auswertung. Der Prior schreibt sie offen hin, sodass andere sie prüfen und anzweifeln können. Bei wenigen Daten hält ein gut begründeter Prior die Schätzung außerdem stabil.

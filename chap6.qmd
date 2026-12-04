@@ -228,9 +228,11 @@ $(document).on("shiny:sessioninitialized", function () {
 });
 """
 
-# Feste x-Achse für den ganzen Reglerbereich: Auch die breiteste Vorhersage (SD 6,7) mit
-# Mitte 0 oder 12 läuft bis zum Achsenende aus (dort unter 1 % der Achsenhöhe).
-X = np.linspace(-15, 30, 901)
+# Feste x-Achse, so eng, dass die Startstellung gut ablesbar ist: Die breiteste Vorhersage
+# (SD 6,7) mit Mitte 12 läuft an beiden Enden aus (dort unter 1 % der Achsenhöhe). Bei
+# kleiner Mitte und großer Schwankung wird die Vorhersage links bei −5 angeschnitten
+# (höchstens rund 6 % der Achsenhöhe); ihr 95-%-Bereich steht dann im Infofeld.
+X = np.linspace(-5, 30, 701)
 Y_MAX = 0.85    # höchste Kurve des Reglerbereichs: Posterior mit SD 0,5 (Dichte 0,80)
 
 app_ui = ui.page_fluid(
@@ -279,9 +281,9 @@ def server(input, output, session):
         ax.axvline(0, color=INK, linestyle="dotted", linewidth=1.5,
                    label="Keine Einsparung (0 Minuten)")
 
-        ax.set_xlim(-15, 30)
+        ax.set_xlim(-5, 30)
         ax.set_ylim(0, Y_MAX)
-        ax.set_xticks([-10, 0, 10, 20, 30])
+        ax.set_xticks([-5, 0, 5, 10, 15, 20, 25, 30])
         ax.set_yticks([0, 0.2, 0.4, 0.6, 0.8])
         ax.xaxis.set_major_formatter(FuncFormatter(lambda v, _: f"{v:.0f}".replace("-", "−")))
         ax.yaxis.set_major_formatter(FuncFormatter(lambda v, _: de(v, 1)))
@@ -332,7 +334,7 @@ app = App(app_ui, server)
 
 **Viel Wissen:** Auch wenn du den Durchschnitt fast genau kennst, bleibt die Vorhersage breit (SD&nbsp;2,3 statt 2,4). **Mehr Daten machen den Posterior schmal, aber nicht die einzelne Fahrt berechenbar.**
 
-**Unruhiger Betrieb:** In der App bleibt der Posterior, wie er ist, weil die Regler unabhängig sind. In echten Daten würde mit der Schwankung auch der Posterior breiter. Die Vorhersage wird deutlich breiter (SD&nbsp;4,1 statt 2,4). Die Wahrscheinlichkeit, dass die nächste Fahrt gar nichts einspart, steigt auf 5,9 %.
+**Unruhiger Betrieb:** In der App bleibt der Posterior, wie er ist, weil die Regler unabhängig sind. In echten Daten würde mit der Schwankung auch der Posterior breiter. Die Vorhersage wird deutlich breiter (SD&nbsp;4,1 statt 2,4). Die Wahrscheinlichkeit, dass die nächste Fahrt gar nichts einspart, steigt auf 5,9&nbsp;%.
 
 **Erklären:** Die Kurve mit der gefüllten Fläche zeigt, was du über den Durchschnitt weißt. Die andere zeigt, was du für eine einzelne Fahrt erwartest.
 :::

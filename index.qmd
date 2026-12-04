@@ -32,7 +32,7 @@ Am Ende kannst du aus Vorwissen und Daten eine begründete Aussage ableiten und 
 
 ## Für wen
 
-Der Workshop ist für Forschende, Studierende und alle gedacht, die bayesianisch denken lernen wollen. Du kannst ihn allein und im eigenen Tempo durcharbeiten. Besuchst du ihn in einer begleiteten Veranstaltung, stimmt die Kursleitung das Vorgehen mit dir ab.
+Der Workshop ist für Forschende, Studierende und alle gedacht, die bayesianisch denken lernen wollen. Du kannst ihn allein und im eigenen Tempo durcharbeiten. Besuchst du ihn als geführten Workshop, stimmen wir das Vorgehen mit dir ab.
 
 ## So funktioniert der Workshop
 
@@ -80,7 +80,7 @@ Spickzettel zu diesem Workshop: [ansehen ↗](https://hannesdiemerling.github.io
 
 ## Fragen und Rückmeldungen
 
-Deine Rückmeldung hilft, diesen Workshop zu verbessern. Bei Fragen oder Anregungen wende dich an die Kursleitung oder nutze die [Kontaktseite von [Beyond p-values]{.text-nowrap}](https://hannesdiemerling.github.io/Frequent-Reformation/kontakt/).
+Deine Rückmeldung hilft, diesen Workshop zu verbessern. Bei Fragen oder Anregungen sprich uns im geführten Workshop direkt an oder nutze die [Kontaktseite von [Beyond p-values]{.text-nowrap}](https://hannesdiemerling.github.io/Frequent-Reformation/kontakt/).
 
 ## Die anderen Workshops
 
