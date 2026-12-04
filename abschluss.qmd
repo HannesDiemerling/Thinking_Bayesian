@@ -312,6 +312,8 @@ Nach 20 Testfahrten hat der Posterior die Mitte 6,1 und das [95-%-Glaubwürdigke
 
 ## Wie es weitergeht
 
+Zum Nachschlagen gibt es zwei Spickzettel. Zu diesem Workshop: [ansehen ↗](https://hannesdiemerling.github.io/Frequent-Reformation/cheatsheets/workshop-03-denke-bayesianisch.html){target="_blank" rel="noopener"} · [PDF ↗](https://hannesdiemerling.github.io/Frequent-Reformation/cheatsheets/workshop-03-denke-bayesianisch.pdf){target="_blank" rel="noopener"}. Zum Berichten von Ergebnissen: [ansehen ↗](https://hannesdiemerling.github.io/Frequent-Reformation/cheatsheets/ergebnisse-berichten.html){target="_blank" rel="noopener"} · [PDF ↗](https://hannesdiemerling.github.io/Frequent-Reformation/cheatsheets/ergebnisse-berichten.pdf){target="_blank" rel="noopener"}.
+
 Wie eine vollständige bayesianische Auswertung aussieht, zeigt der Hub „[Beyond p-values]{.text-nowrap}“ mit allen Workshops, Methoden und Ressourcen.
 
 <nav class="workshop-nav" aria-label="Kapitelnavigation">
