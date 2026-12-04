@@ -73,7 +73,7 @@ Die Likelihood ist hier zum Vergleich auf dieselbe Fläche gebracht wie die beid
 3. **Unsicherer Prior.** Stelle die SD des Priors auf 10. Wohin rückt der Posterior?
 4. **Sicherer Prior.** Stelle die SD auf 1. Wo liegt der Posterior jetzt, und warum genau dort?
 5. **Sicher und falsch.** Lass die SD auf 1 und stelle die Mitte des Priors auf 20&nbsp;Minuten. Was kommt heraus? Vergleiche mit den fünf Messwerten.
-6. **Formulieren.** Stelle wieder Mitte&nbsp;8 und SD&nbsp;2 ein. Schreibe einen Satz für das Projektteam, der das 95-%-Intervall benutzt.
+6. **Formulieren.** [Mitte 8 und SD 2 einstellen]{.ws-stell data-werte="prior_mean=8;prior_sd=2"} Stelle wieder Mitte&nbsp;8 und SD&nbsp;2 ein. Schreibe einen Satz für das Projektteam, der das 95-%-Intervall benutzt.
 
 ::: {.ws-loading}
 Die App wird geladen. Beim ersten Aufruf kann das bis zu einer Minute dauern.
@@ -204,7 +204,9 @@ DATEN = np.array([3.0, 7.0, 5.0, 9.0, 6.0])
 DATEN_MITTE = DATEN.mean()                               # 6,0 Minuten
 DATEN_SD = DATEN.std(ddof=1) / np.sqrt(len(DATEN))       # SD der Likelihood-Kurve: 1,0 Minute
 
-X = np.linspace(-5, 25, 601)
+# Feste x-Achse für den ganzen Reglerbereich: Auch der breiteste Prior (SD 10) mit Mitte 0
+# oder 20 läuft bis zum Achsenende aus (dort unter 1 % der Achsenhöhe).
+X = np.linspace(-20, 40, 1201)
 Y_MAX = 0.6     # höchste Kurve des Reglerbereichs: Posterior bei Prior-SD 1 (Dichte 0,56)
 
 def posterior(p_mitte, p_sd):
@@ -260,9 +262,9 @@ def server(input, output, session):
         ax.plot(X, norm.pdf(X, post_mitte, post_sd), color=NAVY, linewidth=3.5,
                 label="Posterior P(θ | D)", zorder=3)
 
-        ax.set_xlim(-5, 25)
+        ax.set_xlim(-20, 40)
         ax.set_ylim(0, Y_MAX)
-        ax.set_xticks([-5, 0, 5, 10, 15, 20, 25])
+        ax.set_xticks([-20, -10, 0, 10, 20, 30, 40])
         ax.set_yticks([0, 0.2, 0.4, 0.6])
         ax.xaxis.set_major_formatter(FuncFormatter(lambda v, _: f"{v:.0f}".replace("-", "−")))
         ax.yaxis.set_major_formatter(FuncFormatter(lambda v, _: de(v, 1)))

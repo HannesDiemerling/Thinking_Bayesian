@@ -174,7 +174,9 @@ $(document).on("shiny:sessioninitialized", function () {
 });
 """
 
-X = np.linspace(-10, 25, 701)
+# Feste x-Achse für den ganzen Reglerbereich: Auch die breiteste Vorhersage (SD 6,7) mit
+# Mitte 0 oder 12 läuft bis zum Achsenende aus (dort unter 1 % der Achsenhöhe).
+X = np.linspace(-15, 30, 901)
 Y_MAX = 0.85    # höchste Kurve des Reglerbereichs: Posterior mit SD 0,5 (Dichte 0,80)
 
 app_ui = ui.page_fluid(
@@ -215,22 +217,26 @@ def server(input, output, session):
         pred_y = norm.pdf(X, mitte, sd_vorhersage)
 
         fig, ax = figur()
-        ax.fill_between(X, 0, post_y, color=NAVY, alpha=0.2)
-        ax.plot(X, post_y, color=NAVY, linewidth=2, label="Posterior: Durchschnitt θ")
+        flaeche = ax.fill_between(X, 0, post_y, color=NAVY, alpha=0.2)
+        linie, = ax.plot(X, post_y, color=NAVY, linewidth=2, label="Posterior: Durchschnitt θ")
         ax.plot(X, pred_y, color=CORAL, linewidth=2.5, label="Vorhersage: nächste Fahrt ỹ")
         ax.axvline(0, color=INK, linestyle="dotted", linewidth=1.5,
                    label="Keine Einsparung (0 Minuten)")
 
-        ax.set_xlim(-10, 25)
+        ax.set_xlim(-15, 30)
         ax.set_ylim(0, Y_MAX)
-        ax.set_xticks([-10, 0, 10, 20])
+        ax.set_xticks([-10, 0, 10, 20, 30])
         ax.set_yticks([0, 0.2, 0.4, 0.6, 0.8])
         ax.xaxis.set_major_formatter(FuncFormatter(lambda v, _: f"{v:.0f}".replace("-", "−")))
         ax.yaxis.set_major_formatter(FuncFormatter(lambda v, _: de(v, 1)))
         ax.set_xlabel("Einsparung (Minuten)")
         ax.set_ylabel("Dichte")
         titel(fig, "Durchschnitt und\neinzelne Fahrt")
-        legende_unten(fig, ax)
+        # Wie legende_unten, aber die gefüllte Fläche steht in der Legende beim
+        # Posterior: Flächenfeld und Linie übereinander.
+        griffe, namen = ax.get_legend_handles_labels()
+        griffe = [(flaeche, linie) if g is linie else g for g in griffe]
+        fig.legend(griffe, namen, loc="outside lower center", ncols=1)
         return fig
 
     @render.ui

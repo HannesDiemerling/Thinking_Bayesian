@@ -189,14 +189,18 @@ HANDY_CSS = """
 @media (max-width: 575px) { #prior_plot { height: 340px !important; } }
 """
 
-def legende_breit(fig, ax, breite_px):
-    """Legende unter dem Plot: zweispaltig, wenn der Plot breit genug ist, sonst einspaltig."""
+def legende_breit(fig, ax, breite_px, griff_fuer=None):
+    """Legende unter dem Plot: zweispaltig, wenn der Plot breit genug ist, sonst einspaltig.
+    griff_fuer tauscht das Zeichen einer Reihe aus, z. B. Fläche und Linie übereinander."""
     griffe, namen = ax.get_legend_handles_labels()
+    griffe = [(griff_fuer or {}).get(n, g) for g, n in zip(griffe, namen)]
     spalten = 2 if (breite_px or 0) >= 500 else 1
     return fig.legend(griffe, namen, loc="outside lower center", ncols=spalten)
 
-X = np.linspace(-30, 35, 651)
-# Feste Achse für den ganzen Reglerbereich. Der Regler beginnt bei SD 2 (dem Prior
+# Feste x-Achse für den ganzen Reglerbereich: Auch die breiteste Kurve (SD 10) mit Mitte
+# −10 oder 20 läuft bis zum Achsenende aus (dort unter 1 % der Achsenhöhe).
+X = np.linspace(-35, 45, 801)
+# Feste y-Achse für den ganzen Reglerbereich. Der Regler beginnt bei SD 2 (dem Prior
 # des Workshops): Die schmalste Kurve hat dann die Dichte 0,20, die breiteste (SD 10)
 # 0,04, also ein Fünftel davon. Mit SD 1 wären es 0,40 und die Kurve bei SD 10 nur
 # ein Zehntel so hoch, im Plot rund 12 Pixel.
@@ -233,25 +237,28 @@ def server(input, output, session):
         links = X <= 0
 
         fig, ax = figur()
-        ax.fill_between(X, 0, y, color=SAND, alpha=0.6)
+        flaeche = ax.fill_between(X, 0, y, color=SAND, alpha=0.6)
         ax.fill_between(X[links], 0, y[links], color=CORAL, alpha=0.8,
                         label="Links von 0: Verschlechterung")
-        ax.plot(X, y, color=GRAU, linewidth=2.5, label="Prior P(θ)")
+        linie, = ax.plot(X, y, color=GRAU, linewidth=2.5, label="Prior P(θ)")
         ax.axvline(0, color=INK, linestyle="dotted", linewidth=1.5,
                    label="Kein Effekt (0 Minuten)")
 
-        ax.set_xlim(-30, 35)
+        breite_px = session.clientdata.output_width("prior_plot") or 0
+        ax.set_xlim(-35, 45)
         ax.set_ylim(0, Y_MAX)
-        ax.set_xticks([-30, -20, -10, 0, 10, 20, 30])
+        # Am Handy (schmaler Plot) jede zweite Marke, sonst stoßen die Zahlen aneinander
+        ax.set_xticks([-30, -20, -10, 0, 10, 20, 30, 40] if breite_px >= 500 else [-20, 0, 20, 40])
         ax.set_yticks([0, 0.1, 0.2])
         ax.xaxis.set_major_formatter(FuncFormatter(lambda v, _: f"{v:.0f}".replace("-", "−")))
         ax.yaxis.set_major_formatter(FuncFormatter(lambda v, _: de(v, 1)))
         ax.set_xlabel("Einsparung θ (Minuten)")
         ax.set_ylabel("Dichte")
         # Bei breitem Plot passt der Titel in eine Zeile. Das gibt der Achse mehr Höhe.
-        breite_px = session.clientdata.output_width("prior_plot") or 0
         titel(fig, "Dein Prior: Was glaubst du vor den Daten?", breite=60 if breite_px >= 500 else 26)
-        legende_breit(fig, ax, breite_px)
+        # Die sandfarbene Fläche unter dem Prior steht in der Legende beim Prior:
+        # Flächenfeld und Linie übereinander.
+        legende_breit(fig, ax, breite_px, griff_fuer={"Prior P(θ)": (flaeche, linie)})
         return fig
 
     @render.ui
