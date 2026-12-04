@@ -1027,10 +1027,12 @@
     var cb = 0, ch = 0, zelle = 10, ox = 0, oy = 0, dpr = 1, raf = 0, farben = null;
     var g2 = cv.getContext("2d");
 
+    /* Farben aus den Rollen-Tokens der Station (abschluss-w03.css): Coral, Navy als Form,
+       Sand, Weiß als Fläche. So greifen helles und dunkles Schema und die helle Insel. */
     function ladeFarben() {
       farben = {
-        coral: token(wurzel, "--bp-coral", "#E27C5C"), navy: token(wurzel, "--bp-navy", "#2A3F66"),
-        sand: token(wurzel, "--bp-sand", "#E8C9A4"), weiss: "#fff"
+        coral: token(wurzel, "--w3-coral", "#E27C5C"), navy: token(wurzel, "--w3-navy", "#2A3F66"),
+        sand: token(wurzel, "--w3-sand", "#E8C9A4"), weiss: token(wurzel, "--w3-papier", "#fff")
       };
     }
     function rund(x, y, w, r) {
@@ -1116,6 +1118,14 @@
       feld.style.setProperty("--w3-d-feldbreite", (zelle * SP) + "px");
       ladeFarben(); male();
     });
+    /* Schema gewechselt (Knopf hell/dunkel, Druck): Farben neu lesen, mit gleichem Zustand neu zeichnen */
+    if (window.MutationObserver) {
+      new MutationObserver(function () {
+        ladeFarben();
+        if (raf) { window.cancelAnimationFrame(raf); raf = 0; }
+        male();
+      }).observe(document.documentElement, { attributes: true, attributeFilter: ["data-ws-schema"] });
+    }
 
     /* ----- Anzeige ----- */
     var ansageZeit = 0;

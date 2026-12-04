@@ -2,15 +2,44 @@
    Farbrollen wie in den Apps der Kapitel: Prior grau gepunktet, Likelihood Teal gestrichelt,
    Posterior Navy mit Fläche, Vorhersage Coral. */
 
+/* ---------- Farben der Stationen: Rollen, hell und dunkel ----------
+   Hell sind alle Werte die bisherigen (pixelgleich). Dunkel werden sie nur mit data-dunkel="ja"
+   am Parcours (Block am Ende dieser Datei, in @media screen); ohne das Attribut bleibt die helle Insel.
+     --w3-navy          Navy als Form in der Grafik (Kurve, Lot, Griffrand, Kachel, Punkt) = --wsp-figur
+     --w3-navy-schrift  Navy als Schrift in der Grafik (Marken an Kurven) = --ws-blau
+     --w3-teal, --w3-coral, --w3-sand, --w3-grau   Kurven, Punkte, Balken; dunkel wie in den Apps
+     --w3-teal-schrift, --w3-coral-schrift          dieselben Farben als Schrift (dunkel heller)
+     --w3-ink, --w3-leise   Schrift und Ink-Linien (Achsen, Klammer, Nadel) = --ws-text, --ws-muted
+     --w3-papier        Weiß als Fläche, Aussparung oder Saum um Punkte und Schrift = --wsp-papier
+     --w3-spur          leere Bahn eines kleinen Balkens
+     --w3-ziel          „Ziel erreicht“ als große Zahl oder Wort (hell die Marke, dunkel das Wort)
+     --w3-auf-teal      Schrift auf einem Teal-Balken
+     --w3-nebel…, --w3-wolke…   Nebel in Station F (Verlauf und Wolken)
+   Die Station D liest --w3-coral, --w3-navy, --w3-sand, --w3-papier auch fürs Canvas. */
+.w3-st, .w3-d, .w3-f, .w3-mini, .w3-d__mini, .w3-f__mini {
+  --w3-grau: var(--wsa-grau, #8A94A6);
+  --w3-navy: var(--wsp-figur, #2A3F66);
+  --w3-navy-schrift: var(--ws-blau, #2A3F66);
+  --w3-teal: var(--bp-teal, #4FA8A0);
+  --w3-teal-schrift: var(--bp-teal, #4FA8A0);
+  --w3-coral: var(--bp-coral, #E27C5C);
+  --w3-coral-schrift: var(--bp-coral, #E27C5C);
+  --w3-sand: var(--bp-sand, #E8C9A4);
+  --w3-ink: var(--ws-text, #1B2436);
+  --w3-leise: var(--ws-muted, #5b6577);
+  --w3-papier: var(--wsp-papier, #fff);
+  --w3-spur: rgba(27, 36, 54, 0.07);
+  --w3-ziel: var(--wsa-passt-marke, #3A7376);
+  --w3-auf-teal: #fff;
+  --w3-nebel: var(--bp-navy, #2A3F66);
+  --w3-nebel-oben: 0.3;
+  --w3-nebel-unten: 0.16;
+  --w3-wolke: #fff;
+  --w3-wolke-mitte: 0.7;
+}
+
 /* ---------- Aufteilung: Grafik links, Tafel rechts ---------- */
 .w3-st {
-  --w3-grau: var(--wsa-grau, #8A94A6);
-  --w3-navy: var(--bp-navy, #2A3F66);
-  --w3-teal: var(--bp-teal, #4FA8A0);
-  --w3-coral: var(--bp-coral, #E27C5C);
-  --w3-sand: var(--bp-sand, #E8C9A4);
-  --w3-ink: var(--bp-ink, #1B2436);
-  --w3-leise: var(--ws-muted, #5b6577);
   display: grid;
   grid-template-columns: minmax(0, 1fr) 264px;
   gap: 16px;
@@ -72,9 +101,9 @@
 .w3-breite { stroke: var(--w3-navy); stroke-width: 1.4; opacity: 0.6; }
 .w3-klammer { fill: none; stroke: var(--w3-ink); stroke-width: 1.6; stroke-linejoin: round; stroke-linecap: round; }
 .w3-marke { font-size: 13px; fill: var(--w3-ink); font-variant-numeric: tabular-nums; pointer-events: none; }
-.w3-marke--fett { font-weight: 700; fill: var(--w3-navy); }
-.w3-marke--hell { fill: var(--w3-navy); font-size: 12.5px; transition: opacity 200ms; }
-.w3-marke--neu { opacity: 0; font-weight: 700; fill: var(--w3-teal); paint-order: stroke; stroke: #fff; stroke-width: 3px; stroke-linejoin: round; }
+.w3-marke--fett { font-weight: 700; fill: var(--w3-navy-schrift); }
+.w3-marke--hell { fill: var(--w3-navy-schrift); font-size: 12.5px; transition: opacity 200ms; }
+.w3-marke--neu { opacity: 0; font-weight: 700; fill: var(--w3-teal-schrift); paint-order: stroke; stroke: var(--w3-papier); stroke-width: 3px; stroke-linejoin: round; }
 .w3-marke--an { animation: w3-neu 1900ms var(--ws-ease, ease) 380ms both; }
 @keyframes w3-neu { 0% { opacity: 0; transform: translateY(6px); } 15%, 70% { opacity: 1; transform: none; } 100% { opacity: 0; transform: none; } }
 .w3-blende { transition: opacity 700ms var(--ws-ease, ease); }
@@ -82,11 +111,11 @@
 .w3-mini .w3-achse__linie { stroke-width: 1.2; }
 
 /* ---------- Punkte: Fahrten und Morgen ---------- */
-.w3-punkt { fill: var(--w3-teal); stroke: #fff; stroke-width: 1.5; }
+.w3-punkt { fill: var(--w3-teal); stroke: var(--w3-papier); stroke-width: 1.5; }
 .w3-punkt--klein { stroke-width: 0; opacity: 0.6; transition: opacity 350ms var(--ws-ease, ease); }
 .w3-legende .w3-punkt--klein { opacity: 0.7; }
 .w3-punkt--morgen { fill: var(--w3-coral); stroke: var(--w3-coral); stroke-width: 1.5; transition: fill 160ms; }
-.w3-punkt--aussen { fill: #fff; }
+.w3-punkt--aussen { fill: var(--w3-papier); }
 .w3-faellt { animation: w3-fall 620ms cubic-bezier(0.5, 0, 0.9, 0.6) backwards; }
 @keyframes w3-fall {
   0% { transform: translateY(var(--w3-fall, -240px)); opacity: 0; }
@@ -99,15 +128,15 @@
 /* Station B: eigene Fahrt setzen */
 .w3-setzfeld { fill: transparent; cursor: copy; }
 .w3-geist { opacity: 0; pointer-events: none; transition: opacity 150ms; }
-.w3-geist__punkt { fill: #fff; stroke: var(--w3-teal); stroke-width: 2; stroke-dasharray: 3 2.5; }
+.w3-geist__punkt { fill: var(--w3-papier); stroke: var(--w3-teal); stroke-width: 2; stroke-dasharray: 3 2.5; }
 .w3-geist__lot { stroke: var(--w3-teal); stroke-width: 1.2; stroke-dasharray: 2 4; opacity: 0.7; }
-.w3-geist__text { fill: var(--w3-teal); font-weight: 700; paint-order: stroke; stroke: #fff; stroke-width: 3px; stroke-linejoin: round; }
+.w3-geist__text { fill: var(--w3-teal-schrift); font-weight: 700; paint-order: stroke; stroke: var(--w3-papier); stroke-width: 3px; stroke-linejoin: round; }
 
 /* ---------- Griffe ---------- */
 .w3-griff { cursor: grab; touch-action: none; outline: none; }
 .w3-zieht .w3-griff, .w3-griff:active { cursor: grabbing; }
 .w3-griff__feld { fill: transparent; stroke: none; }
-.w3-griff__knopf { fill: #fff; stroke: var(--w3-navy); stroke-width: 2.4; filter: drop-shadow(0 1px 2px rgba(27, 36, 54, 0.25)); }
+.w3-griff__knopf { fill: var(--w3-papier); stroke: var(--w3-navy); stroke-width: 2.4; filter: drop-shadow(0 1px 2px rgba(var(--wsp-tinte-rgb, 27, 36, 54), 0.25)); }
 .w3-griff__pfeil { fill: none; stroke: var(--w3-navy); stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; pointer-events: none; }
 .w3-griff__puls { fill: none; stroke: var(--w3-coral); stroke-width: 2; opacity: 0; pointer-events: none; transform-box: fill-box; transform-origin: center; }
 .w3-griff:hover .w3-griff__knopf { stroke: var(--w3-coral); }
@@ -137,7 +166,7 @@
 .w3-zwei__z em { font-style: normal; font-weight: 700; font-variant-numeric: tabular-nums; }
 .w3-zwei__z { display: grid; grid-template-columns: 1fr auto; column-gap: 8px; row-gap: 2px; align-items: baseline; transition: opacity 600ms var(--ws-ease, ease); }
 .w3-zwei__z b { font-variant-numeric: tabular-nums; white-space: nowrap; }
-.w3-zwei__z i { grid-column: 1 / 3; display: block; height: 6px; border-radius: 3px; background: rgba(27, 36, 54, 0.07); overflow: hidden; }
+.w3-zwei__z i { grid-column: 1 / 3; display: block; height: 6px; border-radius: 3px; background: var(--w3-spur); overflow: hidden; }
 .w3-zwei__z u { display: block; height: 100%; border-radius: 3px; transform-origin: left center; transition: transform 600ms var(--ws-ease, ease); text-decoration: none; }
 .w3-zwei__z--post u { background: var(--w3-navy); }
 .w3-zwei__z--fahrt u { background: var(--w3-grau); }
@@ -158,7 +187,7 @@
   font: inherit; font-size: 13px; text-align: left; cursor: pointer; padding: 6px 12px;
 }
 .w3-chip span { font-size: 12px; color: var(--w3-leise); font-variant-numeric: tabular-nums; white-space: nowrap; }
-.w3-chip--an { border-color: var(--w3-coral); box-shadow: inset 0 0 0 1.5px var(--w3-coral); background: #fff; }
+.w3-chip--an { border-color: var(--w3-coral); box-shadow: inset 0 0 0 1.5px var(--w3-coral); background: var(--w3-papier); }
 .w3-urteil { min-height: 30px; display: flex; align-items: center; }
 
 /* ---------- Handy: alles untereinander ---------- */
@@ -188,7 +217,7 @@
   gap: 16px;
   height: 100%;
   min-height: 0;
-  color: var(--bp-ink);
+  color: var(--w3-ink);
 }
 .w3-d__feld {
   flex: 1 1 auto;
@@ -240,10 +269,10 @@
   border-radius: 3px;
   box-sizing: border-box;
 }
-.w3-d__form--0 { background: var(--bp-sand); opacity: 0.55; }
-.w3-d__form--1 { background: #fff; border: 2px solid var(--bp-coral); }
-.w3-d__form--2 { background: var(--bp-coral); }
-.w3-d__form--3 { background: var(--bp-navy); border-radius: 50%; }
+.w3-d__form--0 { background: var(--w3-sand); opacity: 0.55; }
+.w3-d__form--1 { background: var(--w3-papier); border: 2px solid var(--w3-coral); }
+.w3-d__form--2 { background: var(--w3-coral); }
+.w3-d__form--3 { background: var(--w3-navy); border-radius: 50%; }
 
 .w3-d__hinweis {
   flex: none;
@@ -255,10 +284,10 @@
   font-size: 13.5px;
   line-height: 20px;
   text-align: center;
-  color: var(--ws-muted);
+  color: var(--w3-leise);
 }
 .w3-d--ziel .w3-d__hinweis,
-.w3-d__hinweis[data-name="d-grenze"] { color: var(--bp-ink); }
+.w3-d__hinweis[data-name="d-grenze"] { color: var(--w3-ink); }
 
 .w3-d__seite {
   flex: 0 0 264px;
@@ -271,7 +300,7 @@
   padding: 10px 14px;
 }
 .w3-d__gross { display: flex; flex-direction: column; }
-.w3-d__gross-vor { font-size: 13px; line-height: 18px; color: var(--ws-muted); }
+.w3-d__gross-vor { font-size: 13px; line-height: 18px; color: var(--w3-leise); }
 .w3-d__gross-zeile { display: flex; align-items: baseline; gap: 8px; }
 .w3-d .w3-d__gross-zahl {
   display: inline-block;
@@ -281,10 +310,10 @@
   font-weight: 800;
   letter-spacing: -0.02em;
   font-variant-numeric: tabular-nums;
-  color: var(--bp-coral);
+  color: var(--w3-coral-schrift);
   transition: color 300ms var(--ws-ease);
 }
-.w3-d--ziel .w3-d__gross-zahl { color: var(--wsa-passt-marke, #3A7376); }
+.w3-d--ziel .w3-d__gross-zahl { color: var(--w3-ziel); }
 .w3-d__gross-nach { font-size: 20px; font-weight: 700; }
 
 .w3-d__balken { position: relative; padding-top: 16px; }
@@ -293,13 +322,13 @@
   height: 10px;
   border-radius: 5px;
   overflow: hidden;
-  background: #fff;
-  box-shadow: inset 0 0 0 2px var(--bp-coral);
+  background: var(--w3-papier);
+  box-shadow: inset 0 0 0 2px var(--w3-coral);
 }
 .w3-d__balken-voll {
   display: block;
   height: 100%;
-  background: var(--bp-coral);
+  background: var(--w3-coral);
   transform-origin: 0 50%;
   transform: scaleX(0);
   transition: transform 260ms var(--ws-ease);
@@ -310,7 +339,7 @@
   top: 13px;
   width: 2px;
   height: 16px;
-  background: var(--bp-ink);
+  background: var(--w3-ink);
   border-radius: 1px;
 }
 .w3-d__balken-zielwort {
@@ -321,16 +350,16 @@
   line-height: 13px;
   font-weight: 600;
   white-space: nowrap;
-  color: var(--bp-ink);
+  color: var(--w3-ink);
 }
 .w3-d__klein {
   margin: 0;
   font-size: 12.5px;
   line-height: 18px;
-  color: var(--ws-muted);
+  color: var(--w3-leise);
   font-variant-numeric: tabular-nums;
 }
-.w3-d__klein strong { color: var(--bp-ink); }
+.w3-d__klein strong { color: var(--w3-ink); }
 .w3-d__gruppe {
   margin: 4px 0 -2px;
   font-size: 11px;
@@ -338,12 +367,12 @@
   font-weight: 700;
   letter-spacing: 0.08em;
   text-transform: uppercase;
-  color: var(--ws-muted);
+  color: var(--w3-leise);
 }
-.w3-d__mini .w3-d__m0 { fill: var(--bp-sand); opacity: 0.55; }
-.w3-d__mini .w3-d__m1 { fill: #fff; stroke: var(--bp-coral); stroke-width: 1.5; }
-.w3-d__mini .w3-d__m2 { fill: var(--bp-coral); }
-.w3-d__mini .w3-d__m3 { fill: var(--bp-navy); }
+.w3-d__mini .w3-d__m0 { fill: var(--w3-sand); opacity: 0.55; }
+.w3-d__mini .w3-d__m1 { fill: var(--w3-papier); stroke: var(--w3-coral); stroke-width: 1.5; }
+.w3-d__mini .w3-d__m2 { fill: var(--w3-coral); }
+.w3-d__mini .w3-d__m3 { fill: var(--w3-navy); }
 
 @media (max-width: 760px) {
   .w3-d { flex-direction: column; height: auto; gap: 12px; }
@@ -362,7 +391,7 @@
   gap: 16px;
   height: 100%;
   min-height: 0;
-  color: var(--bp-ink);
+  color: var(--w3-ink);
 }
 .w3-f__bild {
   flex: 1 1 auto;
@@ -380,14 +409,14 @@
 .w3-f[data-phase="lauf"] .w3-f__bild,
 .w3-f[data-phase="fertig"] .w3-f__bild { cursor: default; }
 .w3-f__svg { position: absolute; left: 0; top: 0; display: block; }
-.w3-f__svg text { font-size: 12.5px; fill: var(--bp-ink); font-variant-numeric: tabular-nums; }
+.w3-f__svg text { font-size: 12.5px; fill: var(--w3-ink); font-variant-numeric: tabular-nums; }
 
 /* Nebel */
 .w3-f__nebel { transition: opacity 1400ms var(--ws-ease); }
-.w3-f__nebel-a { stop-color: var(--bp-navy); stop-opacity: 0.3; }
-.w3-f__nebel-b { stop-color: var(--bp-navy); stop-opacity: 0.16; }
-.w3-f__wolke-a { stop-color: #fff; stop-opacity: 0.7; }
-.w3-f__wolke-b { stop-color: #fff; stop-opacity: 0; }
+.w3-f__nebel-a { stop-color: var(--w3-nebel); stop-opacity: var(--w3-nebel-oben); }
+.w3-f__nebel-b { stop-color: var(--w3-nebel); stop-opacity: var(--w3-nebel-unten); }
+.w3-f__wolke-a { stop-color: var(--w3-wolke); stop-opacity: var(--w3-wolke-mitte); }
+.w3-f__wolke-b { stop-color: var(--w3-wolke); stop-opacity: 0; }
 .w3-f__wolke { animation: w3f-zieh 26s ease-in-out infinite alternate; }
 .w3-f__wolke--1 { animation-duration: 34s; animation-direction: alternate-reverse; }
 .w3-f__wolke--2 { animation-duration: 42s; }
@@ -396,54 +425,54 @@
 .w3-f[data-phase="fertig"] .w3-f__wolke { animation-play-state: paused; }
 
 /* Achse */
-.w3-f__achse line { stroke: var(--bp-ink); stroke-width: 1.5; }
-.w3-f__svg .w3-f__achstitel { font-size: 12.5px; fill: var(--ws-muted); }
+.w3-f__achse line { stroke: var(--w3-ink); stroke-width: 1.5; }
+.w3-f__svg .w3-f__achstitel { font-size: 12.5px; fill: var(--w3-leise); }
 
 /* Histogramm und exakte Kurve */
-.w3-f__histo rect { fill: var(--bp-teal); opacity: 0.78; }
+.w3-f__histo rect { fill: var(--w3-teal); opacity: 0.78; }
 .w3-f__kurve {
   fill: none;
-  stroke: var(--bp-navy);
+  stroke: var(--w3-navy);
   stroke-width: 3;
   stroke-linejoin: round;
   stroke-linecap: round;
 }
-.w3-f__huegel { fill: var(--bp-navy); opacity: 0.1; }
+.w3-f__huegel { fill: var(--w3-navy); opacity: 0.1; }
 
 .w3-f__svg .w3-f__kurvenwort,
 .w3-f__svg .w3-f__histowort { font-weight: 700; opacity: 0; }
-.w3-f__svg .w3-f__kurvenwort { fill: var(--bp-navy); }
-.w3-f__svg .w3-f__histowort { fill: var(--wsa-passt-marke, #3A7376); }
+.w3-f__svg .w3-f__kurvenwort { fill: var(--w3-navy-schrift); }
+.w3-f__svg .w3-f__histowort { fill: var(--w3-ziel); }
 .w3-f[data-phase="fertig"] .w3-f__kurvenwort { opacity: 1; transition: opacity 500ms linear 700ms; }
 .w3-f[data-phase="lauf"] .w3-f__histowort,
 .w3-f[data-phase="fertig"] .w3-f__histowort { opacity: 1; transition: opacity 500ms linear 600ms; }
 
 /* gemessene Höhen: kleine Punkte, die im Nebel stehen bleiben */
-.w3-f__spur circle { fill: var(--bp-navy); opacity: 0.38; }
+.w3-f__spur circle { fill: var(--w3-navy); opacity: 0.38; }
 .w3-f[data-phase="lauf"] .w3-f__spur,
 .w3-f[data-phase="fertig"] .w3-f__spur { opacity: 0; transition: opacity 400ms linear; }
 
 /* Vorschlag ("dort") */
 .w3-f__vor { opacity: 0; pointer-events: none; }
 .w3-f__vor--da { opacity: 1; }
-.w3-f__vor-bogen { fill: none; stroke: var(--bp-coral); stroke-width: 2; stroke-dasharray: 2 6; stroke-linecap: round; }
-.w3-f__vor-stab { stroke: var(--bp-coral); stroke-width: 2; stroke-dasharray: 3 4; }
-.w3-f__vor-punkt { fill: #fff; stroke: var(--bp-coral); stroke-width: 3; }
-.w3-f__svg .w3-f__vor-wort { fill: var(--bp-ink); font-weight: 700; }
+.w3-f__vor-bogen { fill: none; stroke: var(--w3-coral); stroke-width: 2; stroke-dasharray: 2 6; stroke-linecap: round; }
+.w3-f__vor-stab { stroke: var(--w3-coral); stroke-width: 2; stroke-dasharray: 3 4; }
+.w3-f__vor-punkt { fill: var(--w3-papier); stroke: var(--w3-coral); stroke-width: 3; }
+.w3-f__svg .w3-f__vor-wort { fill: var(--w3-ink); font-weight: 700; }
 
 /* Standort ("hier") */
 .w3-f__ich { pointer-events: none; }
-.w3-f__ich-stab { stroke: var(--bp-navy); stroke-width: 2; }
-.w3-f__ich-punkt { fill: var(--bp-navy); stroke: #fff; stroke-width: 3; }
-.w3-f__ich-hof { fill: var(--bp-navy); opacity: 0; transform-box: fill-box; transform-origin: 50% 50%; }
+.w3-f__ich-stab { stroke: var(--w3-navy); stroke-width: 2; }
+.w3-f__ich-punkt { fill: var(--w3-navy); stroke: var(--w3-papier); stroke-width: 3; }
+.w3-f__ich-hof { fill: var(--w3-navy); opacity: 0; transform-box: fill-box; transform-origin: 50% 50%; }
 .w3-f__ich--neu .w3-f__ich-hof { animation: w3f-hof 600ms var(--ws-ease) 1; }
 @keyframes w3f-hof { from { opacity: 0.35; transform: scale(0.5); } to { opacity: 0; transform: scale(1.6); } }
-.w3-f__svg .w3-f__ich-wort { fill: var(--bp-navy); font-weight: 700; }
+.w3-f__svg .w3-f__ich-wort { fill: var(--w3-navy-schrift); font-weight: 700; }
 .w3-f[data-phase="lauf"] .w3-f__ich-wort,
 .w3-f[data-phase="fertig"] .w3-f__ich-wort { opacity: 0; }
 .w3-f__pfeil {
   fill: none;
-  stroke: var(--bp-coral);
+  stroke: var(--w3-coral);
   stroke-width: 3;
   stroke-linecap: round;
   stroke-linejoin: round;
@@ -471,7 +500,7 @@
   margin: 0;
   font-size: 12px;
   line-height: 16px;
-  color: var(--ws-muted);
+  color: var(--w3-leise);
   display: none;
 }
 .w3-f[data-phase="fertig"] .w3-f__exakt { display: block; }
@@ -500,7 +529,7 @@
   position: absolute;
   inset: 0;
   border-radius: 6px;
-  background: var(--bp-teal);
+  background: var(--w3-teal);
   transform-origin: 0 50%;
   transform: scaleX(0);
   transition: transform 300ms var(--ws-ease);
@@ -514,7 +543,7 @@
   font-weight: 700;
   opacity: 0;
 }
-.w3-f__chance-ja { left: 7px; color: #fff; }
+.w3-f__chance-ja { left: 7px; color: var(--w3-auf-teal); }
 .w3-f__chance-nein { right: 7px; color: var(--wsa-nicht-text, #6B4F30); }
 .w3-f__waage--da .w3-f__chance-nein { opacity: 1; }
 .w3-f__waage--viel .w3-f__chance-ja { opacity: 1; }
@@ -526,7 +555,7 @@
   width: 3px;
   margin-left: -1.5px;
   border-radius: 2px;
-  background: var(--bp-ink);
+  background: var(--w3-ink);
   opacity: 0;
   transform: translateY(-14px);
 }
@@ -545,7 +574,7 @@
   white-space: nowrap;
   font-variant-numeric: tabular-nums;
 }
-.w3-f__nadel-wort::before { content: "Zufallszahl "; font-weight: 400; color: var(--ws-muted); }
+.w3-f__nadel-wort::before { content: "Zufallszahl "; font-weight: 400; color: var(--w3-leise); }
 .w3-f__nadel--rechts .w3-f__nadel-wort { left: auto; right: -2px; }
 
 .w3-f__urteil { margin: 0; height: 26px; }
@@ -585,9 +614,9 @@
 .w3-f .w3-f__lauf { width: 100%; }
 .w3-f--bereit .w3-f__lauf { animation: w3f-bereit 1600ms ease-in-out 3; }
 @keyframes w3f-bereit { 0%, 100% { transform: none; } 50% { transform: scale(1.035); } }
-.w3-f__mini-b { fill: var(--bp-teal); opacity: 0.8; }
-.w3-f__mini-k { fill: none; stroke: var(--bp-navy); stroke-width: 2; }
-.w3-f__mini-a { stroke: var(--bp-ink); stroke-width: 1; }
+.w3-f__mini-b { fill: var(--w3-teal); opacity: 0.8; }
+.w3-f__mini-k { fill: none; stroke: var(--w3-navy); stroke-width: 2; }
+.w3-f__mini-a { stroke: var(--w3-ink); stroke-width: 1; }
 
 @media (max-width: 760px) {
   .w3-f { flex-direction: column; height: auto; gap: 12px; }
@@ -631,21 +660,61 @@
   border: 0;
   box-shadow: none;
 }
-.w3-f .w3-f__kopf .wsp-kennzahl__name { font-size: 12px; line-height: 16px; color: var(--ws-muted); }
+.w3-f .w3-f__kopf .wsp-kennzahl__name { font-size: 12px; line-height: 16px; color: var(--w3-leise); }
 .w3-f .w3-f__kopf .wsp-kennzahl__wert { font-size: 18px; line-height: 24px; font-weight: 800; min-width: 0; text-align: left; }
 /* Fokus im Bild: Ring nach innen, damit er nicht am Rand der Bühne abgeschnitten wird */
 .w3-f .w3-f__bild:focus { outline: none; }
-.w3-f .w3-f__bild:focus-visible { outline: none; box-shadow: inset 0 0 0 3px var(--bp-navy); }
+.w3-f .w3-f__bild:focus-visible { outline: none; box-shadow: inset 0 0 0 3px var(--ws-fokus-quiz, #2A3F66); }
 
 /* Station F: Beschriftungen "hier" und "dort" bleiben über Balken und Kurve lesbar */
 .w3-f__svg .w3-f__ich-wort,
 .w3-f__svg .w3-f__vor-wort,
 .w3-f__svg .w3-f__kurvenwort,
-.w3-f__svg .w3-f__histowort { paint-order: stroke; stroke: #fff; stroke-width: 4px; stroke-linejoin: round; }
+.w3-f__svg .w3-f__histowort { paint-order: stroke; stroke: var(--w3-papier); stroke-width: 4px; stroke-linejoin: round; }
 .w3-f__svg .w3-f__ich-wort,
 .w3-f__svg .w3-f__vor-wort { stroke-width: 7px; }
 
 /* Station G (Kurven): Nummer-Plakette unten rechts hält Abstand zur letzten Textzeile */
 @media (min-width: 761px) {
   .wsa-wahl .wsa-wahl__text { padding-right: 1.95rem; }
+}
+
+/* ---------- Dunkles Schema (nur mit data-dunkel="ja" am Parcours, nur am Bildschirm) ----------
+   Kurven und Punkte wie in den Apps des Workshops im Dunkeln (NAVY #9DB4E8, TEAL #5FBDB4,
+   CORAL #EE8C6C, GRAU #A3ACBC); Sand bleibt die Markenfarbe. Kontraste auf der Bühne (#1F283E)
+   und der Tafel (#222B42): Teal 6,6 / 6,3, Coral 6,0 / 5,8, Navy 7,1 / 6,8, Grau 6,4 / 6,2;
+   Teal als Schrift #84C2BC 7,3, Coral als Schrift #F0977A 6,6, Ziel-Wort #8ED3CB 8,6.
+   .w3-mini (Schlussbild der Stationen A, B, C, E) bekommt die Farben hier ebenfalls (hell oben). */
+@media screen {
+  html[data-ws-schema="dunkel"] .ws-parcours[data-dunkel="ja"] .w3-st,
+  html[data-ws-schema="dunkel"] .ws-parcours[data-dunkel="ja"] .w3-d,
+  html[data-ws-schema="dunkel"] .ws-parcours[data-dunkel="ja"] .w3-f,
+  html[data-ws-schema="dunkel"] .ws-parcours[data-dunkel="ja"] .w3-mini,
+  html[data-ws-schema="dunkel"] .ws-parcours[data-dunkel="ja"] .w3-d__mini,
+  html[data-ws-schema="dunkel"] .ws-parcours[data-dunkel="ja"] .w3-f__mini {
+    --w3-grau: var(--wsa-grau);
+    --w3-navy: var(--wsp-figur);
+    --w3-navy-schrift: var(--ws-blau);
+    --w3-teal: #5FBDB4;
+    --w3-teal-schrift: #84C2BC;
+    --w3-coral: #EE8C6C;
+    --w3-coral-schrift: #F0977A;
+    --w3-sand: var(--bp-sand);
+    --w3-ink: var(--ws-text);
+    --w3-leise: var(--ws-muted);
+    --w3-papier: var(--wsp-papier);
+    --w3-spur: rgba(255, 255, 255, 0.08);
+    --w3-ziel: var(--wsa-passt-text);
+    --w3-auf-teal: #1B2436;
+    --w3-nebel: #9DB4E8;
+    --w3-nebel-oben: 0.1;              /* Achsentitel im Nebel: --ws-muted 4,6:1 */
+    --w3-nebel-unten: 0.05;
+    --w3-wolke: #C5C8D0;
+    --w3-wolke-mitte: 0.12;            /* Pfeile Coral in einer Wolke noch 3,8:1 */
+  }
+  /* Bereich in Station E: Sand deckt im Dunkeln stärker, deshalb leiser (Kanten tragen die Grenze) */
+  html[data-ws-schema="dunkel"] .ws-parcours[data-dunkel="ja"] .w3-band { opacity: 0.14; }
+  /* Nadel der Waage in Station F: helle Nadel mit dunklem Saum, sichtbar auf Teal (7,0:1)
+     und auf dem Sand-Grund (8,3:1) */
+  html[data-ws-schema="dunkel"] .ws-parcours[data-dunkel="ja"] .w3-f__nadel { box-shadow: 0 0 0 1.5px var(--w3-auf-teal); }
 }
