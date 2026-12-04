@@ -8,29 +8,34 @@
      --w3-navy          Navy als Form in der Grafik (Kurve, Lot, Griffrand, Kachel, Punkt) = --wsp-figur
      --w3-navy-schrift  Navy als Schrift in der Grafik (Marken an Kurven) = --ws-blau
      --w3-teal, --w3-coral, --w3-sand, --w3-grau   Kurven, Punkte, Balken; dunkel wie in den Apps
-     --w3-teal-schrift, --w3-coral-schrift          dieselben Farben als Schrift (dunkel heller)
+     --w3-teal-schrift, --w3-coral-schrift          dieselben Farben als Schrift (dunkel heller);
+                        Coral als Schrift = --wsp-coral-schrift des Rahmens (hell #B4532F, 5,0:1),
+                        Teal als Schrift hell das dunkle Teal der Rückmeldungen #3A7376
      --w3-ink, --w3-leise   Schrift und Ink-Linien (Achsen, Klammer, Nadel) = --ws-text, --ws-muted
      --w3-papier        Weiß als Fläche, Aussparung oder Saum um Punkte und Schrift = --wsp-papier
      --w3-spur          leere Bahn eines kleinen Balkens
      --w3-ziel          „Ziel erreicht“ als große Zahl oder Wort (hell die Marke, dunkel das Wort)
-     --w3-auf-teal      Schrift auf einem Teal-Balken
+     --w3-auf-teal      Schrift auf einem Teal-Balken: Ink in beiden Schemata (hell 5,5:1)
      --w3-nebel…, --w3-wolke…   Nebel in Station F (Verlauf und Wolken)
+     --w3-nebel-titel   Achsentitel oben in Station F, er liegt im Nebel: hell Ink (8,7:1 im
+                        dichtesten Nebel, Grau hatte 3,4:1), dunkel unverändert --ws-muted
    Die Station D liest --w3-coral, --w3-navy, --w3-sand, --w3-papier auch fürs Canvas. */
 .w3-st, .w3-d, .w3-f, .w3-mini, .w3-d__mini, .w3-f__mini {
   --w3-grau: var(--wsa-grau, #8A94A6);
   --w3-navy: var(--wsp-figur, #2A3F66);
   --w3-navy-schrift: var(--ws-blau, #2A3F66);
   --w3-teal: var(--bp-teal, #4FA8A0);
-  --w3-teal-schrift: var(--bp-teal, #4FA8A0);
+  --w3-teal-schrift: var(--wsa-passt-marke, #3A7376);   /* dunkles Teal (5,2:1 auf der Bühne; #4FA8A0 hatte 2,7:1) */
   --w3-coral: var(--bp-coral, #E27C5C);
-  --w3-coral-schrift: var(--bp-coral, #E27C5C);
+  --w3-coral-schrift: var(--wsp-coral-schrift, #B4532F);
   --w3-sand: var(--bp-sand, #E8C9A4);
   --w3-ink: var(--ws-text, #1B2436);
   --w3-leise: var(--ws-muted, #5b6577);
   --w3-papier: var(--wsp-papier, #fff);
   --w3-spur: rgba(27, 36, 54, 0.07);
   --w3-ziel: var(--wsa-passt-marke, #3A7376);
-  --w3-auf-teal: #fff;
+  --w3-auf-teal: var(--bp-ink, #1B2436);
+  --w3-nebel-titel: var(--ws-text, #1B2436);
   --w3-nebel: var(--bp-navy, #2A3F66);
   --w3-nebel-oben: 0.3;
   --w3-nebel-unten: 0.16;
@@ -427,6 +432,7 @@
 /* Achse */
 .w3-f__achse line { stroke: var(--w3-ink); stroke-width: 1.5; }
 .w3-f__svg .w3-f__achstitel { font-size: 12.5px; fill: var(--w3-leise); }
+.w3-f__svg .w3-f__achstitel--nebel { fill: var(--w3-nebel-titel); }
 
 /* Histogramm und exakte Kurve */
 .w3-f__histo rect { fill: var(--w3-teal); opacity: 0.78; }
@@ -698,17 +704,17 @@
     --w3-teal: #5FBDB4;
     --w3-teal-schrift: #84C2BC;
     --w3-coral: #EE8C6C;
-    --w3-coral-schrift: #F0977A;
+    --w3-coral-schrift: var(--wsp-coral-schrift);
     --w3-sand: var(--bp-sand);
     --w3-ink: var(--ws-text);
     --w3-leise: var(--ws-muted);
     --w3-papier: var(--wsp-papier);
     --w3-spur: rgba(255, 255, 255, 0.08);
     --w3-ziel: var(--wsa-passt-text);
-    --w3-auf-teal: #1B2436;
     --w3-nebel: #9DB4E8;
     --w3-nebel-oben: 0.1;              /* Achsentitel im Nebel: --ws-muted 4,6:1 */
     --w3-nebel-unten: 0.05;
+    --w3-nebel-titel: var(--ws-muted);
     --w3-wolke: #C5C8D0;
     --w3-wolke-mitte: 0.12;            /* Pfeile Coral in einer Wolke noch 3,8:1 */
   }

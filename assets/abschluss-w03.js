@@ -269,9 +269,10 @@
         E.breite = h.sv("line", { "class": "w3-breite" }, g);
         E.tBreite = h.sv("text", { "class": "w3-marke w3-marke--hell", "text-anchor": "end" }, g);
         E.tGipfel = h.sv("text", { "class": "w3-marke w3-marke--fett", "text-anchor": "middle" }, g);
+        // Reihenfolge im SVG = Tab-Reihenfolge: erst die Mitte (Gipfel), dann die Unsicherheit (Flanke)
+        E.gipfel = griffKreis(g, "w3-griff--gipfel");
         E.links = griffKreis(g, "w3-griff--flanke");
         E.rechts = griffKreis(g, "w3-griff--flanke");
-        E.gipfel = griffKreis(g, "w3-griff--gipfel");
         E.links.setAttribute("aria-hidden", "true");
 
         var m0 = 0, sd0 = 0;
@@ -310,19 +311,29 @@
 
     return {
       zeig: function () {
-        var id = ++lauf, m = Z.m, sd = Z.sd;
+        // Erst wandert der Gipfel (Mitte), dann die Flanke: weit heißt unsicher, eng heißt
+        // festgelegt. Hat man selbst schon eingestellt, endet die Vorführung wieder bei der eigenen
+        // Kurve; sonst bei einem Beispiel-Prior (Mitte 6,5, SD 1,5), der in die nächsten Stationen geht.
+        var id = ++lauf, eigen = bewegt.m || bewegt.sd, m = Z.m, sd = Z.sd;
+        var schritte, mZeig;
+        if (eigen) {
+          mZeig = m <= 6.5 ? m + 2 : m - 2;
+          schritte = [[mZeig, sd], [mZeig, SD_MAX], [mZeig, SD_MIN], [m, sd]];
+        } else {
+          mZeig = Math.abs(m - 6.5) >= 1 ? 6.5 : 8.5;
+          schritte = [[mZeig, sd], [mZeig, SD_MAX], [6.5, 1.5]];
+        }
         anfassen();
-        // breit heißt unsicher, schmal heißt festgelegt; danach zurück zur eigenen Kurve
-        setze(m, SD_MAX);
-        h.spaeter(1100, function () {
+        (function schritt(k) {
           if (id !== lauf) { return; }
-          setze(m, SD_MIN);
-          h.spaeter(1100, function () {
+          setze(schritte[k][0], schritte[k][1]);
+          if (k < schritte.length - 1) { h.spaeter(1000, function () { schritt(k + 1); }); return; }
+          h.spaeter(700, function () {
             if (id !== lauf) { return; }
-            setze(m, sd);
+            ansage();
             ctx.erreicht();
           });
-        });
+        })(0);
       },
       verlassen: function () { lauf++; setze(Z.m, Z.sd, true); },
       bild: function () {
@@ -670,7 +681,7 @@
     zeile.appendChild(kLos);
     // Zwei Unsicherheiten ergeben die Vorhersage: drei Balken, Länge = SD
     var zwei = h.el("div", "w3-zwei");
-    zwei.innerHTML = '<div class="w3-zwei__kopf"><span>Breite (SD)</span><span>95-%-Bereich, min</span></div>' +
+    zwei.innerHTML = '<div class="w3-zwei__kopf"><span>Breite (SD)</span><span>95‑%‑Bereich, min</span></div>' +
       '<div class="w3-zwei__z w3-zwei__z--post"><span>Durchschnitt θ: <em></em></span><b></b><i><u></u></i></div>' +
       '<div class="w3-zwei__z w3-zwei__z--fahrt"><span>Schwankung je Fahrt: <em></em></span><b></b><i><u></u></i></div>' +
       '<div class="w3-zwei__z w3-zwei__z--pred"><span>Fahrt morgen: <em></em></span><b></b><i><u></u></i></div>';
@@ -1335,7 +1346,7 @@
       }
       sv("text", { x: (pl + B - pr) / 2, y: H - 8, "text-anchor": "middle", "class": "w3-f__achstitel" }, g).textContent =
         B < 420 ? "θ: eingesparte Minuten" : "θ: eingesparte Minuten je Fahrt";
-      sv("text", { x: pl - 2, y: 22, "class": "w3-f__achstitel" }, g).textContent = "Höhe: Prior mal Likelihood";
+      sv("text", { x: pl - 2, y: 22, "class": "w3-f__achstitel w3-f__achstitel--nebel" }, g).textContent = "Höhe: Prior mal Likelihood";
 
       /* Histogramm */
       t.histo = sv("g", { "class": "w3-f__histo" }, svg); t.balken = [];
